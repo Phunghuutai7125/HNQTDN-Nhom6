@@ -1,0 +1,158 @@
+<odoo>
+    <data noupdate="0">
+
+        <record id="demo_ext_agency_1" model="document_external_agency">
+            <field name="name">Bộ Thông tin và Truyền thông</field>
+            <field name="short_name">BTTTT</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_bo" />
+            <field name="address">18 Nguyễn Du, Hai Bà Trưng, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_2" model="document_external_agency">
+            <field name="name">Bộ Khoa học và Công nghệ</field>
+            <field name="short_name">BKHCN</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_bo" />
+            <field name="address">113 Trần Duy Hưng, Cầu Giấy, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_3" model="document_external_agency">
+            <field name="name">Bộ Lao động - Thương binh và Xã hội</field>
+            <field name="short_name">BLĐTBXH</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_bo" />
+            <field name="address">12 Ngô Quyền, Hoàn Kiếm, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_4" model="document_external_agency">
+            <field name="name">Ủy ban nhân dân TP. Hà Nội</field>
+            <field name="short_name">UBND HN</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_tinh" />
+            <field name="address">12 Lê Lai, Hoàn Kiếm, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_5" model="document_external_agency">
+            <field name="name">Ủy ban nhân dân TP. Hồ Chí Minh</field>
+            <field name="short_name">UBND HCM</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_tinh" />
+            <field name="address">86 Lê Thánh Tôn, Quận 1, TP. HCM</field>
+        </record>
+        <record id="demo_ext_agency_6" model="document_external_agency">
+            <field name="name">Sở Kế hoạch và Đầu tư TP. Hà Nội</field>
+            <field name="short_name">SKHĐT HN</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_so" />
+            <field name="address">258 Võ Chí Công, Tây Hồ, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_7" model="document_external_agency">
+            <field name="name">Cục Thuế TP. Hà Nội</field>
+            <field name="short_name">CT HN</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_tc" />
+            <field name="address">187 Giảng Võ, Đống Đa, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_8" model="document_external_agency">
+            <field name="name">Bảo hiểm Xã hội Việt Nam</field>
+            <field name="short_name">BHXHVN</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_tw" />
+            <field name="address">Tràng Thi, Hoàn Kiếm, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_9" model="document_external_agency">
+            <field name="name">Ngân hàng Nhà nước Việt Nam</field>
+            <field name="short_name">NHNN</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_tw" />
+            <field name="address">49 Lý Thái Tổ, Hoàn Kiếm, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_10" model="document_external_agency">
+            <field name="name">Tập đoàn Công nghiệp - Viễn thông Quân đội</field>
+            <field name="short_name">Viettel</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_td" />
+            <field name="address">1 Trần Hữu Dực, Nam Từ Liêm, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_11" model="document_external_agency">
+            <field name="name">Công ty Cổ phần FPT</field>
+            <field name="short_name">FPT</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_ctcp" />
+            <field name="address">FPT Tower, Phạm Văn Bạch, Cầu Giấy, HN</field>
+        </record>
+        <record id="demo_ext_agency_12" model="document_external_agency">
+            <field name="name">Trường Đại học Bách Khoa Hà Nội</field>
+            <field name="short_name">HUST</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_truong" />
+            <field name="address">1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_13" model="document_external_agency">
+            <field name="name">Bệnh viện Bạch Mai</field>
+            <field name="short_name">BVBM</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_sncl" />
+            <field name="address">78 Giải Phóng, Đống Đa, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_14" model="document_external_agency">
+            <field name="name">Đại sứ quán Nhật Bản tại Việt Nam</field>
+            <field name="short_name">ĐSQ NB</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_tw" />
+            <field name="address">27 Liễu Giai, Ba Đình, Hà Nội</field>
+        </record>
+        <record id="demo_ext_agency_15" model="document_external_agency">
+            <field name="name">Công ty TNHH Samsung Electronics Việt Nam</field>
+            <field name="short_name">SEV</field>
+            <field name="level_id" ref="quan_ly_van_ban.demo_level_tnhh" />
+            <field name="address">KCN Yên Phong 1, Yên Phong, Bắc Ninh</field>
+        </record>
+
+
+        <record id="demo_int_dept_1" model="document_internal_department">
+            <field name="name">Ban Giám đốc</field>
+            <field name="description">Ban lãnh đạo công ty</field>
+        </record>
+        <record id="demo_int_dept_2" model="document_internal_department">
+            <field name="name">Phòng Hành chính - Nhân sự</field>
+            <field name="description">Tiếp nhận và xử lý văn bản chung</field>
+        </record>
+        <record id="demo_int_dept_3" model="document_internal_department">
+            <field name="name">Phòng Kế toán - Tài chính</field>
+            <field name="description">Xử lý hóa đơn, chứng từ</field>
+        </record>
+        <record id="demo_int_dept_4" model="document_internal_department">
+            <field name="name">Phòng Kinh doanh</field>
+            <field name="description">Xử lý hợp đồng, báo giá</field>
+        </record>
+        <record id="demo_int_dept_5" model="document_internal_department">
+            <field name="name">Phòng Công nghệ Thông tin</field>
+            <field name="description">Quản trị hệ thống, phần mềm</field>
+        </record>
+        <record id="demo_int_dept_6" model="document_internal_department">
+            <field name="name">Phòng Marketing &amp; Truyền thông</field>
+            <field name="description">Quảng bá thương hiệu</field>
+        </record>
+        <record id="demo_int_dept_7" model="document_internal_department">
+            <field name="name">Phòng Chăm sóc Khách hàng</field>
+            <field name="description">Giải quyết khiếu nại</field>
+        </record>
+        <record id="demo_int_dept_8" model="document_internal_department">
+            <field name="name">Phòng Pháp chế</field>
+            <field name="description">Thẩm định tính pháp lý của văn bản</field>
+        </record>
+        <record id="demo_int_dept_9" model="document_internal_department">
+            <field name="name">Phòng Quản lý Dự án</field>
+            <field name="description">Điều phối dự án trọng điểm</field>
+        </record>
+        <record id="demo_int_dept_10" model="document_internal_department">
+            <field name="name">Trung tâm R&amp;D</field>
+            <field name="description">Nghiên cứu và phát triển sản phẩm</field>
+        </record>
+        <record id="demo_int_dept_11" model="document_internal_department">
+            <field name="name">Phòng Đào tạo</field>
+            <field name="description">Đào tạo nhân sự nội bộ</field>
+        </record>
+        <record id="demo_int_dept_12" model="document_internal_department">
+            <field name="name">Ban Kiểm soát</field>
+            <field name="description">Thanh tra, kiểm tra định kỳ</field>
+        </record>
+        <record id="demo_int_dept_13" model="document_internal_department">
+            <field name="name">Phòng Mua sắm (Purchasing)</field>
+            <field name="description">Quản lý nhà cung cấp</field>
+        </record>
+        <record id="demo_int_dept_14" model="document_internal_department">
+            <field name="name">Trung tâm Vận hành (Operations)</field>
+            <field name="description">Điều hành kho bãi, vận chuyển</field>
+        </record>
+        <record id="demo_int_dept_15" model="document_internal_department">
+            <field name="name">Công đoàn Công ty</field>
+            <field name="description">Tổ chức đoàn thể</field>
+        </record>
+
+    </data>
+</odoo>

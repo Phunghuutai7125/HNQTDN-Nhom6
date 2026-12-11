@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="customer_ai_query_view_form" model="ir.ui.view">
+        <field name="name">customer.ai.query.form</field>
+        <field name="model">customer.ai.query</field>
+        <field name="arch" type="xml">
+            <form string="Hỏi AI về khách hàng">
+                <sheet>
+                    <group>
+                        <field name="question" placeholder="Ví dụ: Liệt kê khách hàng công ty đang hoạt động"/>
+                        <button name="action_ask" type="object" string="Hỏi Gemini"
+                                class="oe_highlight"
+                                confirm="Câu hỏi sẽ được gửi tới Gemini. Dữ liệu khách hàng được truy vấn trong Odoo theo quyền của bạn và không gửi sang Gemini."/>
+                    </group>
+                    <group>
+                        <field name="answer" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Bộ lọc đã chạy">
+                        <field name="generated_domain" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="customer_ai_query_action" model="ir.actions.act_window">
+        <field name="name">Hỏi AI về khách hàng</field>
+        <field name="res_model">customer.ai.query</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="customer_ai_query_menu" name="Hỏi AI"
+              parent="menu_root" action="customer_ai_query_action" sequence="11"/>
+</odoo>

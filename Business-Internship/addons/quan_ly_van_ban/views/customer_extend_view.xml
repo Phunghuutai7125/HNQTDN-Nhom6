@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_customer_form_inherit_document" model="ir.ui.view">
+            <field name="name">customer.form.inherit.document</field>
+            <field name="model">customer</field>
+            <field name="inherit_id" ref="quan_ly_khach_hang.view_customer_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="🗂️ Văn bản liên quan">
+                        <div class="o_horizontal_separator text-uppercase fw-bold small mb-2 mt-2">Văn
+                            bản hành chính</div>
+                        <div class="row">
+                            <div class="col-6">
+                                <button type="action"
+                                    name="%(quan_ly_van_ban.action_document_incoming)d"
+                                    context="{'search_default_customer_id': id}"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-arrow-right">
+                                    <div
+                                        class="d-flex justify-content-between align-items-center p-2">
+                                        <span>Xem tất cả Văn bản đến (Từ khách hàng)</span>
+                                        <i class="fa fa-folder-open-o fa-2x" />
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="action"
+                                    name="%(quan_ly_van_ban.action_document_outgoing)d"
+                                    context="{'search_default_customer_id': id}"
+                                    class="btn btn-outline-primary w-100"
+                                    icon="fa-arrow-right">
+                                    <div
+                                        class="d-flex justify-content-between align-items-center p-2">
+                                        <span>Xem tất cả Văn bản đi (Gửi khách hàng)</span>
+                                        <i class="fa fa-paper-plane-o fa-2x" />
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

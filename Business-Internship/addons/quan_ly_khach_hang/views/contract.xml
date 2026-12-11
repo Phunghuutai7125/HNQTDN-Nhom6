@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_contract_form" model="ir.ui.view">
+            <field name="name">contract.form</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_ky_ket_hop_dong" type="object"
+                            string="Ký kết / Xác nhận" class="oe_highlight btn-success"
+                            invisible="state != 'draft'" />
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="draft,active,ended" />
+                    </header>
+                    <sheet>
+                        <div class="oe_read_only" style="font-size:25px">Hợp đồng</div>
+                        <group col="4" string="Thông tin chung">
+                            <field name="contract_id" />
+                            <field name="contract_name" />
+                            <field name="customer_id" />
+                            <field name="start_date" />
+                            <field name="end_date" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_contract_tree" model="ir.ui.view">
+            <field name="name">contract.tree</field>
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <list decoration-muted="state == 'ended'">
+                    <field name="contract_id" />
+                    <field name="contract_name" />
+                    <field name="customer_id" />
+                    <field name="start_date" />
+                    <field name="end_date" />
+
+                    <field name="state" widget="badge"
+                        decoration-info="state == 'draft'"
+                        decoration-success="state == 'active'"
+                        decoration-muted="state == 'ended'" />
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="contract_search">
+            <field name="model">contract</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="contract_id" />
+                    <field name="contract_name" />
+                    <field name="customer_id" />
+                    <field name="start_date" />
+                    <field name="end_date" />
+                    <field name="state" />
+
+                    <filter name="draft_contracts" string="Nháp / Chờ ký"
+                        domain="[('state', '=', 'draft')]" />
+                    <filter name="active_contracts" string="Đang hoạt động"
+                        domain="[('state', '=', 'active')]" />
+
+                    <group>
+                        <filter string="Khách hàng" name="group_customer"
+                            context="{'group_by': 'customer_id'}" />
+                        <filter string="Trạng thái" name="group_state"
+                            context="{'group_by': 'state'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_contract" model="ir.actions.act_window">
+            <field name="name">Hợp đồng</field>
+            <field name="res_model">contract</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="contract_search" />
+        </record>
+    </data>
+</odoo>

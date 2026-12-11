@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nhan_su_ai_hoi_form" model="ir.ui.view">
+        <field name="name">nhan_su_ai_hoi.form</field>
+        <field name="model">nhan_su_ai_hoi</field>
+        <field name="arch" type="xml">
+            <form string="Trợ lý AI nhân sự">
+                <sheet>
+                    <div style="display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:16px;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#38bdf8 100%);color:#fff;margin-bottom:22px;box-shadow:0 6px 18px rgba(37,99,235,.25);">
+                        <img src="/nhan_su_ai/static/description/logo.svg" alt="Logo Trợ lý AI Nhân sự" style="width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.25);"/>
+                        <div>
+                            <div style="font-size:28px;font-weight:700;line-height:1.2;">Trợ lý AI Nhân sự</div>
+                            <div style="opacity:.92;margin-top:4px;">Hỏi đáp dữ liệu nhân sự bằng tiếng Việt, câu trả lời lấy trực tiếp từ hệ thống.</div>
+                        </div>
+                    </div>
+
+                    <div style="border:1px solid #dbeafe;border-radius:14px;padding:18px 22px;background:#f8fafc;margin-bottom:18px;">
+                        <div style="font-weight:600;color:#1e3a8a;margin-bottom:8px;">Câu hỏi của bạn</div>
+                        <field name="cau_hoi" nolabel="1" class="fs-4" placeholder="Ví dụ: Phòng Công nghệ thông tin có bao nhiêu người?"/>
+                        <div style="margin-top:14px;">
+                            <button name="action_hoi" type="object" string="Hỏi AI" class="btn-primary btn-lg px-5" icon="fa-magic"/>
+                        </div>
+                        <div style="margin-top:12px;color:#64748b;font-size:13px;">
+                            Gợi ý: "Phòng Kế toán có bao nhiêu người?", "Ai sinh năm 1990?", "Danh sách nhân viên quê Bắc Ninh".
+                        </div>
+                    </div>
+
+                    <div style="font-weight:600;color:#1e3a8a;margin-bottom:8px;font-size:16px;">Trả lời</div>
+                    <div style="border-left:5px solid #2563eb;background:#eff6ff;border-radius:12px;padding:14px 20px;margin-bottom:18px;min-height:60px;">
+                        <field name="tra_loi" nolabel="1" readonly="1"/>
+                    </div>
+
+                    <notebook>
+                        <page string="Truy vấn đã chạy (để kiểm chứng)">
+                            <field name="truy_van" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nhan_su_ai_hoi" model="ir.actions.act_window">
+        <field name="name">Hỏi AI về nhân sự</field>
+        <field name="res_model">nhan_su_ai_hoi</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_nhan_su_ai_hoi" name="Hỏi AI" parent="nhan_su.menu_root"
+              action="action_nhan_su_ai_hoi" sequence="1"/>
+</odoo>

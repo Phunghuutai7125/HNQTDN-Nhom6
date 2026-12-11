@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_note_1" model="note">
+            <field name="note_id">NOTE_001</field>
+            <field name="note_name">Sở thích quà tặng</field>
+            <field name="customer_id" ref="demo_customer_1" />
+            <field name="note">Khách hàng thích rượu vang đỏ, ưu tiên gửi quà vào các dịp Lễ Tết.</field>
+            <field name="date">2026-01-10 09:00:00</field>
+        </record>
+
+        <record id="demo_note_2" model="note">
+            <field name="note_id">NOTE_002</field>
+            <field name="note_name">Người liên hệ chính</field>
+            <field name="customer_id" ref="demo_customer_8" />
+            <field name="note">Liên hệ trực tiếp với anh Tuấn - Trưởng phòng IT khi có vấn đề kỹ
+                thuật.</field>
+            <field name="date">2026-01-15 14:30:00</field>
+        </record>
+        <record id="demo_note_3" model="note">
+            <field name="note_id">NOTE_003</field>
+            <field name="note_name">Lưu ý thanh toán</field>
+            <field name="customer_id" ref="demo_customer_9" />
+            <field name="note">Công ty này thường thanh toán vào ngày 15 hàng tháng, nhớ gửi công nợ
+                trước ngày 10.</field>
+            <field name="date">2026-02-05 10:15:00</field>
+        </record>
+        <record id="demo_note_4" model="note">
+            <field name="note_id">NOTE_004</field>
+            <field name="note_name">Khách VIP cần chú ý</field>
+            <field name="customer_id" ref="demo_customer_10" />
+            <field name="note">Dự án trọng điểm của chi nhánh, cần đảm bảo uptime 99.9%.</field>
+            <field name="date">2026-02-10 16:45:00</field>
+        </record>
+        <record id="demo_note_5" model="note">
+            <field name="note_id">NOTE_005</field>
+            <field name="note_name">Giờ làm việc</field>
+            <field name="customer_id" ref="demo_customer_11" />
+            <field name="note">Chỉ nên gọi điện trao đổi công việc vào buổi chiều từ 14h-16h.</field>
+            <field name="date">2026-02-20 08:30:00</field>
+        </record>
+        <record id="demo_note_6" model="note">
+            <field name="note_id">NOTE_006</field>
+            <field name="note_name">Đặc điểm tính cách</field>
+            <field name="customer_id" ref="demo_customer_3" />
+            <field name="note">Khách hàng khó tính, đòi hỏi chi tiết tỉ mỉ trong báo cáo. Cần kiểm
+                tra kỹ trước khi gửi.</field>
+            <field name="date">2026-01-25 11:00:00</field>
+        </record>
+        <record id="demo_note_7" model="note">
+            <field name="note_id">NOTE_007</field>
+            <field name="note_name">Hồ sơ thầu</field>
+            <field name="customer_id" ref="demo_customer_12" />
+            <field name="note">Đang chuẩn bị hồ sơ thầu cho dự án kho bãi mới của họ vào quý 3/2026.</field>
+            <field name="date">2026-02-28 15:20:00</field>
+        </record>
+        <record id="demo_note_8" model="note">
+            <field name="note_id">NOTE_008</field>
+            <field name="note_name">Yêu cầu đặc biệt</field>
+            <field name="customer_id" ref="demo_customer_4" />
+            <field name="note">Tất cả hình ảnh sau khi chụp không được tự ý đăng tải lên mạng xã
+                hội.</field>
+            <field name="date">2026-02-26 09:45:00</field>
+        </record>
+        <record id="demo_note_9" model="note">
+            <field name="note_id">NOTE_009</field>
+            <field name="note_name">Tiềm năng Upsale</field>
+            <field name="customer_id" ref="demo_customer_14" />
+            <field name="note">Họ đang mở rộng quy mô, có thể tư vấn thêm gói Cloud Storage 10TB.</field>
+            <field name="date">2026-02-12 13:30:00</field>
+        </record>
+        <record id="demo_note_10" model="note">
+            <field name="note_id">NOTE_010</field>
+            <field name="note_name">Phản ứng với giá</field>
+            <field name="customer_id" ref="demo_customer_2" />
+            <field name="note">Rất nhạy cảm về giá, thường so sánh với các bên khác. Cần chuẩn bị
+                kịch bản thuyết phục về chất lượng.</field>
+            <field name="date">2026-01-18 10:00:00</field>
+        </record>
+        <record id="demo_note_11" model="note">
+            <field name="note_id">NOTE_011</field>
+            <field name="note_name">Kế hoạch mở rộng</field>
+            <field name="customer_id" ref="demo_customer_15" />
+            <field name="note">Dự kiến mở thêm 5 cửa hàng trong năm nay, theo sát nhu cầu mua sắm
+                thiết bị.</field>
+            <field name="date">2026-02-25 14:10:00</field>
+        </record>
+        <record id="demo_note_12" model="note">
+            <field name="note_id">NOTE_012</field>
+            <field name="note_name">Sự cố từng gặp</field>
+            <field name="customer_id" ref="demo_customer_5" />
+            <field name="note">Năm ngoái từng bị lỗi mất dữ liệu do lỗi cá nhân, nhắc nhở họ thường
+                xuyên backup.</field>
+            <field name="date">2026-02-01 08:15:00</field>
+        </record>
+        <record id="demo_note_13" model="note">
+            <field name="note_id">NOTE_013</field>
+            <field name="note_name">Sở thích cá nhân</field>
+            <field name="customer_id" ref="demo_customer_7" />
+            <field name="note">Giám đốc thích chơi Golf, có thể mời đi đánh Golf để bàn chuyện hợp
+                tác.</field>
+            <field name="date">2026-02-22 16:30:00</field>
+        </record>
+        <record id="demo_note_14" model="note">
+            <field name="note_id">NOTE_014</field>
+            <field name="note_name">Người ra quyết định</field>
+            <field name="customer_id" ref="demo_customer_13" />
+            <field name="note">Mọi quyết định trên 500 triệu đều phải thông qua anh Bình - CFO.</field>
+            <field name="date">2026-01-20 11:45:00</field>
+        </record>
+        <record id="demo_note_15" model="note">
+            <field name="note_id">NOTE_015</field>
+            <field name="note_name">Sinh viên mới</field>
+            <field name="customer_id" ref="demo_customer_6" />
+            <field name="note">Khách hàng mới ra trường, tư vấn các gói sản phẩm phân khúc giá rẻ,
+                trả góp 0%.</field>
+            <field name="date">2026-02-18 09:30:00</field>
+        </record>
+    </data>
+</odoo>

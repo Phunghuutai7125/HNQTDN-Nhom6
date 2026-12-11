@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nhan_vien_form_inherit_user" model="ir.ui.view">
+        <field name="name">nhan_vien.form.inherit.user</field>
+        <field name="model">nhan_vien</field>
+        <field name="inherit_id" ref="nhan_su.view_nhan_vien_form"/>
+        <field name="arch" type="xml">
+            <field name="email" position="after">
+                <field name="user_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

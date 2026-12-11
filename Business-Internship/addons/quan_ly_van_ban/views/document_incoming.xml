@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_document_incoming_form" model="ir.ui.view">
+            <field name="name">document_incoming.form</field>
+            <field name="model">document_incoming</field>
+            <field name="arch" type="xml">
+                <form string="Văn bản đến">
+                    <header>
+                        <button name="action_open_status_wizard" string="Cập nhật trạng thái"
+                            type="object" class="oe_highlight"
+                            invisible="state in ['processed', 'rejected']" />
+                        <button name="action_open_ai_analysis" string="AI đọc văn bản"
+                            type="object" />
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="pending,processing,processed" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_customer" type="object" class="oe_stat_button"
+                                icon="fa-user"
+                                invisible="not customer_id">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Khách hàng</span>
+                                </div>
+                            </button>
+                        </div>
+
+                        <widget name="web_ribbon" title="Đã xử lý" bg_color="bg-success"
+                            invisible="state != 'processed'" />
+                        <widget name="web_ribbon" title="Từ chối" bg_color="bg-danger"
+                            invisible="state != 'rejected'" />
+
+                        <widget name="web_ribbon" title="Bình thường" bg_color="bg-info"
+                            invisible="state in ['processed', 'rejected'] or priority_level != 'normal'" />
+
+                        <widget name="web_ribbon" title="Khẩn" bg_color="bg-warning"
+                            invisible="state in ['processed', 'rejected'] or priority_level != 'urgent'" />
+
+                        <widget name="web_ribbon" title="Thượng Khẩn" bg_color="bg-danger"
+                            invisible="state in ['processed', 'rejected'] or priority_level != 'very_urgent'" />
+
+                        <widget name="web_ribbon" title="Hỏa Tốc" bg_color="bg-danger"
+                            invisible="state in ['processed', 'rejected'] or priority_level != 'express'" />
+
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only" />
+                            <h1>
+                                <field name="name" placeholder="Ví dụ: 01/QĐ-UBND" />
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Thông tin định danh">
+                                <field name="register_id" />
+                                <field name="incoming_number" />
+                                <field name="document_number" />
+                                <field name="document_notation" />
+                                <field name="document_type_id" />
+                                <field name="document_field_id" />
+                            </group>
+                            <group string="Nguồn gốc &amp; Thời gian">
+                                <field name="customer_id" placeholder="Chọn nếu từ đối tác..." />
+                                <field name="issuing_agency_id" required="not customer_id"
+                                    invisible="customer_id" />
+                                <field name="received_date" />
+                                <field name="issue_date" />
+                                <field name="signer_id" placeholder="Người ký trên văn bản gốc" />
+                                <field name="signer_position" />
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Độ ưu tiên">
+                                <field name="priority_level" widget="radio"
+                                    options="{'horizontal': true}" />
+                                <field name="security_level" />
+                            </group>
+                            <group string="Phương thức">
+                                <field name="receiving_method" />
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Trích yếu &amp; Chỉ đạo">
+                                <group>
+                                    <field name="summary" widget="text"
+                                        placeholder="Nhập tóm tắt nội dung văn bản..." />
+                                </group>
+                                <separator string="Chỉ đạo của Lãnh đạo" />
+                                <group col="4">
+                                    <field name="leader_id" />
+                                    <field name="processing_deadline" />
+                                    <field name="leader_instruction" colspan="4" />
+                                </group>
+                            </page>
+
+                            <page string="Quy trình xử lý">
+                                <group>
+                                    <group string="Xử lý chính">
+                                        <field name="processing_unit_id" />
+                                        <field name="processor_id" />
+                                    </group>
+                                    <group string="Phối hợp &amp; Theo dõi">
+                                        <field name="cooperating_user_ids" widget="many2many_tags" />
+                                        <field name="viewers_ids" widget="many2many_tags" />
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Tệp đính kèm">
+                                <field name="attachment_ids" widget="many2many_binary" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_document_incoming_tree" model="ir.ui.view">
+            <field name="name">document_incoming.tree</field>
+            <field name="model">document_incoming</field>
+            <field name="arch" type="xml">
+                <list decoration-danger="priority_level in ('urgent', 'very_urgent', 'express')"
+                    decoration-muted="state == 'processed'"
+                    decoration-info="state == 'processing'"
+                    sample="1">
+                    <field name="incoming_number" string="Số đến" />
+                    <field name="name" string="Số/Ký hiệu" decoration-bf="1" />
+                    <field name="issue_date" />
+                    <field name="summary" optional="show" />
+                    <field name="issuing_agency_id" optional="show" />
+                    <field name="customer_id" optional="hide" />
+                    <field name="processor_id" />
+                    <field name="processing_deadline"
+                        decoration-danger="processing_deadline and processing_deadline &lt; context_today()"
+                        optional="show" />
+                    <field name="priority_level" optional="hide" />
+                    <field name="state" widget="badge"
+                        decoration-warning="state == 'pending'"
+                        decoration-info="state == 'processing'"
+                        decoration-success="state == 'processed'"
+                        decoration-danger="state == 'rejected'" />
+                </list>
+            </field>
+        </record>
+
+        <record id="document_incoming_search" model="ir.ui.view">
+            <field name="name">document_incoming.search</field>
+            <field name="model">document_incoming</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" />
+                    <field name="summary" />
+                    <field name="incoming_number" />
+                    <field name="customer_id" />
+                    <field name="processor_id" />
+
+                    <filter string="Văn bản của tôi" name="my_docs"
+                        domain="[('processor_id.user_id', '=', uid)]" />
+                    <filter string="Chưa xử lý" name="pending"
+                        domain="[('state', 'in', ['pending', 'processing'])]" />
+                    <separator />
+                    <filter string="Khẩn cấp" name="urgent"
+                        domain="[('priority_level', '!=', 'normal')]" />
+                    <separator />
+                    <filter string="Hôm nay" name="today"
+                        domain="[('received_date', '=', context_today().strftime('%Y-%m-%d'))]" />
+
+                    <group>
+                        <filter string="Trạng thái" name="group_state"
+                            context="{'group_by': 'state'}" />
+                        <filter string="Loại văn bản" name="group_type"
+                            context="{'group_by': 'document_type_id'}" />
+                        <filter string="Khách hàng gửi" name="group_customer"
+                            context="{'group_by': 'customer_id'}" />
+                        <filter string="Tháng nhận" name="group_date"
+                            context="{'group_by': 'received_date:month'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_document_incoming" model="ir.actions.act_window">
+            <field name="name">Văn bản đến</field>
+            <field name="res_model">document_incoming</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="document_incoming_search" />
+            <field name="context">{'search_default_pending': 1}</field>
+        </record>
+    </data>
+</odoo>

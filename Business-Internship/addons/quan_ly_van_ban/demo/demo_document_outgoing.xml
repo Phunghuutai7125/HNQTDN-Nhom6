@@ -1,0 +1,228 @@
+<odoo>
+    <data noupdate="0">
+        <record id="demo_doc_out_1" model="document_outgoing">
+            <field name="document_number">01</field>
+            <field name="document_notation">QĐ-CTCP</field>
+            <field name="name">01/QĐ-CTCP</field>
+            <field name="summary">Quyết định bổ nhiệm Trưởng phòng Công nghệ thông tin</field>
+            <field name="signing_date">2026-01-05</field>
+            <field name="issue_date">2026-01-05</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_qd" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_qd" />
+            <field name="document_field_id" ref="quan_ly_van_ban.demo_field_ns" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_1" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_2" />
+            <field name="state">processed</field>
+            <field name="document_year_id" ref="quan_ly_van_ban.demo_year_2026" />
+        </record>
+
+        <record id="demo_doc_out_2" model="document_outgoing">
+            <field name="document_number">02</field>
+            <field name="document_notation">TTr-HCNS</field>
+            <field name="name">02/TTr-HCNS</field>
+            <field name="summary">Tờ trình xin mua sắm trang thiết bị văn phòng đợt 1</field>
+            <field name="signing_date">2026-01-12</field>
+            <field name="issue_date">2026-01-12</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_ttr" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_ttr" />
+            <field name="document_field_id" ref="quan_ly_van_ban.demo_field_ms" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_2" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_2" />
+            <field name="state">pending</field>
+            <field name="document_year_id" ref="quan_ly_van_ban.demo_year_2026" />
+        </record>
+
+        <record id="demo_doc_out_3" model="document_outgoing">
+            <field name="document_number">05</field>
+            <field name="document_notation">CV-CTCP</field>
+            <field name="name">05/CV-CTCP</field>
+            <field name="summary">Công văn phản hồi đề xuất hợp tác của Viettel</field>
+            <field name="signing_date">2026-02-05</field>
+            <field name="issue_date">2026-02-06</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_di" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_cv" />
+            <field name="document_field_id" ref="quan_ly_van_ban.demo_field_kd" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_3" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_4" />
+            <field name="state">processing</field>
+        </record>
+
+        <record id="demo_doc_out_4" model="document_outgoing">
+            <field name="document_number">10</field>
+            <field name="document_notation">TB-CTCP</field>
+            <field name="name">10/TB-CTCP</field>
+            <field name="summary">Thông báo lịch nghỉ tết Nguyên Đán 2026</field>
+            <field name="signing_date">2026-01-20</field>
+            <field name="issue_date">2026-01-20</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_tb" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_tb" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_1" />
+            <field name="state">processed</field>
+        </record>
+
+        <record id="demo_doc_out_5" model="document_outgoing">
+            <field name="document_number">11</field>
+            <field name="document_notation">BC-TC</field>
+            <field name="name">11/BC-TC</field>
+            <field name="summary">Báo cáo tài chính nội bộ tháng 1/2026</field>
+            <field name="signing_date">2026-02-05</field>
+            <field name="issue_date">2026-02-05</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_bc" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_bc" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_4" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_3" />
+            <field name="state">pending</field>
+        </record>
+
+        <record id="demo_doc_out_6" model="document_outgoing">
+            <field name="document_number">15</field>
+            <field name="document_notation">KH-MKT</field>
+            <field name="name">15/KH-MKT</field>
+            <field name="summary">Kế hoạch truyền thông ra mắt sản phẩm mới Q2/2026</field>
+            <field name="signing_date">2026-02-15</field>
+            <field name="issue_date">2026-02-15</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_kh" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_kh" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_6" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_6" />
+            <field name="state">processing</field>
+        </record>
+
+        <record id="demo_doc_out_7" model="document_outgoing">
+            <field name="document_number">18</field>
+            <field name="document_notation">HD-IT</field>
+            <field name="name">18/HD-IT</field>
+            <field name="summary">Hướng dẫn cấu hình bảo mật 2 lớp cho email công ty</field>
+            <field name="signing_date">2026-02-20</field>
+            <field name="issue_date">2026-02-20</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_nb" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_hd" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_5" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_5" />
+            <field name="state">processed</field>
+        </record>
+
+        <record id="demo_doc_out_8" model="document_outgoing">
+            <field name="document_number">20</field>
+            <field name="document_notation">CV-CTCP</field>
+            <field name="name">20/CV-CTCP</field>
+            <field name="summary">Gửi báo giá dịch vụ bảo trì cho khách hàng</field>
+            <field name="signing_date">2026-03-02</field>
+            <field name="issue_date">2026-03-02</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_di" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_cv" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_7" />
+            <field name="state">processed</field>
+        </record>
+
+        <record id="demo_doc_out_9" model="document_outgoing">
+            <field name="document_number">22</field>
+            <field name="document_notation">QĐ-CTCP</field>
+            <field name="name">22/QĐ-CTCP</field>
+            <field name="summary">Quyết định ban hành Nội quy lao động năm 2026</field>
+            <field name="signing_date">2026-03-10</field>
+            <field name="issue_date">2026-03-10</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_qd" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_qd" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_1" />
+            <field name="state">processed</field>
+        </record>
+
+        <record id="demo_doc_out_10" model="document_outgoing">
+            <field name="document_number">25</field>
+            <field name="document_notation">TM-CTCP</field>
+            <field name="name">25/TM-CTCP</field>
+            <field name="summary">Thư mời họp Đại hội đồng cổ đông thường niên 2026</field>
+            <field name="signing_date">2026-03-15</field>
+            <field name="issue_date">2026-03-15</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_di" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_tm" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_1" />
+            <field name="priority_level">urgent</field>
+        </record>
+
+        <record id="demo_doc_out_11" model="document_outgoing">
+            <field name="document_number">28</field>
+            <field name="document_notation">TTr-RD</field>
+            <field name="name">28/TTr-RD</field>
+            <field name="summary">Tờ trình xin cấp ngân sách nghiên cứu AI</field>
+            <field name="signing_date">2026-03-20</field>
+            <field name="issue_date">2026-03-20</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_ttr" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_ttr" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_10" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_10" />
+            <field name="state">pending</field>
+        </record>
+
+        <record id="demo_doc_out_12" model="document_outgoing">
+            <field name="document_number">30</field>
+            <field name="document_notation">GUQ-CTCP</field>
+            <field name="name">30/GUQ-CTCP</field>
+            <field name="summary">Giấy ủy quyền ký kết hợp đồng thương mại</field>
+            <field name="signing_date">2026-04-01</field>
+            <field name="issue_date">2026-04-01</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_nb" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_guq" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_1" />
+            <field name="state">processed</field>
+        </record>
+
+        <record id="demo_doc_out_13" model="document_outgoing">
+            <field name="document_number">35</field>
+            <field name="document_notation">BC-CSKH</field>
+            <field name="name">35/BC-CSKH</field>
+            <field name="summary">Báo cáo tổng hợp ý kiến khách hàng Q1/2026</field>
+            <field name="signing_date">2026-04-05</field>
+            <field name="issue_date">2026-04-05</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_bc" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_bc" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_8" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_7" />
+            <field name="state">processed</field>
+        </record>
+
+        <record id="demo_doc_out_14" model="document_outgoing">
+            <field name="document_number">38</field>
+            <field name="document_notation">CV-CTCP</field>
+            <field name="name">38/CV-CTCP</field>
+            <field name="summary">Gửi hồ sơ dự thầu dự án Bệnh viện Bạch Mai</field>
+            <field name="signing_date">2026-04-10</field>
+            <field name="issue_date">2026-04-10</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_di" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_cv" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_9" />
+            <field name="priority_level">express</field>
+            <field name="state">processing</field>
+        </record>
+
+        <record id="demo_doc_out_15" model="document_outgoing">
+            <field name="document_number">42</field>
+            <field name="document_notation">QĐ-CTCP</field>
+            <field name="name">42/QĐ-CTCP</field>
+            <field name="summary">Quyết định khen thưởng cá nhân xuất sắc Quý 1</field>
+            <field name="signing_date">2026-04-15</field>
+            <field name="issue_date">2026-04-15</field>
+            <field name="register_id" ref="quan_ly_van_ban.demo_reg_qd" />
+            <field name="document_type_id" ref="quan_ly_van_ban.demo_type_qd" />
+            <field name="issuing_agency_id" ref="quan_ly_van_ban.demo_ext_agency_11" />
+            <field name="signer_id" ref="nhan_su.demo_nhan_vien_1" />
+            <field name="drafting_unit_id" ref="quan_ly_van_ban.demo_int_dept_2" />
+            <field name="state">pending</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_feedback_form" model="ir.ui.view">
+            <field name="name">feedback</field>
+            <field name="model">feedback</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_read_only" style="font-size:25px">Phản hồi</div>
+                        <group col="4" string="Thông tin chung">
+                            <field name="feedback_id"/>
+                            <field name="feedback_name"/>
+                            <field name="customer_id"/>
+                            <field name="employee_id"/>
+                            <field name="feedback"/>
+                            <field name="feedback_date"/>
+                            <field name="rating"/>
+                        </group>
+                        <group string="Phân tích AI">
+                            <button name="action_analyze_with_ai" type="object"
+                                    string="Phân tích bằng Gemini" class="oe_highlight"
+                                    confirm="Nội dung phản hồi và số sao sẽ được gửi tới Gemini để phân tích. Tiếp tục?"/>
+                            <field name="ai_sentiment" readonly="1"/>
+                            <field name="ai_priority" readonly="1"/>
+                            <field name="ai_summary" readonly="1"/>
+                            <field name="ai_suggested_response" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_feedback_tree" model="ir.ui.view">
+            <field name="name">feedback</field>
+            <field name="model">feedback</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="feedback_id"/>
+                    <field name="feedback_name"/>
+                    <field name="customer_id"/>
+                    <field name="employee_id"/>
+                    <field name="feedback"/>
+                    <field name="feedback_date"/>
+                    <field name="rating"/>
+                    <field name="ai_sentiment" optional="hide"/>
+                    <field name="ai_priority" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="feedback_search">
+            <field name="model">feedback</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="feedback_id"/>
+                    <field name="feedback_name"/>
+                    <field name="employee_id"/>
+                    <field name="customer_id"/>
+                    <field name="feedback"/>
+                    <field name="feedback_date"/>
+                    <field name="rating"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_feedback" model="ir.actions.act_window">
+            <field name="name">Phản hồi</field>
+            <field name="res_model">feedback</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="feedback_search"/>
+        </record>
+    </data>
+</odoo>

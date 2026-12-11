@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_customer,customer.customer,customer,base.group_user,crud,
+access_crm_lead,crm_lead.crm_lead,crm_lead,base.group_user,crud,
+access_crm_stage,crm_stage.crm_stage,crm_stage,base.group_user,crud,
+access_crm_interact,crm_interact.crm_interact,crm_interact,base.group_user,crud,
+access_contract,contract.contract,contract,base.group_user,crud,
+access_sale_order,sale_order.sale_order,sale_order,base.group_user,crud,
+access_note,note.note,note,base.group_user,crud,
+access_feedback,feedback.feedback,feedback,base.group_user,crud,
+access_project_task,project_task.project_task,project_task,base.group_user,crud,
+access_marketing_campaign,marketing_campaign.marketing_campaign,marketing_campaign,base.group_user,crud,
+access_customer_ai_query,customer.ai.query,customer.ai.query,base.group_user,crud,

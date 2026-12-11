@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_interact_1" model="crm_interact">
+            <field name="crm_interact_id">INT_001</field>
+            <field name="crm_interact_name">Gọi điện khảo sát nhu cầu</field>
+            <field name="customer_id" ref="demo_customer_1" />
+            <field name="interaction_type">call</field>
+            <field name="date">2025-12-15 09:30:00</field>
+            <field name="note">Khách hàng đang dùng thử bản miễn phí, có ý định nâng cấp.</field>
+        </record>
+
+        <record id="demo_interact_2" model="crm_interact">
+            <field name="crm_interact_id">INT_002</field>
+            <field name="crm_interact_name">Gửi báo giá dịch vụ</field>
+            <field name="customer_id" ref="demo_customer_8" />
+            <field name="interaction_type">email</field>
+            <field name="date">2026-01-05 14:00:00</field>
+            <field name="note">Đã gửi email báo giá sơ bộ hệ thống phần mềm.</field>
+        </record>
+        <record id="demo_interact_3" model="crm_interact">
+            <field name="crm_interact_id">INT_003</field>
+            <field name="crm_interact_name">Họp trình bày giải pháp</field>
+            <field name="customer_id" ref="demo_customer_9" />
+            <field name="interaction_type">meeting</field>
+            <field name="date">2026-01-10 10:00:00</field>
+            <field name="note">Trình bày demo trực tiếp tại văn phòng FPT.</field>
+        </record>
+        <record id="demo_interact_4" model="crm_interact">
+            <field name="crm_interact_id">INT_004</field>
+            <field name="crm_interact_name">Gọi hỏi thăm sau bán</field>
+            <field name="customer_id" ref="demo_customer_2" />
+            <field name="interaction_type">call</field>
+            <field name="date">2026-01-12 16:15:00</field>
+            <field name="note">Khách hàng hài lòng với sản phẩm.</field>
+        </record>
+        <record id="demo_interact_5" model="crm_interact">
+            <field name="crm_interact_id">INT_005</field>
+            <field name="crm_interact_name">Email chúc mừng sinh nhật</field>
+            <field name="customer_id" ref="demo_customer_4" />
+            <field name="interaction_type">email</field>
+            <field name="date">2026-02-14 08:00:00</field>
+            <field name="note">Gửi kèm voucher giảm giá 20%.</field>
+        </record>
+        <record id="demo_interact_6" model="crm_interact">
+            <field name="crm_interact_id">INT_006</field>
+            <field name="crm_interact_name">Meeting chốt hợp đồng</field>
+            <field name="customer_id" ref="demo_customer_10" />
+            <field name="interaction_type">meeting</field>
+            <field name="date">2026-02-20 09:00:00</field>
+            <field name="note">Khách hàng đồng ý các điều khoản, chuẩn bị ký.</field>
+        </record>
+        <record id="demo_interact_7" model="crm_interact">
+            <field name="crm_interact_id">INT_007</field>
+            <field name="crm_interact_name">Gọi nhắc gia hạn</field>
+            <field name="customer_id" ref="demo_customer_11" />
+            <field name="interaction_type">call</field>
+            <field name="date">2026-02-25 15:30:00</field>
+            <field name="note">Gói dịch vụ sắp hết hạn vào tháng 3.</field>
+        </record>
+        <record id="demo_interact_8" model="crm_interact">
+            <field name="crm_interact_id">INT_008</field>
+            <field name="crm_interact_name">Gửi tài liệu kỹ thuật</field>
+            <field name="customer_id" ref="demo_customer_15" />
+            <field name="interaction_type">email</field>
+            <field name="date">2026-01-18 11:45:00</field>
+            <field name="note">Khách hàng cần xem chi tiết API tích hợp.</field>
+        </record>
+        <record id="demo_interact_9" model="crm_interact">
+            <field name="crm_interact_id">INT_009</field>
+            <field name="crm_interact_name">Gặp mặt tại hội thảo</field>
+            <field name="customer_id" ref="demo_customer_3" />
+            <field name="interaction_type">meeting</field>
+            <field name="date">2026-02-05 13:00:00</field>
+            <field name="note">Trao đổi ngắn tại sự kiện Tech Expo 2026.</field>
+        </record>
+        <record id="demo_interact_10" model="crm_interact">
+            <field name="crm_interact_id">INT_010</field>
+            <field name="crm_interact_name">Gọi xử lý khiếu nại</field>
+            <field name="customer_id" ref="demo_customer_5" />
+            <field name="interaction_type">call</field>
+            <field name="date">2026-02-10 10:20:00</field>
+            <field name="note">Khách hàng báo lỗi đăng nhập, đã chuyển kỹ thuật hỗ trợ.</field>
+        </record>
+        <record id="demo_interact_11" model="crm_interact">
+            <field name="crm_interact_id">INT_011</field>
+            <field name="crm_interact_name">Email thông báo bảo trì</field>
+            <field name="customer_id" ref="demo_customer_12" />
+            <field name="interaction_type">email</field>
+            <field name="date">2026-02-22 17:00:00</field>
+            <field name="note">Hệ thống sẽ bảo trì vào cuối tuần.</field>
+        </record>
+        <record id="demo_interact_12" model="crm_interact">
+            <field name="crm_interact_id">INT_012</field>
+            <field name="crm_interact_name">Họp đánh giá dự án</field>
+            <field name="customer_id" ref="demo_customer_13" />
+            <field name="interaction_type">meeting</field>
+            <field name="date">2026-01-25 14:30:00</field>
+            <field name="note">Nghiệm thu giai đoạn 1 của dự án phần mềm.</field>
+        </record>
+        <record id="demo_interact_13" model="crm_interact">
+            <field name="crm_interact_id">INT_013</field>
+            <field name="crm_interact_name">Gọi tư vấn chương trình trả góp</field>
+            <field name="customer_id" ref="demo_customer_6" />
+            <field name="interaction_type">call</field>
+            <field name="date">2026-02-18 16:00:00</field>
+            <field name="note">Khách sinh viên quan tâm mua trả góp laptop.</field>
+        </record>
+        <record id="demo_interact_14" model="crm_interact">
+            <field name="crm_interact_id">INT_014</field>
+            <field name="crm_interact_name">Gửi thiệp chúc Tết</field>
+            <field name="customer_id" ref="demo_customer_14" />
+            <field name="interaction_type">email</field>
+            <field name="date">2026-01-28 09:00:00</field>
+            <field name="note">Gửi lời chúc mừng năm mới Bính Ngọ.</field>
+        </record>
+        <record id="demo_interact_15" model="crm_interact">
+            <field name="crm_interact_id">INT_015</field>
+            <field name="crm_interact_name">Meeting lên kế hoạch 2026</field>
+            <field name="customer_id" ref="demo_customer_7" />
+            <field name="interaction_type">meeting</field>
+            <field name="date">2026-02-27 10:00:00</field>
+            <field name="note">Bàn về việc mở rộng chi nhánh và cung cấp thêm thiết bị.</field>
+        </record>
+    </data>
+</odoo>
