@@ -1,0 +1,325 @@
+<odoo>
+    <data noupdate="0">
+
+        <record id="demo_year_2012" model="document_year">
+            <field name="name">2012</field>
+            <field name="description">Năm lưu trữ 2012</field>
+        </record>
+        <record id="demo_year_2013" model="document_year">
+            <field name="name">2013</field>
+            <field name="description">Năm lưu trữ 2013</field>
+        </record>
+        <record id="demo_year_2014" model="document_year">
+            <field name="name">2014</field>
+            <field name="description">Năm lưu trữ 2014</field>
+        </record>
+        <record id="demo_year_2015" model="document_year">
+            <field name="name">2015</field>
+            <field name="description">Năm lưu trữ 2015</field>
+        </record>
+        <record id="demo_year_2016" model="document_year">
+            <field name="name">2016</field>
+            <field name="description">Năm lưu trữ 2016</field>
+        </record>
+        <record id="demo_year_2017" model="document_year">
+            <field name="name">2017</field>
+            <field name="description">Năm lưu trữ 2017</field>
+        </record>
+        <record id="demo_year_2018" model="document_year">
+            <field name="name">2018</field>
+            <field name="description">Năm lưu trữ 2018</field>
+        </record>
+        <record id="demo_year_2019" model="document_year">
+            <field name="name">2019</field>
+            <field name="description">Năm lưu trữ 2019</field>
+        </record>
+        <record id="demo_year_2020" model="document_year">
+            <field name="name">2020</field>
+            <field name="description">Năm lưu trữ 2020</field>
+        </record>
+        <record id="demo_year_2021" model="document_year">
+            <field name="name">2021</field>
+            <field name="description">Năm lưu trữ 2021</field>
+        </record>
+        <record id="demo_year_2022" model="document_year">
+            <field name="name">2022</field>
+            <field name="description">Năm lưu trữ 2022</field>
+        </record>
+        <record id="demo_year_2023" model="document_year">
+            <field name="name">2023</field>
+            <field name="description">Năm lưu trữ 2023</field>
+        </record>
+        <record id="demo_year_2024" model="document_year">
+            <field name="name">2024</field>
+            <field name="description">Năm lưu trữ 2024</field>
+        </record>
+        <record id="demo_year_2025" model="document_year">
+            <field name="name">2025</field>
+            <field name="description">Năm hiện tại 2025</field>
+        </record>
+        <record id="demo_year_2026" model="document_year">
+            <field name="name">2026</field>
+            <field name="description">Năm tiếp theo 2026</field>
+        </record>
+
+        <record id="demo_type_qd" model="document_type">
+            <field name="name">Quyết định</field>
+            <field name="short_name">QĐ</field>
+            <field name="description">Văn bản quyết định</field>
+        </record>
+        <record id="demo_type_cv" model="document_type">
+            <field name="name">Công văn</field>
+            <field name="short_name">CV</field>
+            <field name="description">Công văn trao đổi công việc</field>
+        </record>
+        <record id="demo_type_ttr" model="document_type">
+            <field name="name">Tờ trình</field>
+            <field name="short_name">TTr</field>
+            <field name="description">Tờ trình xin ý kiến</field>
+        </record>
+        <record id="demo_type_tb" model="document_type">
+            <field name="name">Thông báo</field>
+            <field name="short_name">TB</field>
+            <field name="description">Thông báo nội bộ hoặc bên ngoài</field>
+        </record>
+        <record id="demo_type_bc" model="document_type">
+            <field name="name">Báo cáo</field>
+            <field name="short_name">BC</field>
+            <field name="description">Báo cáo tình hình hoạt động</field>
+        </record>
+        <record id="demo_type_kh" model="document_type">
+            <field name="name">Kế hoạch</field>
+            <field name="short_name">KH</field>
+            <field name="description">Kế hoạch triển khai công việc</field>
+        </record>
+        <record id="demo_type_ct" model="document_type">
+            <field name="name">Chỉ thị</field>
+            <field name="short_name">CT</field>
+            <field name="description">Chỉ thị của lãnh đạo</field>
+        </record>
+        <record id="demo_type_hd" model="document_type">
+            <field name="name">Hướng dẫn</field>
+            <field name="short_name">HD</field>
+            <field name="description">Tài liệu hướng dẫn nghiệp vụ</field>
+        </record>
+        <record id="demo_type_bb" model="document_type">
+            <field name="name">Biên bản</field>
+            <field name="short_name">BB</field>
+            <field name="description">Biên bản họp, kiểm tra</field>
+        </record>
+        <record id="demo_type_qdinh" model="document_type">
+            <field name="name">Quy định</field>
+            <field name="short_name">QuyĐ</field>
+            <field name="description">Quy định công ty</field>
+        </record>
+        <record id="demo_type_qc" model="document_type">
+            <field name="name">Quy chế</field>
+            <field name="short_name">QC</field>
+            <field name="description">Quy chế hoạt động</field>
+        </record>
+        <record id="demo_type_tm" model="document_type">
+            <field name="name">Thư mời</field>
+            <field name="short_name">TM</field>
+            <field name="description">Thư mời dự họp, sự kiện</field>
+        </record>
+        <record id="demo_type_guq" model="document_type">
+            <field name="name">Giấy uỷ quyền</field>
+            <field name="short_name">GUQ</field>
+            <field name="description">Uỷ quyền thực hiện công việc</field>
+        </record>
+        <record id="demo_type_hopdong" model="document_type">
+            <field name="name">Hợp đồng</field>
+            <field name="short_name">HĐ</field>
+            <field name="description">Hợp đồng kinh tế, lao động</field>
+        </record>
+        <record id="demo_type_nq" model="document_type">
+            <field name="name">Nghị quyết</field>
+            <field name="short_name">NQ</field>
+            <field name="description">Nghị quyết hội đồng quản trị</field>
+        </record>
+
+        <record id="demo_field_hc" model="document_field">
+            <field name="name">Hành chính - Tổng hợp</field>
+            <field name="short_name">HC</field>
+        </record>
+        <record id="demo_field_ns" model="document_field">
+            <field name="name">Nhân sự - Tiền lương</field>
+            <field name="short_name">NS</field>
+        </record>
+        <record id="demo_field_tc" model="document_field">
+            <field name="name">Kế toán - Tài chính</field>
+            <field name="short_name">TC</field>
+        </record>
+        <record id="demo_field_kd" model="document_field">
+            <field name="name">Kinh doanh - Tiếp thị</field>
+            <field name="short_name">KD</field>
+        </record>
+        <record id="demo_field_kt" model="document_field">
+            <field name="name">Kỹ thuật - Sản xuất</field>
+            <field name="short_name">KT</field>
+        </record>
+        <record id="demo_field_it" model="document_field">
+            <field name="name">Công nghệ thông tin</field>
+            <field name="short_name">IT</field>
+        </record>
+        <record id="demo_field_da" model="document_field">
+            <field name="name">Đầu tư - Dự án</field>
+            <field name="short_name">DA</field>
+        </record>
+        <record id="demo_field_pc" model="document_field">
+            <field name="name">Pháp chế - Tuân thủ</field>
+            <field name="short_name">PC</field>
+        </record>
+        <record id="demo_field_tt" model="document_field">
+            <field name="name">Thanh tra - Kiểm tra</field>
+            <field name="short_name">TT</field>
+        </record>
+        <record id="demo_field_dt" model="document_field">
+            <field name="name">Đào tạo - Phát triển</field>
+            <field name="short_name">DT</field>
+        </record>
+        <record id="demo_field_qa" model="document_field">
+            <field name="name">Quản trị chất lượng</field>
+            <field name="short_name">QA</field>
+        </record>
+        <record id="demo_field_ms" model="document_field">
+            <field name="name">Mua sắm - Vật tư</field>
+            <field name="short_name">MS</field>
+        </record>
+        <record id="demo_field_pr" model="document_field">
+            <field name="name">Truyền thông - PR</field>
+            <field name="short_name">PR</field>
+        </record>
+        <record id="demo_field_rd" model="document_field">
+            <field name="name">Nghiên cứu - Phát triển</field>
+            <field name="short_name">RD</field>
+        </record>
+        <record id="demo_field_hse" model="document_field">
+            <field name="name">An toàn - Vệ sinh lao động</field>
+            <field name="short_name">HSE</field>
+        </record>
+
+        <record id="demo_reg_den" model="document_register">
+            <field name="name">Sổ Công văn Đến 2026</field>
+            <field name="description">Lưu trữ toàn bộ công văn đến trong năm 2026</field>
+        </record>
+        <record id="demo_reg_di" model="document_register">
+            <field name="name">Sổ Công văn Đi 2026</field>
+            <field name="description">Lưu trữ toàn bộ công văn đi trong năm 2026</field>
+        </record>
+        <record id="demo_reg_qd" model="document_register">
+            <field name="name">Sổ Quyết định 2026</field>
+            <field name="description">Lưu trữ các quyết định do công ty ban hành</field>
+        </record>
+        <record id="demo_reg_ttr" model="document_register">
+            <field name="name">Sổ Tờ trình 2026</field>
+            <field name="description">Sổ theo dõi các tờ trình nội bộ</field>
+        </record>
+        <record id="demo_reg_tb" model="document_register">
+            <field name="name">Sổ Thông báo 2026</field>
+            <field name="description">Lưu trữ các thông báo chung</field>
+        </record>
+        <record id="demo_reg_kh" model="document_register">
+            <field name="name">Sổ Kế hoạch 2026</field>
+            <field name="description">Lưu trữ các kế hoạch hoạt động</field>
+        </record>
+        <record id="demo_reg_bc" model="document_register">
+            <field name="name">Sổ Báo cáo 2026</field>
+            <field name="description">Sổ lưu các báo cáo định kỳ và đột xuất</field>
+        </record>
+        <record id="demo_reg_hdtk" model="document_register">
+            <field name="name">Sổ Hợp đồng Kinh tế</field>
+            <field name="description">Quản lý hợp đồng đối tác, nhà cung cấp</field>
+        </record>
+        <record id="demo_reg_hdlđ" model="document_register">
+            <field name="name">Sổ Hợp đồng Lao động</field>
+            <field name="description">Quản lý hợp đồng nhân sự</field>
+        </record>
+        <record id="demo_reg_bb" model="document_register">
+            <field name="name">Sổ Biên bản 2026</field>
+            <field name="description">Sổ biên bản cuộc họp và kiểm tra</field>
+        </record>
+        <record id="demo_reg_ct" model="document_register">
+            <field name="name">Sổ Chỉ thị 2026</field>
+            <field name="description">Sổ theo dõi chỉ thị điều hành</field>
+        </record>
+        <record id="demo_reg_qc" model="document_register">
+            <field name="name">Sổ Quy định - Quy chế</field>
+            <field name="description">Lưu trữ văn bản mang tính pháp quy nội bộ</field>
+        </record>
+        <record id="demo_reg_khn" model="document_register">
+            <field name="name">Sổ Đơn thư khiếu nại</field>
+            <field name="description">Sổ theo dõi đơn thư, ý kiến khách hàng/nhân viên</field>
+        </record>
+        <record id="demo_reg_nb" model="document_register">
+            <field name="name">Sổ Văn bản nội bộ</field>
+            <field name="description">Lưu trữ văn bản lưu hành riêng trong công ty</field>
+        </record>
+        <record id="demo_reg_mat" model="document_register">
+            <field name="name">Sổ Văn bản mật</field>
+            <field name="description">Quản lý các tài liệu cơ mật, tuyệt mật</field>
+        </record>
+
+        <record id="demo_level_tw" model="document_agency_level">
+            <field name="name">Cấp Trung ương</field>
+            <field name="code">TW</field>
+        </record>
+        <record id="demo_level_bo" model="document_agency_level">
+            <field name="name">Cấp Bộ/Ngành</field>
+            <field name="code">BO</field>
+        </record>
+        <record id="demo_level_tc" model="document_agency_level">
+            <field name="name">Cấp Tổng Cục</field>
+            <field name="code">TC</field>
+        </record>
+        <record id="demo_level_tinh" model="document_agency_level">
+            <field name="name">Cấp Tỉnh/Thành phố</field>
+            <field name="code">TINH</field>
+        </record>
+        <record id="demo_level_so" model="document_agency_level">
+            <field name="name">Cấp Sở/Ban/Ngành Tỉnh</field>
+            <field name="code">SO</field>
+        </record>
+        <record id="demo_level_huyen" model="document_agency_level">
+            <field name="name">Cấp Huyện/Quận</field>
+            <field name="code">HUYEN</field>
+        </record>
+        <record id="demo_level_xa" model="document_agency_level">
+            <field name="name">Cấp Xã/Phường</field>
+            <field name="code">XA</field>
+        </record>
+        <record id="demo_level_td" model="document_agency_level">
+            <field name="name">Tập đoàn/Tổng công ty</field>
+            <field name="code">TDOAN</field>
+        </record>
+        <record id="demo_level_ctcp" model="document_agency_level">
+            <field name="name">Công ty Cổ phần</field>
+            <field name="code">CTCP</field>
+        </record>
+        <record id="demo_level_tnhh" model="document_agency_level">
+            <field name="name">Công ty TNHH</field>
+            <field name="code">TNHH</field>
+        </record>
+        <record id="demo_level_dnnn" model="document_agency_level">
+            <field name="name">Doanh nghiệp Nhà nước</field>
+            <field name="code">DNNN</field>
+        </record>
+        <record id="demo_level_sncl" model="document_agency_level">
+            <field name="name">Đơn vị Sự nghiệp Công lập</field>
+            <field name="code">SNCL</field>
+        </record>
+        <record id="demo_level_vien" model="document_agency_level">
+            <field name="name">Viện Nghiên cứu/Trung tâm</field>
+            <field name="code">VIEN</field>
+        </record>
+        <record id="demo_level_truong" model="document_agency_level">
+            <field name="name">Trường Đại học/Cao đẳng</field>
+            <field name="code">TRUONG</field>
+        </record>
+        <record id="demo_level_ngo" model="document_agency_level">
+            <field name="name">Tổ chức Phi chính phủ</field>
+            <field name="code">NGO</field>
+        </record>
+
+    </data>
+</odoo>

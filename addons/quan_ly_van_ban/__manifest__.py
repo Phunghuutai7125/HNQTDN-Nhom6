@@ -1,34 +1,45 @@
-# -*- coding: utf-8 -*-
 {
-    'name': "quan_ly_van_ban",
-
-    'summary': """
-        Short (1 phrase/line) summary of the module's purpose, used as
-        subtitle on modules listing or apps.openerp.com""",
-
-    'description': """
-        Long description of module's purpose
-    """,
-
+    'name': "Quản lý văn bản",
+    'summary': "Quản lý văn bản đến, văn bản đi và quy trình xử lý",
+    'description': "Ứng dụng quản lý văn bản hành chính, lịch sử và luồng xử lý.",
     'author': "FIT-DNU",
-    'website': "https://ttdn1501.aiotlabdnu.xyz/web",
-
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/data/ir_module_category_data.xml
-    # for the full list
-    'category': 'Uncategorized',
     'license': 'LGPL-3',
+    'category': 'Productivity',
     'version': '20.0.1.0.0',
-
-    # any module necessary for this one to work correctly
-    'depends': ['base'],
-
-    # always loaded
+    'depends': ['dnu_ai_base', 'mail', 'nhan_su', 'quan_ly_khach_hang'],
     'data': [
         'security/ir.access.csv',
-        'views/van_ban_den.xml',
-        'views/van_ban_di.xml',
-        'views/loai_van_ban.xml',
+        'data/document_agency_level_data.xml',
+        'data/document_external_agency_data.xml',
+        'data/document_field_data.xml',
+        'data/document_internal_department_data.xml',
+        'data/document_register_data.xml',
+        'data/document_type_data.xml',
+        'data/document_year.xml',
+        'data/seq/document_seq.xml',
+        'views/document_incoming.xml',
+        'views/document_outgoing.xml',
+        'views/document_agency_level.xml',
+        'views/document_external_agency.xml',
+        'views/document_field.xml',
+        'views/document_internal_department.xml',
+        'views/document_register.xml',
+        'views/document_type.xml',
+        'views/document_year.xml',
+        'views/document_incoming_status_wizard_view.xml',
+        'views/document_incoming_ai_views.xml',
+        'views/document_outgoing_status_wizard_view.xml',
+        'views/document_incoming_history.xml',
+        'views/document_outgoing_history.xml',
+        'views/customer_extend_view.xml',
+        'views/nhan_vien_views.xml',
         'views/menu.xml',
     ],
+    'demo': [
+        'demo/demo_master_data.xml',
+        'demo/demo_external_agency.xml',
+        'demo/demo_document_incoming.xml',
+    ],
+    'application': True,
+    'installable': True,
 }

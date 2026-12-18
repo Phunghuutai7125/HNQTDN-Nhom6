@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="document_incoming_ai_view_form" model="ir.ui.view">
+        <field name="name">document.incoming.ai.form</field>
+        <field name="model">document.incoming.ai</field>
+        <field name="arch" type="xml">
+            <form string="AI đọc và phân loại văn bản">
+                <sheet>
+                    <group>
+                        <field name="document_id"/>
+                        <field name="attachment_id"/>
+                        <button name="action_analyze" type="object" string="Phân tích bằng Gemini"
+                                class="oe_highlight"
+                                confirm="Nội dung tệp sẽ được gửi tới Gemini để phân tích. Không dùng chức năng này với văn bản mật hoặc dữ liệu không được phép chia sẻ. Tiếp tục?"/>
+                    </group>
+                    <group string="Thông tin Gemini đề xuất, hãy kiểm tra trước khi áp dụng">
+                        <field name="suggested_document_number"/>
+                        <field name="suggested_document_notation"/>
+                        <field name="suggested_issue_date"/>
+                        <field name="suggested_document_type_id"/>
+                        <field name="suggested_document_field_id"/>
+                        <field name="suggested_processing_unit_id"/>
+                        <field name="suggested_priority_level"/>
+                        <field name="suggested_summary"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_apply_suggestions" type="object" string="Áp dụng gợi ý"
+                            class="oe_highlight"/>
+                    <button string="Đóng" special="cancel" class="oe_link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

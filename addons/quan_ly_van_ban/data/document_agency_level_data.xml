@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="document_agency_level_1" model="document_agency_level">
+      <field name="name">Cấp trung ương</field>
+      <field name="code">TW</field>
+      <field name="description">Cơ quan cấp trung ương (Bộ, Ban, Ngành...)</field>
+    </record>
+
+    <record id="document_agency_level_2" model="document_agency_level">
+      <field name="name">Cấp tỉnh/thành phố</field>
+      <field name="code">TINH</field>
+      <field name="description">UBND Tỉnh, Thành phố trực thuộc trung ương</field>
+    </record>
+
+    <record id="document_agency_level_3" model="document_agency_level">
+      <field name="name">Cấp quận/huyện</field>
+      <field name="code">HUYEN</field>
+      <field name="description">UBND Quận, Huyện, Thị xã</field>
+    </record>
+
+    <record id="document_agency_level_4" model="document_agency_level">
+      <field name="name">Cấp xã/phường</field>
+      <field name="code">XA</field>
+      <field name="description">UBND Xã, Phường, Thị trấn</field>
+    </record>
+  </data>
+</odoo>
