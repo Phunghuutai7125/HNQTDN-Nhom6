@@ -57,8 +57,17 @@ class NhanVien(models.Model):
     def _default_ma_dinh_danh(self):
         for record in self:
             if record.ho_ten_dem and record.ten:
-                chu_cai_dau = ''.join([tu[0][0] for tu in record.ho_ten_dem.lower().split()])
-                record.ma_dinh_danh = record.ten.lower() + chu_cai_dau
+                import unicodedata
+
+                def bo_dau(chuoi):
+                    chuoi = chuoi.replace("đ", "d").replace("Đ", "D")
+                    return "".join(
+                        c for c in unicodedata.normalize("NFD", chuoi)
+                        if unicodedata.category(c) != "Mn"
+                    )
+
+                chu_cai_dau = ''.join([tu[0] for tu in bo_dau(record.ho_ten_dem).lower().split()])
+                record.ma_dinh_danh = bo_dau(record.ten).lower().replace(" ", "") + chu_cai_dau
     
     @api.depends("ngay_sinh")
     def _compute_tuoi(self):
@@ -70,3 +79,65 @@ class NhanVien(models.Model):
         for record in self:
             if record.tuoi < 18:
                 raise ValidationError("Tuổi không được bé hơn 18")
+
+    so_cccd = fields.Char("Số CCCD")
+    anh_cccd = fields.Binary("Ảnh CCCD")
+
+    @api.onchange("anh_cccd")
+    def _onchange_anh_cccd(self):
+        import json
+        import re
+        for record in self:
+            if not record.anh_cccd:
+                continue
+            if "nhan_su_ai_hoi" not in self.env:
+                raise ValidationError("Cần cài module nhan_su_ai để đọc CCCD.")
+            import base64
+            goc = record.anh_cccd
+            if isinstance(goc, str):
+                du_lieu = goc.encode()
+            elif isinstance(goc, (bytes, bytearray)):
+                du_lieu = bytes(goc)
+            else:
+                du_lieu = None
+                for ten in ("content", "data", "value", "raw"):
+                    v = getattr(goc, ten, None)
+                    if isinstance(v, (str, bytes, bytearray)):
+                        du_lieu = v.encode() if isinstance(v, str) else bytes(v)
+                        break
+                if du_lieu is None:
+                    du_lieu = bytes(goc)
+            # bytes ảnh thô (JPEG/PNG) thì mã hóa base64, còn lại coi như đã là base64
+            if du_lieu[:2] == b"\xff\xd8" or du_lieu[:4] == b"\x89PNG":
+                du_lieu = base64.b64encode(du_lieu)
+            anh = du_lieu.decode()
+            mime = "image/png" if anh.startswith("iVBOR") else "image/jpeg"
+            yeu_cau = (
+                "Đây là ảnh căn cước công dân Việt Nam. Trích thông tin và chỉ trả về "
+                "một JSON hợp lệ, không giải thích, với các khóa: "
+                "ho_va_ten (viết hoa chữ cái đầu mỗi từ, có dấu), "
+                "ngay_sinh (định dạng YYYY-MM-DD), que_quan, so_cccd. "
+                "Thông tin nào không đọc được thì để chuỗi rỗng."
+            )
+            van_ban = self.env["nhan_su_ai_hoi"].sudo()._ocr_anh(anh, mime, yeu_cau)
+            van_ban = re.sub(r"^```(?:json)?|```$", "", van_ban.strip(), flags=re.M).strip()
+            try:
+                du_lieu = json.loads(van_ban)
+            except ValueError:
+                raise ValidationError("Không đọc được CCCD, AI trả về: %s" % van_ban[:200])
+
+            ho_va_ten = (du_lieu.get("ho_va_ten") or "").strip().split()
+            if len(ho_va_ten) >= 2:
+                record.ten = ho_va_ten[-1]
+                record.ho_ten_dem = " ".join(ho_va_ten[:-1])
+            elif ho_va_ten:
+                record.ten = ho_va_ten[0]
+            if du_lieu.get("ngay_sinh"):
+                try:
+                    record.ngay_sinh = fields.Date.from_string(du_lieu["ngay_sinh"])
+                except (ValueError, TypeError):
+                    pass
+            if du_lieu.get("que_quan"):
+                record.que_quan = du_lieu["que_quan"]
+            if du_lieu.get("so_cccd"):
+                record.so_cccd = du_lieu["so_cccd"]

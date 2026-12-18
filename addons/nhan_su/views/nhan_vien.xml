@@ -29,6 +29,10 @@
                                 <field name="so_nguoi_bang_tuoi"/>
                             </group>
                         </group>
+                                                <group string="Căn cước công dân (chọn ảnh để tự điền thông tin)">
+                            <field name="anh_cccd" widget="image" options="{'size': [300, 200]}"/>
+                            <field name="so_cccd"/>
+                        </group>
                         <notebook>
                             <page string="Danh sách lịch sử công tác">
                                 <field name="lich_su_cong_tac_ids"/>
