@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_campaign_1" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_001</field>
+            <field name="marketing_campaign_name">Chiến dịch Xuân Gắn Kết 2025</field>
+            <field name="start_date">2025-01-01</field>
+            <field name="end_date">2025-02-28</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_1'), ref('demo_customer_2'), ref('demo_customer_8')])]" />
+        </record>
+
+        <record id="demo_campaign_2" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_002</field>
+            <field name="marketing_campaign_name">Khuyến mãi Mùa Hè Sôi Động</field>
+            <field name="start_date">2025-05-01</field>
+            <field name="end_date">2025-07-31</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_3'), ref('demo_customer_4')])]" />
+        </record>
+        <record id="demo_campaign_3" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_003</field>
+            <field name="marketing_campaign_name">Tri ân khách hàng B2B Quý 1</field>
+            <field name="start_date">2025-03-01</field>
+            <field name="end_date">2025-03-31</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_9'), ref('demo_customer_10'), ref('demo_customer_11')])]" />
+        </record>
+        <record id="demo_campaign_4" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_004</field>
+            <field name="marketing_campaign_name">Email Marketing: Sản phẩm mới</field>
+            <field name="start_date">2025-04-10</field>
+            <field name="end_date">2025-04-20</field>
+        </record>
+        <record id="demo_campaign_5" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_005</field>
+            <field name="marketing_campaign_name">Giảm giá 50% dịp Lễ 30/4 - 1/5</field>
+            <field name="start_date">2025-04-25</field>
+            <field name="end_date">2025-05-05</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_5'), ref('demo_customer_6')])]" />
+        </record>
+        <record id="demo_campaign_6" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_006</field>
+            <field name="marketing_campaign_name">Hội thảo Trực tuyến Khách hàng VIP</field>
+            <field name="start_date">2025-06-15</field>
+            <field name="end_date">2025-06-16</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_7'), ref('demo_customer_14')])]" />
+        </record>
+        <record id="demo_campaign_7" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_007</field>
+            <field name="marketing_campaign_name">Chiến dịch Back To School 2025</field>
+            <field name="start_date">2025-08-01</field>
+            <field name="end_date">2025-09-15</field>
+        </record>
+        <record id="demo_campaign_8" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_008</field>
+            <field name="marketing_campaign_name">Tặng Voucher Mùa Thu</field>
+            <field name="start_date">2025-09-01</field>
+            <field name="end_date">2025-09-30</field>
+        </record>
+        <record id="demo_campaign_9" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_009</field>
+            <field name="marketing_campaign_name">Chiến dịch Flash Sale Black Friday</field>
+            <field name="start_date">2025-11-20</field>
+            <field name="end_date">2025-11-30</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_1'), ref('demo_customer_12'), ref('demo_customer_15')])]" />
+        </record>
+        <record id="demo_campaign_10" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_010</field>
+            <field name="marketing_campaign_name">Merry Christmas Sale</field>
+            <field name="start_date">2025-12-15</field>
+            <field name="end_date">2025-12-25</field>
+        </record>
+        <record id="demo_campaign_11" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_011</field>
+            <field name="marketing_campaign_name">Chăm sóc khách hàng cũ (Tháng 1)</field>
+            <field name="start_date">2026-01-05</field>
+            <field name="end_date">2026-01-31</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_2'), ref('demo_customer_13')])]" />
+        </record>
+        <record id="demo_campaign_12" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_012</field>
+            <field name="marketing_campaign_name">Giới thiệu Dịch vụ ERP Doanh nghiệp</field>
+            <field name="start_date">2026-02-01</field>
+            <field name="end_date">2026-03-31</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_8'), ref('demo_customer_9'), ref('demo_customer_10')])]" />
+        </record>
+        <record id="demo_campaign_13" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_013</field>
+            <field name="marketing_campaign_name">Khảo sát ý kiến người dùng Q1/2026</field>
+            <field name="start_date">2026-03-01</field>
+            <field name="end_date">2026-03-15</field>
+        </record>
+        <record id="demo_campaign_14" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_014</field>
+            <field name="marketing_campaign_name">Chiến dịch SMS Marketing</field>
+            <field name="start_date">2026-04-01</field>
+            <field name="end_date">2026-04-10</field>
+        </record>
+        <record id="demo_campaign_15" model="marketing_campaign">
+            <field name="marketing_campaign_id">MKT_015</field>
+            <field name="marketing_campaign_name">Kỷ niệm sinh nhật Công ty 10 năm</field>
+            <field name="start_date">2026-05-01</field>
+            <field name="end_date">2026-05-31</field>
+            <field name="customer_ids"
+                eval="[(6, 0, [ref('demo_customer_1'), ref('demo_customer_5'), ref('demo_customer_11'), ref('demo_customer_15')])]" />
+        </record>
+    </data>
+</odoo>

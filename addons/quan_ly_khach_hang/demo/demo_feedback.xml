@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_fb_1" model="feedback">
+            <field name="feedback_id">FB_001</field>
+            <field name="feedback_name">Phản hồi thái độ nhân viên</field>
+            <field name="customer_id" ref="demo_customer_1" />
+            <field name="feedback">Kỹ thuật viên nhiệt tình, hỗ trợ cài đặt nhanh chóng.</field>
+            <field name="feedback_date">2026-02-13 10:00:00</field>
+            <field name="rating">5</field>
+        </record>
+
+        <record id="demo_fb_2" model="feedback">
+            <field name="feedback_id">FB_002</field>
+            <field name="feedback_name">Sự cố đứt cáp quang</field>
+            <field name="customer_id" ref="demo_customer_9" />
+            <field name="feedback">Mạng chập chờn liên tục 2 ngày nay, ảnh hưởng nghiêm trọng đến
+                tiến độ công việc của công ty.</field>
+            <field name="feedback_date">2026-02-28 08:30:00</field>
+            <field name="rating">1</field>
+        </record>
+
+        <record id="demo_fb_3" model="feedback">
+            <field name="feedback_id">FB_003</field>
+            <field name="feedback_name">Góp ý về giao diện phần mềm</field>
+            <field name="customer_id" ref="demo_customer_5" />
+            <field name="feedback">Giao diện hơi khó nhìn trên mobile, cần tối ưu lại các nút bấm.</field>
+            <field name="feedback_date">2026-02-15 14:00:00</field>
+            <field name="rating">3</field>
+        </record>
+        <record id="demo_fb_4" model="feedback">
+            <field name="feedback_id">FB_004</field>
+            <field name="feedback_name">Đánh giá dịch vụ chụp ảnh</field>
+            <field name="customer_id" ref="demo_customer_4" />
+            <field name="feedback">Hình ảnh sắc nét, góc chụp đẹp. Rất hài lòng!</field>
+            <field name="feedback_date">2026-02-27 16:45:00</field>
+            <field name="rating">5</field>
+        </record>
+
+        <record id="demo_fb_5" model="feedback">
+            <field name="feedback_id">FB_005</field>
+            <field name="feedback_name">Phàn nàn giao hàng chậm</field>
+            <field name="customer_id" ref="demo_customer_15" />
+            <field name="feedback">Hẹn giao lô laptop vào ngày 18 mà đến 19 mới thấy giao. Nhân viên
+                giao hàng không gọi báo trước.</field>
+            <field name="feedback_date">2026-02-20 09:15:00</field>
+            <field name="rating">2</field>
+        </record>
+
+        <record id="demo_fb_6" model="feedback">
+            <field name="feedback_id">FB_006</field>
+            <field name="feedback_name">Đánh giá tư vấn viên</field>
+            <field name="customer_id" ref="demo_customer_3" />
+            <field name="feedback">Tư vấn viên cung cấp thông tin chi tiết, dễ hiểu về các gói
+                hosting.</field>
+            <field name="feedback_date">2026-01-20 11:20:00</field>
+            <field name="rating">4</field>
+        </record>
+        <record id="demo_fb_7" model="feedback">
+            <field name="feedback_id">FB_007</field>
+            <field name="feedback_name">Phản hồi chất lượng camera</field>
+            <field name="customer_id" ref="demo_customer_10" />
+            <field name="feedback">Camera quay đêm bị nhiễu hột, không rõ nét bằng thông số quảng
+                cáo.</field>
+            <field name="feedback_date">2026-02-26 15:30:00</field>
+            <field name="rating">3</field>
+        </record>
+        <record id="demo_fb_8" model="feedback">
+            <field name="feedback_id">FB_008</field>
+            <field name="feedback_name">Khen thưởng đội hỗ trợ IT</field>
+            <field name="customer_id" ref="demo_customer_14" />
+            <field name="feedback">Team support đã xử lý sự cố server vào lúc 2h sáng rất chuyên
+                nghiệp. Cảm ơn các bạn.</field>
+            <field name="feedback_date">2026-02-10 09:00:00</field>
+            <field name="rating">5</field>
+        </record>
+        <record id="demo_fb_9" model="feedback">
+            <field name="feedback_id">FB_009</field>
+            <field name="feedback_name">Góp ý thủ tục giấy tờ</field>
+            <field name="customer_id" ref="demo_customer_2" />
+            <field name="feedback">Thủ tục nghiệm thu còn rườm rà, phải in quá nhiều bản cứng.</field>
+            <field name="feedback_date">2026-02-19 13:45:00</field>
+            <field name="rating">3</field>
+        </record>
+        <record id="demo_fb_10" model="feedback">
+            <field name="feedback_id">FB_010</field>
+            <field name="feedback_name">Đánh giá gói bảo trì</field>
+            <field name="customer_id" ref="demo_customer_12" />
+            <field name="feedback">Kỹ thuật viên làm việc đúng quy trình, sạch sẽ.</field>
+            <field name="feedback_date">2026-02-28 17:00:00</field>
+            <field name="rating">4</field>
+        </record>
+        <record id="demo_fb_11" model="feedback">
+            <field name="feedback_id">FB_011</field>
+            <field name="feedback_name">Đánh giá tiến độ dự án</field>
+            <field name="customer_id" ref="demo_customer_8" />
+            <field name="feedback">Hoàn thành đúng tiến độ cam kết trong hợp đồng.</field>
+            <field name="feedback_date">2026-01-15 10:30:00</field>
+            <field name="rating">5</field>
+        </record>
+        <record id="demo_fb_12" model="feedback">
+            <field name="feedback_id">FB_012</field>
+            <field name="feedback_name">Góp ý nội dung PR</field>
+            <field name="customer_id" ref="demo_customer_7" />
+            <field name="feedback">Bài viết hay nhưng cần bổ sung thêm một số hình ảnh thực tế của
+                nhà máy.</field>
+            <field name="feedback_date">2026-02-25 14:10:00</field>
+            <field name="rating">4</field>
+        </record>
+        <record id="demo_fb_13" model="feedback">
+            <field name="feedback_id">FB_013</field>
+            <field name="feedback_name">Phản hồi thiết bị AI</field>
+            <field name="customer_id" ref="demo_customer_11" />
+            <field name="feedback">Hệ thống AI nhận diện khuôn mặt đôi lúc bị chậm khi thiếu sáng.</field>
+            <field name="feedback_date">2026-03-01 08:45:00</field>
+            <field name="rating">3</field>
+        </record>
+        <record id="demo_fb_14" model="feedback">
+            <field name="feedback_id">FB_014</field>
+            <field name="feedback_name">Đánh giá chiến dịch marketing</field>
+            <field name="customer_id" ref="demo_customer_13" />
+            <field name="feedback">Hiệu quả mang lại vượt mức kỳ vọng, tỉ lệ chuyển đổi tăng 15%.</field>
+            <field name="feedback_date">2026-02-10 16:20:00</field>
+            <field name="rating">5</field>
+        </record>
+        <record id="demo_fb_15" model="feedback">
+            <field name="feedback_id">FB_015</field>
+            <field name="feedback_name">Phản hồi dịch vụ trả góp</field>
+            <field name="customer_id" ref="demo_customer_6" />
+            <field name="feedback">Quy trình duyệt hồ sơ nhanh gọn, nhân viên tài chính hướng dẫn
+                tận tình.</field>
+            <field name="feedback_date">2026-02-21 11:30:00</field>
+            <field name="rating">5</field>
+        </record>
+    </data>
+</odoo>

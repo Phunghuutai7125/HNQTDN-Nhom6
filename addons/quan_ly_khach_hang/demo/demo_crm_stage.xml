@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_stage_1" model="crm_stage">
+            <field name="name">1. Khám phá</field>
+            <field name="sequence">1</field>
+            <field name="probability">5.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_2" model="crm_stage">
+            <field name="name">2. Tiếp cận ban đầu</field>
+            <field name="sequence">2</field>
+            <field name="probability">10.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_3" model="crm_stage">
+            <field name="name">3. Phân tích nhu cầu</field>
+            <field name="sequence">3</field>
+            <field name="probability">20.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_4" model="crm_stage">
+            <field name="name">4. Trình bày giải pháp</field>
+            <field name="sequence">4</field>
+            <field name="probability">30.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_5" model="crm_stage">
+            <field name="name">5. Gửi báo giá</field>
+            <field name="sequence">5</field>
+            <field name="probability">40.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_6" model="crm_stage">
+            <field name="name">6. Đàm phán (Vòng 1)</field>
+            <field name="sequence">6</field>
+            <field name="probability">50.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_7" model="crm_stage">
+            <field name="name">7. Đàm phán (Vòng 2)</field>
+            <field name="sequence">7</field>
+            <field name="probability">60.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_8" model="crm_stage">
+            <field name="name">8. Thống nhất điều khoản</field>
+            <field name="sequence">8</field>
+            <field name="probability">70.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_9" model="crm_stage">
+            <field name="name">9. Chờ ký hợp đồng</field>
+            <field name="sequence">9</field>
+            <field name="probability">85.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_10" model="crm_stage">
+            <field name="name">10. Đã ký hợp đồng</field>
+            <field name="sequence">10</field>
+            <field name="probability">100.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_11" model="crm_stage">
+            <field name="name">11. Triển khai dịch vụ</field>
+            <field name="sequence">11</field>
+            <field name="probability">100.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_12" model="crm_stage">
+            <field name="name">12. Nghiệm thu</field>
+            <field name="sequence">12</field>
+            <field name="probability">100.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_13" model="crm_stage">
+            <field name="name">13. Chờ thanh toán</field>
+            <field name="sequence">13</field>
+            <field name="probability">100.0</field>
+            <field name="fold">False</field>
+        </record>
+        <record id="demo_stage_14" model="crm_stage">
+            <field name="name">14. Hoàn tất</field>
+            <field name="sequence">14</field>
+            <field name="probability">100.0</field>
+            <field name="fold">True</field>
+        </record>
+        <record id="demo_stage_15" model="crm_stage">
+            <field name="name">15. Thất bại / Hủy</field>
+            <field name="sequence">15</field>
+            <field name="probability">0.0</field>
+            <field name="fold">True</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_customer_1" model="customer">
+            <field name="customer_name">Nguyễn Văn An</field>
+            <field name="email">nguyen.van.an@gmail.com</field>
+            <field name="phone">0901234561</field>
+            <field name="customer_type">individual</field>
+            <field name="gender">male</field>
+            <field name="date_of_birth">1990-05-15</field>
+            <field name="income_level">20-50tr</field>
+            <field name="customer_status">active</field>
+        </record>
+        <record id="demo_customer_2" model="customer">
+            <field name="customer_name">Trần Thị Bích</field>
+            <field name="email">tranbich92@yahoo.com</field>
+            <field name="phone">0912345672</field>
+            <field name="customer_type">individual</field>
+            <field name="gender">female</field>
+            <field name="date_of_birth">1992-08-20</field>
+            <field name="income_level">0-20tr</field>
+        </record>
+        <record id="demo_customer_3" model="customer">
+            <field name="customer_name">Lê Hoàng Nam</field>
+            <field name="email">nam.lehoang@outlook.com</field>
+            <field name="phone">0987654323</field>
+            <field name="customer_type">individual</field>
+            <field name="gender">male</field>
+            <field name="date_of_birth">1985-11-02</field>
+            <field name="income_level">50-70tr</field>
+        </record>
+        <record id="demo_customer_4" model="customer">
+            <field name="customer_name">Phạm Thị Dung</field>
+            <field name="email">pham.dung@congty.vn</field>
+            <field name="phone">0934567894</field>
+            <field name="customer_type">individual</field>
+            <field name="gender">female</field>
+            <field name="date_of_birth">1995-02-14</field>
+            <field name="income_level">20-50tr</field>
+        </record>
+        <record id="demo_customer_5" model="customer">
+            <field name="customer_name">Hoàng Quang Cường</field>
+            <field name="email">cuong.hq@gmail.com</field>
+            <field name="phone">+84961234565</field>
+            <field name="customer_type">individual</field>
+            <field name="gender">male</field>
+            <field name="date_of_birth">1988-07-30</field>
+            <field name="income_level">70-100tr</field>
+        </record>
+        <record id="demo_customer_6" model="customer">
+            <field name="customer_name">Vũ Thanh Hà</field>
+            <field name="email">thanhha.vu@gmail.com</field>
+            <field name="phone">0978123456</field>
+            <field name="customer_type">individual</field>
+            <field name="gender">female</field>
+            <field name="date_of_birth">2000-12-01</field>
+            <field name="income_level">0-20tr</field>
+        </record>
+        <record id="demo_customer_7" model="customer">
+            <field name="customer_name">Đặng Văn Khoa</field>
+            <field name="email">khoa.dang@business.com</field>
+            <field name="phone">0945678127</field>
+            <field name="customer_type">individual</field>
+            <field name="gender">male</field>
+            <field name="date_of_birth">1980-04-10</field>
+            <field name="income_level">100tr+</field>
+        </record>
+
+        <record id="demo_customer_8" model="customer">
+            <field name="customer_name">Người đại diện Vingroup</field>
+            <field name="email">contact@vingroup.net</field>
+            <field name="phone">0243123458</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">Tập đoàn Vingroup</field>
+            <field name="tax_code">0101245486</field>
+            <field name="customer_status">active</field>
+        </record>
+        <record id="demo_customer_9" model="customer">
+            <field name="customer_name">Đại diện FPT</field>
+            <field name="email">info@fpt.com.vn</field>
+            <field name="phone">0247300730</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">Công ty Cổ phần FPT</field>
+            <field name="tax_code">0101248141</field>
+            <field name="customer_status">active</field>
+        </record>
+        <record id="demo_customer_10" model="customer">
+            <field name="customer_name">Đại diện Viettel</field>
+            <field name="email">cskh@viettel.com.vn</field>
+            <field name="phone">0989198198</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">Tập đoàn Viettel</field>
+            <field name="tax_code">0100109106</field>
+            <field name="customer_status">active</field>
+        </record>
+        <record id="demo_customer_11" model="customer">
+            <field name="customer_name">Đại diện Vinamilk</field>
+            <field name="email">vinamilk@vinamilk.com.vn</field>
+            <field name="phone">0285415555</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">CTCP Sữa Việt Nam</field>
+            <field name="tax_code">0300588569</field>
+            <field name="customer_status">active</field>
+        </record>
+        <record id="demo_customer_12" model="customer">
+            <field name="customer_name">Đại diện Hòa Phát</field>
+            <field name="email">banhang@hoaphat.com.vn</field>
+            <field name="phone">0243628201</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">Tập đoàn Hòa Phát</field>
+            <field name="tax_code">0900189284</field>
+        </record>
+        <record id="demo_customer_13" model="customer">
+            <field name="customer_name">Đại diện Masan</field>
+            <field name="email">investor@masangroup.com</field>
+            <field name="phone">0286256386</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">Tập đoàn Masan</field>
+            <field name="tax_code">0303576603</field>
+        </record>
+        <record id="demo_customer_14" model="customer">
+            <field name="customer_name">Đại diện Techcombank</field>
+            <field name="email">call_center@techcombank.com.vn</field>
+            <field name="phone">0243944636</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">Ngân hàng Techcombank</field>
+            <field name="tax_code">0100230800</field>
+            <field name="customer_status">active</field>
+        </record>
+        <record id="demo_customer_15" model="customer">
+            <field name="customer_name">Đại diện Thế Giới Di Động</field>
+            <field name="email">cskh@thegioididong.com</field>
+            <field name="phone">0283812596</field>
+            <field name="customer_type">company</field>
+            <field name="company_name">CTCP Đầu tư Thế Giới Di Động</field>
+            <field name="tax_code">0303217354</field>
+            <field name="customer_status">active</field>
+        </record>
+    </data>
+</odoo>
