@@ -48,10 +48,16 @@ Dùng `Ctrl+C` trong Terminal đang chạy Odoo hoặc `./stop.sh` trước khi 
 
 ## Module thực hành
 
+Các module của đề tài NHOM6-PHT đã được port sang Odoo 20. Khi cài mới, dùng database mới; không kết nối database Odoo 15 hoặc database Odoo 20 đang có dữ liệu văn bản cũ.
+
 | Module | Nội dung |
 | --- | --- |
 | [Nhân sự](addons/nhan_su) | Quản lý hồ sơ nhân viên, đơn vị, chức vụ, lịch sử công tác và chứng chỉ. |
-| [Quản lý văn bản](addons/quan_ly_van_ban) | Theo dõi văn bản đến, văn bản đi và danh mục loại văn bản. |
+| [Quản lý khách hàng](addons/quan_ly_khach_hang) | Quản lý khách hàng, cơ hội, hợp đồng, giao dịch và chăm sóc khách hàng. |
+| [Quản lý văn bản](addons/quan_ly_van_ban) | Theo dõi văn bản đến, văn bản đi, danh mục và lịch sử xử lý. |
+| [Liên thông khách hàng - văn bản](addons/quan_ly_khach_hang_quan_ly_van_ban) | Tự động lập văn bản từ hợp đồng và phản hồi khách hàng. |
+| [DNU AI Base](addons/dnu_ai_base) | Kết nối Gemini dùng chung, kiểm tra đầu vào và xử lý lỗi API. |
+| [Trợ lý AI nhân sự](addons/nhan_su_ai) | Hỏi đáp dữ liệu nhân sự bằng tiếng Việt và OCR ảnh. |
 | [Auto Backup](addons/auto_backup) | Cấu hình lịch sao lưu cơ sở dữ liệu vào máy cục bộ hoặc qua SFTP. |
 | [MuK Backend Theme](addons/muk_web_theme) | Giao diện quản trị và thanh điều hướng cho Odoo Community. |
 
@@ -63,11 +69,33 @@ Chạy các lệnh sau trong thư mục repo để nạp lại định nghĩa gi
 git pull --ff-only
 ./stop.sh
 ./venv/bin/python odoo-bin.py -c odoo-wsl.conf \
-  -u nhan_su,quan_ly_van_ban --no-http --stop-after-init
+  -u dnu_ai_base,nhan_su,nhan_su_ai,quan_ly_khach_hang,quan_ly_van_ban \
+  --no-http --stop-after-init
 ./start.sh
 ```
 
 Nếu chỉ sửa một module trong đồ án, truyền tên module đó cho `-u`. Tệp `odoo-wsl.conf` là cấu hình cục bộ do script tạo.
+
+  Để bật các tính năng AI, đặt biến môi trường `GEMINI_API_KEY` trước khi chạy Odoo hoặc tạo System Parameter `dnu_ai_base.gemini_api_key` trong **Settings → Technical → Parameters → System Parameters**. Có thể đặt model bằng `dnu_ai_base.gemini_model`. Không lưu API key trong mã nguồn. Khi người dùng chạy phân tích, nội dung phản hồi, ghi chú tương tác hoặc tệp văn bản được gửi tới Google Gemini; không gửi văn bản mật hoặc dữ liệu không được phép chia sẻ. Hỏi dữ liệu khách hàng bằng tiếng Việt chỉ gửi câu hỏi tới Gemini; kết quả khách hàng được truy vấn trong Odoo theo quyền người dùng và không gửi ngược lên Gemini. Mọi phân tích AI là gợi ý để người dùng xem xét, không tự động đổi trạng thái hay chuyển xử lý.
+
+  Để tạo database thực hành mới có sẵn dữ liệu mẫu, đặt `db_name` trong `odoo-wsl.conf` sang tên database mới rồi chạy `ODOO_WITH_DEMO=1 ./start.sh` lần đầu. Chỉ có tác dụng khi các module được cài lần đầu trên database đó; không tự chèn dữ liệu mẫu vào database đã cài module.
+
+  Dữ liệu demo QLVB hiện gồm danh mục và văn bản đến. Demo văn bản đi chưa được bật vì tệp mẫu tham chiếu các mã nhân viên không có trong module `nhan_su`.
+
+  Để bật thông báo Telegram khi xác nhận hợp đồng, tạo hai System Parameters trong **Settings → Technical → Parameters → System Parameters**:
+
+- `quan_ly_khach_hang.telegram_bot_token`
+- `quan_ly_khach_hang.telegram_chat_id`
+
+Không lưu token trong mã nguồn. Nếu không cấu hình, hợp đồng và nhiệm vụ vẫn được tạo; Odoo ghi cảnh báo rằng thông báo Telegram chưa được cấu hình.
+
+Để chạy trên database riêng trong WSL, đặt tên database khi tạo cấu hình lần đầu:
+
+```bash
+ODOO_DATABASE=ttdn_nhom6_odoo20 ./start.sh
+```
+
+Nếu `odoo-wsl.conf` đã tồn tại, sửa `db_name` trong tệp đó sang `ttdn_nhom6_odoo20` trước khi chạy `./start.sh`; script không ghi đè cấu hình hiện có.
 
 ## Xử lý lỗi thường gặp
 
@@ -90,7 +118,7 @@ docker compose up -d --wait
 cp -n odoo.conf.template odoo.conf
 
 python odoo-bin.py -c odoo.conf -d ttdn_odoo20 \
-  -i nhan_su,quan_ly_van_ban,auto_backup,muk_web_theme \
+  -i nhan_su,dnu_ai_base,nhan_su_ai,quan_ly_khach_hang,quan_ly_van_ban,auto_backup,muk_web_theme \
   --without-demo --stop-after-init
 python odoo-bin.py -c odoo.conf -d ttdn_odoo20
 ```

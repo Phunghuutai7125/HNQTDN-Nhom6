@@ -74,11 +74,21 @@ fi
 
 database=$(venv/bin/python -c 'import configparser, sys; c = configparser.ConfigParser(); c.read(sys.argv[1]); print(c.get("options", "db_name"))' "$config")
 installed=$(psql -d "$database" -Atqc "SELECT count(*) FROM ir_module_module
-    WHERE state = 'installed' AND name IN ('nhan_su', 'quan_ly_van_ban', 'auto_backup', 'muk_web_theme')" 2>/dev/null || true)
-if [[ $installed != 4 ]]; then
+    WHERE state = 'installed' AND name IN ('nhan_su', 'dnu_ai_base', 'nhan_su_ai',
+    'quan_ly_khach_hang', 'quan_ly_van_ban', 'auto_backup', 'muk_web_theme')" 2>/dev/null || true)
+if [[ ${ODOO_WITH_DEMO:-0} != 0 && ${ODOO_WITH_DEMO:-0} != 1 ]]; then
+    printf 'ODOO_WITH_DEMO must be 0 or 1.\n' >&2
+    exit 2
+fi
+
+if [[ $installed != 7 ]]; then
+    demo_args=(--without-demo)
+    if [[ ${ODOO_WITH_DEMO:-0} == 1 ]]; then
+        demo_args=()
+    fi
     venv/bin/python odoo-bin.py -c "$config" -d "$database" \
-        -i nhan_su,quan_ly_van_ban,auto_backup,muk_web_theme \
-        --without-demo --stop-after-init
+        -i nhan_su,dnu_ai_base,nhan_su_ai,quan_ly_khach_hang,quan_ly_van_ban,auto_backup,muk_web_theme \
+        "${demo_args[@]}" --stop-after-init
 fi
 
 exec venv/bin/python odoo-bin.py -c "$config"
