@@ -17,7 +17,7 @@ class Contract(models.Model):
     customer_id = fields.Many2one('customer', string="Khách hàng", required=True, ondelete='cascade')
     start_date = fields.Date("Ngày bắt đầu hợp đồng", required=True)
     end_date = fields.Date("Ngày kết thúc hợp đồng", required=True)
-    
+
     # --- NÂNG CẤP: Bổ sung trạng thái 'Nháp' làm mặc định để có luồng duyệt ---
     state = fields.Selection([
         ('draft', 'Nháp / Chờ ký'),
@@ -38,26 +38,33 @@ class Contract(models.Model):
     def action_ky_ket_hop_dong(self):
         """Hàm này kích hoạt khi Sales bấm chốt hợp đồng"""
         for record in self:
+            if record.state != 'draft':
+                continue
             # 1. Đổi trạng thái hợp đồng thành "Đang hoạt động"
             record.write({'state': 'active'})
-            
+
             # 2. TÁC VỤ NHÂN SỰ & CÔNG VIỆC: Giao nhiệm vụ triển khai
             nhan_vien_phu_trach_name = "Chưa có người nhận"
-            
+
             if 'project_task' in self.env and 'nhan_vien' in self.env:
                 # Quét tự động: Tìm 1 nhân viên đang có trạng thái "Đang làm việc" để giao việc
                 nhan_vien_phu_trach = self.env['nhan_vien'].sudo().search([], limit=1)
-                
+
                 if nhan_vien_phu_trach:
                     nhan_vien_phu_trach_name = nhan_vien_phu_trach.ho_va_ten
 
-                self.env['project_task'].sudo().create({
-                    'project_task_id': f"TASK-{record.contract_id}",
-                    'customer_id': record.customer_id.id,
-                    'name': f"[Bắt đầu triển khai] Hợp đồng: {record.contract_name}",
-                    'deadline': record.end_date,
-                    'nhan_vien_id': nhan_vien_phu_trach.id if nhan_vien_phu_trach else False,
-                })
+                task_id = f"TASK-{record.contract_id}"
+                task = self.env['project_task'].sudo().search([
+                    ('project_task_id', '=', task_id),
+                ], limit=1)
+                if not task:
+                    self.env['project_task'].sudo().create({
+                        'project_task_id': task_id,
+                        'customer_id': record.customer_id.id,
+                        'name': f"[Bắt đầu triển khai] Hợp đồng: {record.contract_name}",
+                        'deadline': record.end_date,
+                        'nhan_vien_id': nhan_vien_phu_trach.id if nhan_vien_phu_trach else False,
+                    })
 
             # TÁC VỤ THÔNG BÁO: Gửi tiến độ hợp đồng tới nhóm Telegram nếu đã cấu hình.
             config = self.env['ir.config_parameter'].sudo()

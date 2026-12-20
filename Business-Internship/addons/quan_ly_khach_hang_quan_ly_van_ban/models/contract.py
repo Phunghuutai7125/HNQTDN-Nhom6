@@ -6,6 +6,7 @@ class Contract(models.Model):
     _inherit = 'contract'
 
     def action_ky_ket_hop_dong(self):
+        draft_contracts = self.filtered(lambda contract: contract.state == "draft")
         result = super().action_ky_ket_hop_dong()
         registers = self.env['document_register']
         document_types = self.env['document_type']
@@ -20,10 +21,17 @@ class Contract(models.Model):
                 "Configure a document register and document type before confirming contracts."
             ))
 
-        for contract in self:
+        for contract in draft_contracts:
+            document_number = contract.contract_id or f"HD-{contract.id}"
+            document = documents.search([
+                ('document_number', '=', document_number),
+                ('document_notation', '=', 'HĐ-KH'),
+            ], limit=1)
+            if document:
+                continue
             documents.create({
-                'name': f"{contract.contract_id}/HĐ-KH",
-                'document_number': contract.contract_id or f"HD-{contract.id}",
+                'name': f"{document_number}/HĐ-KH",
+                'document_number': document_number,
                 'document_notation': 'HĐ-KH',
                 'register_id': register.id,
                 'document_type_id': document_type.id,
