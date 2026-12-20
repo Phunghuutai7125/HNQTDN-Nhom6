@@ -8,9 +8,9 @@ class DocumentIncoming(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
     # --- 1. LIÊN KẾT MODULE KHÁCH HÀNG ---
-    customer_id = fields.Many2one('customer', string='Khách hàng/Đối tác gửi', tracking=True, 
+    customer_id = fields.Many2one('customer', string='Khách hàng/Đối tác gửi', tracking=True,
                                  help="Chọn khách hàng nếu văn bản này đến từ đối tác đã lưu trong CRM")
-    
+
     # --- 2. THÔNG TIN ĐỊNH DANH ---
     name = fields.Char(string='Số / Ký hiệu', required=True, tracking=True)
     register_id = fields.Many2one('document_register', string='Sổ văn bản', required=True)
@@ -23,7 +23,7 @@ class DocumentIncoming(models.Model):
     )
     document_number = fields.Char(string='Số văn bản', required=True, tracking=True)
     document_notation = fields.Char(string='Ký hiệu', required=True, tracking=True)
-    
+
     issuing_agency_id = fields.Many2one('document_external_agency', string='Cơ quan ban hành')
 
     # --- 3. THỜI GIAN VÀ NỘI DUNG ---
@@ -34,12 +34,12 @@ class DocumentIncoming(models.Model):
 
     # --- 4. LIÊN KẾT MODULE NHÂN SỰ ---
     signer_id = fields.Many2one('nhan_vien', string='Người ký (Bên gửi)', help="Người ký trên văn bản gốc")
-    signer_position = fields.Many2one('chuc_vu', string='Chức vụ người ký', 
+    signer_position = fields.Many2one('chuc_vu', string='Chức vụ người ký',
                                      compute='_compute_signer_position', store=True)
 
     document_type_id = fields.Many2one('document_type', string='Loại văn bản', required=True)
     document_field_id = fields.Many2one('document_field', string='Lĩnh vực')
-    
+
     priority_level = fields.Selection([
         ('normal', 'Bình thường'),
         ('urgent', 'Khẩn'),
@@ -90,16 +90,17 @@ class DocumentIncoming(models.Model):
     processed_datetime = fields.Datetime(string='Ngày hoàn thành')
 
     # --- LOGIC ---
-    @api.depends('signer_id')
+    @api.depends('signer_id', 'signer_id.lich_su_cong_tac_ids')
     def _compute_signer_position(self):
         for record in self:
-            record.signer_position = record.signer_id.chuc_vu_id if record.signer_id else False
+            history = record.signer_id.lich_su_cong_tac_ids[:1]
+            record.signer_position = history.chuc_vu_id if history else False
 
     def _get_next_incoming_number(self):
         last_record = self.search([], order="id desc", limit=1)
         next_number = (int(last_record.incoming_number) + 1) if last_record and last_record.incoming_number.isdigit() else 1
         return str(next_number)
-    
+
     @api.onchange('document_type_id', 'issuing_agency_id', 'customer_id')
     def _onchange_document_notation(self):
         doc_type = self.document_type_id.short_name or ''
@@ -108,8 +109,8 @@ class DocumentIncoming(models.Model):
             agency = self.issuing_agency_id.short_name
         elif self.customer_id:
             # Lấy mã khách hàng hoặc tên viết tắt nếu có
-            agency = "KH" 
-            
+            agency = "KH"
+
         if doc_type and agency:
             self.document_notation = f"{doc_type}-{agency}"
 
@@ -146,7 +147,7 @@ class DocumentIncoming(models.Model):
             "target": "new",
             "context": {"default_document_id": self.id},
         }
-    
+
     # --- ACTION CHO SMART BUTTON ---
     def action_view_customer(self):
         self.ensure_one()
@@ -180,8 +181,8 @@ class DocumentIncoming(models.Model):
             for record in self:
                 if record.state != vals['state']:
                     self.env['document_incoming_history'].create({
-                        'document_id': record.id, 
-                        'state': vals['state'], 
+                        'document_id': record.id,
+                        'state': vals['state'],
                         'note': 'Cập nhật trạng thái'
                     })
         return super(DocumentIncoming, self).write(vals)

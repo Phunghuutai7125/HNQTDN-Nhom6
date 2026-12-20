@@ -23,22 +23,22 @@ class DocumentOutgoing(models.Model):
     document_notation = fields.Char(string='Ký hiệu', required=True, tracking=True)
     register_id = fields.Many2one('document_register', string='Sổ văn bản đi', required=True)
     document_type_id = fields.Many2one('document_type', string='Loại văn bản', required=True)
-    
+
     signing_date = fields.Date(string='Ngày ký', required=True, default=fields.Date.today)
     issue_date = fields.Date(string='Ngày ban hành', required=True)
     document_field_id = fields.Many2one('document_field', string='Lĩnh vực')
     summary = fields.Text(string='Trích yếu', required=True)
     document_year_id = fields.Many2one('document_year', string='Năm văn bản đi')
-    
+
     # --- 2. LIÊN KẾT NHÂN SỰ (NGƯỜI KÝ NỘI BỘ) ---
     signer_id = fields.Many2one('nhan_vien', string='Người ký', required=True)
     signer_position = fields.Many2one('chuc_vu', string='Chức vụ', compute='_compute_signer_position', store=True)
-    
+
     issuing_agency_id = fields.Many2one('document_external_agency', string='Cơ quan ban hành', required=True)
 
     drafting_unit_id = fields.Many2one('document_internal_department', string='Đơn vị soạn thảo')
     drafter_id = fields.Many2one('nhan_vien', string='Người soạn thảo')
-    
+
     copy_number = fields.Integer(string='Số bản')
     page_number = fields.Integer(string='Số trang')
     archive_number = fields.Integer(string='Số bản lưu')
@@ -57,15 +57,16 @@ class DocumentOutgoing(models.Model):
     state = fields.Selection([('pending', 'Chờ xử lý'), ('processing', 'Đang xử lý'), ('processed', 'Đã xử lý'), ('rejected', 'Từ chối')], string='Trạng thái', default='pending', tracking=True)
     processed_datetime = fields.Datetime(string='Ngày hoàn thành')
 
-    @api.depends('signer_id')
+    @api.depends('signer_id', 'signer_id.lich_su_cong_tac_ids')
     def _compute_signer_position(self):
         for record in self:
-            record.signer_position = record.signer_id.chuc_vu_id if record.signer_id else False
+            history = record.signer_id.lich_su_cong_tac_ids[:1]
+            record.signer_position = history.chuc_vu_id if history else False
 
     def _get_next_out_number(self):
         last = self.search([], order="id desc", limit=1)
         return str(int(last.out_number) + 1) if last and str(last.out_number).isdigit() else "1"
-    
+
     @api.onchange('document_type_id', 'issuing_agency_id')
     def _onchange_document_notation(self):
         if self.document_type_id and self.issuing_agency_id:
@@ -120,15 +121,15 @@ class DocumentOutgoing(models.Model):
             for record in records
         ])
         return records
-    
+
     def write(self, vals):
         # Chỉ gọi lệnh tạo lịch sử khi trạng thái THỰC SỰ thay đổi
         if 'state' in vals:
             for record in self:
                 if record.state != vals['state']:
                     self.env['document_outgoing_history'].create({
-                        'document_id': record.id, 
-                        'state': vals['state'], 
+                        'document_id': record.id,
+                        'state': vals['state'],
                         'note': 'Cập nhật trạng thái'
                     })
         return super(DocumentOutgoing, self).write(vals)

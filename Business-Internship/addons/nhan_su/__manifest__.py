@@ -34,4 +34,7 @@
         'views/danh_sach_chung_chi_bang_cap.xml',
         'views/menu.xml',
     ],
+    'demo': [
+        'demo/demo_nhan_vien.xml',
+    ],
 }
