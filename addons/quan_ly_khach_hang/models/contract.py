@@ -38,6 +38,8 @@ class Contract(models.Model):
     def action_ky_ket_hop_dong(self):
         """Hàm này kích hoạt khi Sales bấm chốt hợp đồng"""
         for record in self:
+            if record.state != 'draft':
+                continue
             # 1. Đổi trạng thái hợp đồng thành "Đang hoạt động"
             record.write({'state': 'active'})
 
@@ -51,13 +53,18 @@ class Contract(models.Model):
                 if nhan_vien_phu_trach:
                     nhan_vien_phu_trach_name = nhan_vien_phu_trach.ho_va_ten
 
-                self.env['project_task'].sudo().create({
-                    'project_task_id': f"TASK-{record.contract_id}",
-                    'customer_id': record.customer_id.id,
-                    'name': f"[Bắt đầu triển khai] Hợp đồng: {record.contract_name}",
-                    'deadline': record.end_date,
-                    'nhan_vien_id': nhan_vien_phu_trach.id if nhan_vien_phu_trach else False,
-                })
+                task_id = f"TASK-{record.contract_id}"
+                task = self.env['project_task'].sudo().search([
+                    ('project_task_id', '=', task_id),
+                ], limit=1)
+                if not task:
+                    self.env['project_task'].sudo().create({
+                        'project_task_id': task_id,
+                        'customer_id': record.customer_id.id,
+                        'name': f"[Bắt đầu triển khai] Hợp đồng: {record.contract_name}",
+                        'deadline': record.end_date,
+                        'nhan_vien_id': nhan_vien_phu_trach.id if nhan_vien_phu_trach else False,
+                    })
 
             # TÁC VỤ THÔNG BÁO: Gửi tiến độ hợp đồng tới nhóm Telegram nếu đã cấu hình.
             config = self.env['ir.config_parameter'].sudo()

@@ -39,6 +39,7 @@
         'demo/demo_master_data.xml',
         'demo/demo_external_agency.xml',
         'demo/demo_document_incoming.xml',
+        'demo/demo_document_outgoing.xml',
     ],
     'application': True,
     'installable': True,

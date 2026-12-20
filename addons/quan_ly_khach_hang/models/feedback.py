@@ -106,16 +106,22 @@ class Feedback(models.Model):
             return self.env["project_task"]
 
         deadline_date = date.today() + timedelta(days=1)
-        return self.env["project_task"].sudo().create([
-            {
-                "project_task_id": f"TASK-SOS-{feedback.id}",
-                "name": (
-                    f"[SOS] Xử lý gấp phản hồi {feedback.rating} sao từ khách hàng: "
-                    f"{feedback.customer_id.customer_name}"
-                ),
-                "customer_id": feedback.customer_id.id,
-                "deadline": deadline_date,
-                "nhan_vien_id": feedback.employee_id.id if feedback.employee_id else False,
-            }
-            for feedback in self
-        ])
+        tasks = self.env["project_task"]
+        for feedback in self:
+            task_id = f"TASK-SOS-{feedback.id}"
+            task = tasks.sudo().search([
+                ("project_task_id", "=", task_id),
+            ], limit=1)
+            if not task:
+                task = tasks.sudo().create({
+                    "project_task_id": task_id,
+                    "name": (
+                        f"[SOS] Xử lý gấp phản hồi {feedback.rating} sao từ khách hàng: "
+                        f"{feedback.customer_id.customer_name}"
+                    ),
+                    "customer_id": feedback.customer_id.id,
+                    "deadline": deadline_date,
+                    "nhan_vien_id": feedback.employee_id.id if feedback.employee_id else False,
+                })
+            tasks |= task
+        return tasks

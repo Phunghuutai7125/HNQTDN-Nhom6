@@ -57,10 +57,11 @@ class DocumentOutgoing(models.Model):
     state = fields.Selection([('pending', 'Chờ xử lý'), ('processing', 'Đang xử lý'), ('processed', 'Đã xử lý'), ('rejected', 'Từ chối')], string='Trạng thái', default='pending', tracking=True)
     processed_datetime = fields.Datetime(string='Ngày hoàn thành')
 
-    @api.depends('signer_id')
+    @api.depends('signer_id', 'signer_id.lich_su_cong_tac_ids')
     def _compute_signer_position(self):
         for record in self:
-            record.signer_position = record.signer_id.chuc_vu_id if record.signer_id else False
+            history = record.signer_id.lich_su_cong_tac_ids[:1]
+            record.signer_position = history.chuc_vu_id if history else False
 
     def _get_next_out_number(self):
         last = self.search([], order="id desc", limit=1)

@@ -19,9 +19,16 @@ class Feedback(models.Model):
             ))
 
         for feedback in self:
+            document_number = f"SOS-{feedback.id}"
+            document = self.env['document_incoming'].search([
+                ('document_number', '=', document_number),
+                ('document_notation', '=', 'SOS'),
+            ], limit=1)
+            if document:
+                continue
             self.env['document_incoming'].create({
                 'name': f"BC/SOS/{feedback.id}",
-                'document_number': f"SOS-{feedback.id}",
+                'document_number': document_number,
                 'document_notation': 'SOS',
                 'issue_date': date.today(),
                 'register_id': register.id,

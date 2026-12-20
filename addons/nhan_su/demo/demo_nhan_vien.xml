@@ -1,0 +1,84 @@
+<odoo>
+    <data noupdate="0">
+        <record id="demo_nhan_vien_1" model="nhan_vien">
+            <field name="ma_dinh_danh">nv001</field>
+            <field name="ho_ten_dem">Nguyen Van</field>
+            <field name="ten">An</field>
+            <field name="ngay_sinh">1985-03-12</field>
+            <field name="email">nguyen.van.an@example.com</field>
+            <field name="so_dien_thoai">0901000001</field>
+        </record>
+        <record id="demo_nhan_vien_2" model="nhan_vien">
+            <field name="ma_dinh_danh">nv002</field>
+            <field name="ho_ten_dem">Tran Thi</field>
+            <field name="ten">Binh</field>
+            <field name="ngay_sinh">1990-07-24</field>
+            <field name="email">tran.thi.binh@example.com</field>
+            <field name="so_dien_thoai">0901000002</field>
+        </record>
+        <record id="demo_nhan_vien_3" model="nhan_vien">
+            <field name="ma_dinh_danh">nv003</field>
+            <field name="ho_ten_dem">Le Minh</field>
+            <field name="ten">Chau</field>
+            <field name="ngay_sinh">1988-11-05</field>
+            <field name="email">le.minh.chau@example.com</field>
+            <field name="so_dien_thoai">0901000003</field>
+        </record>
+        <record id="demo_nhan_vien_4" model="nhan_vien">
+            <field name="ma_dinh_danh">nv004</field>
+            <field name="ho_ten_dem">Pham Quoc</field>
+            <field name="ten">Dung</field>
+            <field name="ngay_sinh">1992-01-18</field>
+            <field name="email">pham.quoc.dung@example.com</field>
+            <field name="so_dien_thoai">0901000004</field>
+        </record>
+        <record id="demo_nhan_vien_5" model="nhan_vien">
+            <field name="ma_dinh_danh">nv005</field>
+            <field name="ho_ten_dem">Hoang Thu</field>
+            <field name="ten">Ha</field>
+            <field name="ngay_sinh">1991-09-09</field>
+            <field name="email">hoang.thu.ha@example.com</field>
+            <field name="so_dien_thoai">0901000005</field>
+        </record>
+        <record id="demo_nhan_vien_6" model="nhan_vien">
+            <field name="ma_dinh_danh">nv006</field>
+            <field name="ho_ten_dem">Vu Duc</field>
+            <field name="ten">Kien</field>
+            <field name="ngay_sinh">1987-06-30</field>
+            <field name="email">vu.duc.kien@example.com</field>
+            <field name="so_dien_thoai">0901000006</field>
+        </record>
+        <record id="demo_nhan_vien_7" model="nhan_vien">
+            <field name="ma_dinh_danh">nv007</field>
+            <field name="ho_ten_dem">Do Thanh</field>
+            <field name="ten">Lam</field>
+            <field name="ngay_sinh">1993-04-14</field>
+            <field name="email">do.thanh.lam@example.com</field>
+            <field name="so_dien_thoai">0901000007</field>
+        </record>
+        <record id="demo_nhan_vien_8" model="nhan_vien">
+            <field name="ma_dinh_danh">nv008</field>
+            <field name="ho_ten_dem">Nguyen Gia</field>
+            <field name="ten">Minh</field>
+            <field name="ngay_sinh">1989-12-21</field>
+            <field name="email">nguyen.gia.minh@example.com</field>
+            <field name="so_dien_thoai">0901000008</field>
+        </record>
+        <record id="demo_nhan_vien_9" model="nhan_vien">
+            <field name="ma_dinh_danh">nv009</field>
+            <field name="ho_ten_dem">Bui Xuan</field>
+            <field name="ten">Nam</field>
+            <field name="ngay_sinh">1990-02-08</field>
+            <field name="email">bui.xuan.nam@example.com</field>
+            <field name="so_dien_thoai">0901000009</field>
+        </record>
+        <record id="demo_nhan_vien_10" model="nhan_vien">
+            <field name="ma_dinh_danh">nv010</field>
+            <field name="ho_ten_dem">Dang Kim</field>
+            <field name="ten">Oanh</field>
+            <field name="ngay_sinh">1994-08-16</field>
+            <field name="email">dang.kim.oanh@example.com</field>
+            <field name="so_dien_thoai">0901000010</field>
+        </record>
+    </data>
+</odoo>

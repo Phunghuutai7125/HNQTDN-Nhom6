@@ -90,10 +90,11 @@ class DocumentIncoming(models.Model):
     processed_datetime = fields.Datetime(string='Ngày hoàn thành')
 
     # --- LOGIC ---
-    @api.depends('signer_id')
+    @api.depends('signer_id', 'signer_id.lich_su_cong_tac_ids')
     def _compute_signer_position(self):
         for record in self:
-            record.signer_position = record.signer_id.chuc_vu_id if record.signer_id else False
+            history = record.signer_id.lich_su_cong_tac_ids[:1]
+            record.signer_position = history.chuc_vu_id if history else False
 
     def _get_next_incoming_number(self):
         last_record = self.search([], order="id desc", limit=1)
