@@ -13,9 +13,7 @@ class Note(models.Model):
     # --- ĐÃ SỬA: 'employee' thành 'nhan_vien' ---
     employee_id = fields.Many2one('nhan_vien', string="Nhân viên", ondelete='set null')
 
-    def name_get(self):
-        result = []
+    @api.depends('note_id', 'note_name')
+    def _compute_display_name(self):
         for record in self:
-            name = f"[{record.note_id}] {record.note_name}"
-            result.append((record.id, name))
-        return result
+            record.display_name = f"[{record.note_id or ''}] {record.note_name or ''}".strip()

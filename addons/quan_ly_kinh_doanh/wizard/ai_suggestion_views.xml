@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="qlkd_ai_suggestion_view_form" model="ir.ui.view">
+        <field name="name">qlkd.ai.suggestion.form</field>
+        <field name="model">qlkd.ai.suggestion</field>
+        <field name="arch" type="xml">
+            <form string="AI gợi ý chăm sóc cơ hội">
+                <group>
+                    <field name="lead_id"/>
+                    <field name="prompt_preview" placeholder="Nội dung đã được làm sạch sơ bộ; kiểm tra trước khi gửi."/>
+                    <div class="text-muted" invisible="lead_id">
+                        Chọn cơ hội trước; hệ thống sẽ tạo bản xem trước nội dung gửi.
+                    </div>
+                    <div class="alert alert-warning" role="alert">
+                        Bấm “Gửi nội dung đã xem tới Gemini” để xác nhận gửi phần nội dung trên ra dịch vụ Google.
+                        Chỉ địa chỉ email và dãy số dài được làm sạch tự động; hãy tự xóa tên hoặc nội dung nhạy cảm còn lại.
+                        AI chỉ đề xuất, không thay đổi cơ hội hay tự gửi thông báo.
+                    </div>
+                    <field name="model_name" invisible="not model_name"/>
+                    <field name="suggestion" readonly="1" invisible="not suggestion"/>
+                    <field name="audit_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button
+                        name="action_generate_suggestion"
+                        type="object"
+                        string="Gửi nội dung đã xem tới Gemini"
+                        class="oe_highlight"
+                        invisible="suggestion"/>
+                    <button
+                        name="action_approve_suggestion"
+                        type="object"
+                        string="Ghi nhận đồng ý"
+                        class="oe_highlight"
+                        invisible="not suggestion"/>
+                    <button
+                        name="action_reject_suggestion"
+                        type="object"
+                        string="Từ chối gợi ý"
+                        invisible="not suggestion"/>
+                    <button string="Đóng" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

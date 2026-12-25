@@ -2,6 +2,7 @@ from odoo import models, fields, api
 
 class CrmLead(models.Model):
     _name = 'crm_lead'
+    _table = 'qlkh_legacy_crm_lead'
     _description = 'Bảng chứa thông tin cơ hội'
 
     crm_lead_id = fields.Char("Mã cơ hội", required=True)

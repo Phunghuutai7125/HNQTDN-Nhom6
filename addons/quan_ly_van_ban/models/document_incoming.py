@@ -1,5 +1,5 @@
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 from datetime import datetime
 
 class DocumentIncoming(models.Model):
@@ -126,6 +126,12 @@ class DocumentIncoming(models.Model):
             doc_year = self.env['document_year'].search([('name', '=', year)], limit=1)
             self.document_year_id = doc_year.id if doc_year else False
 
+    @api.constrains('issue_date', 'received_date')
+    def _check_incoming_dates(self):
+        for record in self:
+            if record.issue_date and record.received_date and record.issue_date > record.received_date:
+                raise ValidationError("Ngày ban hành không được sau ngày đến.")
+
     def action_open_status_wizard(self):
         return {
             'type': 'ir.actions.act_window',
@@ -176,6 +182,14 @@ class DocumentIncoming(models.Model):
         return records
 
     def write(self, vals):
+        if vals.get('state') == 'processed' and any(
+            record.state != 'processed' for record in self
+        ):
+            for record in self:
+                if not record.processor_id:
+                    raise UserError("Không thể hoàn thành văn bản đến khi chưa có người xử lý.")
+                if not record.leader_instruction and not record.response_document_id:
+                    raise UserError("Không thể hoàn thành văn bản đến khi chưa có kết quả hoặc văn bản phản hồi.")
         # Chỉ gọi lệnh tạo lịch sử khi trạng thái THỰC SỰ thay đổi
         if 'state' in vals:
             for record in self:

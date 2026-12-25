@@ -1,2 +1,3 @@
 id,name,model_id,group_id/id,operation,domain
-access_nhan_su_ai_hoi,nhan_su_ai_hoi.nhan_su_ai_hoi,nhan_su_ai_hoi,base.group_user,crud,
+access_nhan_su_ai_hoi_hr_user,nhan_su_ai_hoi hr user,nhan_su_ai_hoi,nhan_su.group_nhan_su_user,crud,
+access_nhan_su_ai_hoi_hr_manager,nhan_su_ai_hoi hr manager,nhan_su_ai_hoi,nhan_su.group_nhan_su_manager,crud,

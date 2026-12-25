@@ -2,8 +2,8 @@ import logging
 
 import requests
 
-from odoo import fields, models
-from odoo.exceptions import UserError
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 _logger = logging.getLogger(__name__)
 
@@ -11,6 +11,9 @@ _logger = logging.getLogger(__name__)
 class Contract(models.Model):
     _name = 'contract'
     _description = 'Bảng chứa thông tin hợp đồng'
+    _contract_id_unique = models.Constraint(
+        'UNIQUE(contract_id)', 'Mã hợp đồng phải là duy nhất!'
+    )
 
     contract_id = fields.Char("Mã hợp đồng", required=True)
     contract_name = fields.Char("Tên hợp đồng")
@@ -25,12 +28,16 @@ class Contract(models.Model):
         ('ended', 'Đã kết thúc')
     ], string="Trạng thái hợp đồng", default='draft', required=True)
 
-    def name_get(self):
-        result = []
+    @api.constrains('start_date', 'end_date')
+    def _check_contract_dates(self):
         for record in self:
-            name = f"[{record.contract_id}] {record.contract_name}"
-            result.append((record.id, name))
-        return result
+            if record.start_date and record.end_date and record.end_date < record.start_date:
+                raise ValidationError("Ngày kết thúc hợp đồng không được trước ngày bắt đầu.")
+
+    @api.depends('contract_id', 'contract_name')
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = f"[{record.contract_id or ''}] {record.contract_name or ''}".strip()
 
     # =========================================================================
     # KỊCH BẢN "TAM GIÁC VÀNG": CHỐT HỢP ĐỒNG LIÊN THÔNG 3 MODULE + TELEGRAM BOT
@@ -40,6 +47,12 @@ class Contract(models.Model):
         for record in self:
             if record.state != 'draft':
                 continue
+            if not record.contract_name:
+                raise UserError("Không thể kích hoạt hợp đồng khi chưa có tên hợp đồng.")
+            if not record.start_date or not record.end_date:
+                raise UserError("Không thể kích hoạt hợp đồng khi chưa có ngày bắt đầu và ngày kết thúc.")
+            if record.end_date < record.start_date:
+                raise UserError("Ngày kết thúc hợp đồng không được trước ngày bắt đầu.")
             # 1. Đổi trạng thái hợp đồng thành "Đang hoạt động"
             record.write({'state': 'active'})
 

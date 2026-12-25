@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_qlkd_ai_suggestion_sales,qlkd.ai.suggestion sales,model_qlkd_ai_suggestion,sales_team.group_sale_salesman,crud,
+access_qlkd_ai_suggestion_manager,qlkd.ai.suggestion manager,model_qlkd_ai_suggestion,sales_team.group_sale_manager,crud,
+access_qlkd_ai_audit_manager,qlkd.ai.audit manager,model_qlkd_ai_audit,sales_team.group_sale_manager,r,
+access_qlkd_ai_audit_system,qlkd.ai.audit system,model_qlkd_ai_audit,base.group_system,r,

@@ -32,5 +32,6 @@
     </record>
 
     <menuitem id="customer_ai_query_menu" name="Hỏi AI"
-              parent="menu_root" action="customer_ai_query_action" sequence="11"/>
+              parent="menu_root" action="customer_ai_query_action" sequence="11"
+              groups="quan_ly_khach_hang.group_qlkh_user,quan_ly_khach_hang.group_qlkh_manager"/>
 </odoo>

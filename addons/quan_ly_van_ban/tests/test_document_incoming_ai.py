@@ -5,6 +5,27 @@ from odoo.tests import tagged
 
 @tagged("post_install", "-at_install")
 class TestDocumentIncomingAi(BaseCommon):
+    def test_incoming_document_cannot_be_processed_without_processor_or_result(self):
+        register = self.env["document_register"].search([], limit=1)
+        document_type = self.env["document_type"].search([], limit=1)
+        if not register or not document_type:
+            self.skipTest("Document demo data is required")
+
+        document = self.env["document_incoming"].create({
+            "name": "TEST/CORE",
+            "register_id": register.id,
+            "incoming_number": "900001",
+            "document_number": "900001",
+            "document_notation": "TEST",
+            "received_date": "2026-01-10",
+            "issue_date": "2026-01-09",
+            "summary": "Tài liệu kiểm thử",
+            "document_type_id": document_type.id,
+        })
+
+        with self.assertRaisesRegex(UserError, "chưa có người xử lý"):
+            document.write({"state": "processed"})
+
     def test_contract_confirmation_creates_linked_records_once(self):
         customer = self.env["customer"].create({
             "customer_name": "Contract Link Customer",

@@ -1,7 +1,7 @@
 from unittest.mock import patch
 
 from odoo.addons.base.tests.common import BaseCommon
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 
 from ..wizards.customer_ai_query import _validate_query_domain, validate_customer_domain
@@ -15,6 +15,27 @@ class TestCustomerAi(BaseCommon):
             "email": "ai-test@example.com",
             "phone": "0912345678",
         })
+
+    def test_company_customer_rejects_invalid_tax_code(self):
+        with self.assertRaisesRegex(ValidationError, "Mã số thuế phải gồm 10 hoặc 13 chữ số"):
+            self.env["customer"].create({
+                "customer_name": "Invalid tax code customer",
+                "email": "invalid-tax@example.com",
+                "phone": "0912345680",
+                "customer_type": "company",
+                "company_name": "Invalid Tax Ltd",
+                "tax_code": "12345",
+            })
+
+    def test_contract_rejects_end_date_before_start_date(self):
+        customer = self._create_customer()
+        with self.assertRaisesRegex(ValidationError, "Ngày kết thúc hợp đồng"):
+            self.env["contract"].create({
+                "contract_id": "INVALID-DATE-CONTRACT",
+                "customer_id": customer.id,
+                "start_date": "2026-02-01",
+                "end_date": "2026-01-31",
+            })
 
     def test_customer_query_domain_accepts_only_supported_filters(self):
         self.assertEqual(

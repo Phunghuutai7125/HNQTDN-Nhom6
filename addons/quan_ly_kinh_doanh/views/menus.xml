@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_action_qlkd_opportunities" model="ir.actions.act_window">
+        <field name="name">Cơ hội kinh doanh</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,list,form,activity</field>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="context">{'default_type': 'opportunity'}</field>
+    </record>
+    <record id="sale_order_action_qlkd_orders" model="ir.actions.act_window">
+        <field name="name">Báo giá và đơn hàng</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,kanban,form,activity</field>
+    </record>
+    <record id="qlkd_ai_audit_action" model="ir.actions.act_window">
+        <field name="name">Nhật ký AI</field>
+        <field name="res_model">qlkd.ai.audit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="qlkd_ai_coach_action" model="ir.actions.act_window">
+        <field name="name">Trợ lý AI kinh doanh</field>
+        <field name="res_model">qlkd.ai.suggestion</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="qlkd_ai_settings_action" model="ir.actions.act_window">
+        <field name="name">Cấu hình AI</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'quan_ly_kinh_doanh'}</field>
+    </record>
+    <menuitem
+        id="qlkd_menu_root"
+        name="Quản lý kinh doanh"
+        sequence="35"
+        groups="sales_team.group_sale_salesman,sales_team.group_sale_manager,base.group_system"/>
+    <menuitem
+        id="crm_lead_menu_qlkd_opportunities"
+        name="Pipeline cơ hội"
+        parent="qlkd_menu_root"
+        action="crm_lead_action_qlkd_opportunities"
+        sequence="10"
+        groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"/>
+    <menuitem
+        id="sale_order_menu_qlkd_orders"
+        name="Báo giá và đơn hàng"
+        parent="qlkd_menu_root"
+        action="sale_order_action_qlkd_orders"
+        sequence="20"
+        groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"/>
+    <menuitem
+        id="qlkd_ai_coach_menu"
+        name="Trợ lý AI kinh doanh"
+        parent="qlkd_menu_root"
+        action="qlkd_ai_coach_action"
+        sequence="30"
+        groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"/>
+    <menuitem
+        id="qlkd_ai_audit_menu"
+        name="Nhật ký AI"
+        parent="qlkd_menu_root"
+        action="qlkd_ai_audit_action"
+        sequence="80"
+        groups="sales_team.group_sale_manager,base.group_system"/>
+    <menuitem
+        id="qlkd_ai_settings_menu"
+        name="Cấu hình AI"
+        parent="qlkd_menu_root"
+        action="qlkd_ai_settings_action"
+        sequence="90"
+        groups="base.group_system"/>
+</odoo>

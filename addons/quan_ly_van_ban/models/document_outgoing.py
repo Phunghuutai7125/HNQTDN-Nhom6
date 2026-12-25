@@ -84,6 +84,12 @@ class DocumentOutgoing(models.Model):
             dy = self.env['document_year'].search([('name', '=', year)], limit=1)
             self.document_year_id = dy.id if dy else False
 
+    @api.constrains('signing_date', 'issue_date')
+    def _check_outgoing_dates(self):
+        for record in self:
+            if record.signing_date and record.issue_date and record.issue_date < record.signing_date:
+                raise ValidationError("Ngày ban hành không được trước ngày ký.")
+
     def action_open_status_wizard(self):
         return {
             'type': 'ir.actions.act_window',

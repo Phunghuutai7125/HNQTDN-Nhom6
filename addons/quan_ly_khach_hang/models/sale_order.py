@@ -2,6 +2,7 @@ from odoo import models, fields, api
 
 class SaleOrder(models.Model):
     _name = 'sale_order'
+    _table = 'qlkh_legacy_sale_order'
     _description = 'Bảng chứa thông tin lịch sử giao dịch'
 
     sale_order_id = fields.Char("Mã lịch sử giao dịch", required=True)
@@ -14,9 +15,9 @@ class SaleOrder(models.Model):
     date_order = fields.Datetime("Ngày đặt hàng", required=True)
     amount_total = fields.Float("Tổng giá trị đơn hàng", required=True)
 
-    def name_get(self):
-        result = []
+    @api.depends('sale_order_id', 'sale_order_name')
+    def _compute_display_name(self):
         for record in self:
-            name = f"[{record.sale_order_id}] {record.sale_order_name}"
-            result.append((record.id, name))
-        return result
+            record.display_name = (
+                f"[{record.sale_order_id or ''}] {record.sale_order_name or ''}"
+            ).strip()

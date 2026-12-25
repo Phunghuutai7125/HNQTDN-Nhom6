@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="qlkd_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.qlkd</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    string="Quản lý kinh doanh"
+                    data-string="Quản lý kinh doanh"
+                    name="quan_ly_kinh_doanh"
+                    groups="base.group_system">
+                    <block title="Trí tuệ nhân tạo">
+                        <setting
+                            string="Gemini API key dùng chung cho QLNS, QLKH và QLKD"
+                            help="Dán và lưu một lần. Khóa được lưu trong database này và dùng chung bởi AI nhân sự, AI khách hàng và AI kinh doanh; chỉ quản trị viên được chỉnh sửa.">
+                            <field name="qlkd_gemini_api_key" password="True" placeholder="Dán Gemini API key tại đây"/>
+                        </setting>
+                        <setting
+                            string="Gemini model"
+                            help="Tên model Gemini đã bật trong dự án Google AI của bạn.">
+                            <field name="qlkd_gemini_model" placeholder="gemini-3.5-flash-lite"/>
+                        </setting>
+                        <div class="text-muted">
+                            Nội dung chỉ được gửi sau khi nhân viên xem trước và bấm nút gửi trong hộp thoại AI.
+                            Không đưa thông tin liên hệ vào prompt; hãy rà soát và xóa nội dung nhạy cảm trước khi gửi.
+                        </div>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

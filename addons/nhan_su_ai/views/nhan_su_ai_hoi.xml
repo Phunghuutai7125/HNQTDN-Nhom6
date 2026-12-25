@@ -48,5 +48,6 @@
     </record>
 
     <menuitem id="menu_nhan_su_ai_hoi" name="Hỏi AI" parent="nhan_su.menu_root"
-              action="action_nhan_su_ai_hoi" sequence="1"/>
+              action="action_nhan_su_ai_hoi" sequence="1"
+              groups="nhan_su.group_nhan_su_user,nhan_su.group_nhan_su_manager"/>
 </odoo>

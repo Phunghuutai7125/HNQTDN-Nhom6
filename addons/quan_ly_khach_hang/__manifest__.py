@@ -8,6 +8,7 @@
     'version': '20.0.1.0.0',
     'depends': ['dnu_ai_base', 'mail', 'nhan_su'],
     'data': [
+        'security/qlkh_security.xml',
         'security/ir.access.csv',
         'data/sequence.xml',
         'data/email_template.xml',

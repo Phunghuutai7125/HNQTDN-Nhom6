@@ -1,9 +1,12 @@
-from odoo import models, fields, api
-from datetime import datetime
+from odoo import api, fields, models
+
 
 class ProjectTask(models.Model):
     _name = 'project_task'
     _description = 'Bảng chứa thông tin nhiệm vụ'
+    _project_task_id_unique = models.Constraint(
+        'UNIQUE(project_task_id)', 'Mã nhiệm vụ phải là duy nhất!'
+    )
 
     project_task_id = fields.Char("Mã nhiệm vụ", required=True)
     customer_id = fields.Many2one('customer', string="Khách hàng", required=True, ondelete='cascade')
@@ -18,15 +21,21 @@ class ProjectTask(models.Model):
 
     @api.depends('deadline', 'actual_completion_date')
     def _compute_is_overdue(self):
+        today = fields.Date.today()
         for record in self:
-            if record.actual_completion_date and record.deadline:
+            if not record.deadline:
+                record.is_overdue = False
+            elif record.actual_completion_date:
                 record.is_overdue = record.actual_completion_date > record.deadline
             else:
-                record.is_overdue = False
+                record.is_overdue = record.deadline < today
 
-    def name_get(self):
-        result = []
+    @api.model
+    def _cron_update_overdue_tasks(self):
+        tasks = self.search([('actual_completion_date', '=', False)])
+        tasks._compute_is_overdue()
+
+    @api.depends('project_task_id', 'name')
+    def _compute_display_name(self):
         for record in self:
-            name = f"[{record.project_task_id}] {record.name}"
-            result.append((record.id, name))
-        return result
+            record.display_name = f"[{record.project_task_id or ''}] {record.name or ''}".strip()

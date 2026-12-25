@@ -8,6 +8,9 @@ from odoo.exceptions import UserError
 class Feedback(models.Model):
     _name = 'feedback'
     _description = 'Bảng chứa thông tin phản hồi'
+    _feedback_id_unique = models.Constraint(
+        'UNIQUE(feedback_id)', 'Mã phản hồi phải là duy nhất!'
+    )
 
     feedback_id = fields.Char("Mã phản hồi", required=True)
     feedback_name = fields.Char("Tên phản hồi")
@@ -38,12 +41,10 @@ class Feedback(models.Model):
     ai_summary = fields.Text("AI tóm tắt", readonly=True, copy=False)
     ai_suggested_response = fields.Text("AI gợi ý phản hồi", readonly=True, copy=False)
 
-    def name_get(self):
-        result = []
+    @api.depends('feedback_id', 'feedback_name')
+    def _compute_display_name(self):
         for record in self:
-            name = f"[{record.feedback_id}] {record.feedback_name}"
-            result.append((record.id, name))
-        return result
+            record.display_name = f"[{record.feedback_id or ''}] {record.feedback_name or ''}".strip()
 
     def action_analyze_with_ai(self):
         self.ensure_one()

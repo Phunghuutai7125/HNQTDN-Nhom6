@@ -155,9 +155,16 @@ class Customer(models.Model):
         today = fields.Date.today()
         for record in self:
             if record.date_of_birth:
-                birthday = record.date_of_birth.replace(year=today.year)
+                dob = record.date_of_birth
+                try:
+                    birthday = dob.replace(year=today.year)
+                except ValueError:
+                    birthday = dob.replace(year=today.year, day=28)
                 if birthday < today:
-                    birthday = birthday.replace(year=today.year + 1)
+                    try:
+                        birthday = dob.replace(year=today.year + 1)
+                    except ValueError:
+                        birthday = dob.replace(year=today.year + 1, day=28)
                 days_until = (birthday - today).days
                 record.near_birthday = 0 <= days_until <= 7
             else:
@@ -172,14 +179,16 @@ class Customer(models.Model):
             if record.customer_type == 'company':
                 if not record.company_name: raise ValidationError("Vui lòng nhập Tên công ty!")
                 if not record.tax_code: raise ValidationError("Vui lòng nhập Mã số thuế!")
+                if not re.fullmatch(r'\d{10}|\d{13}', record.tax_code):
+                    raise ValidationError("Mã số thuế phải gồm 10 hoặc 13 chữ số!")
 
-    def name_get(self):
-        result = []
+    @api.depends('customer_id', 'customer_name', 'customer_type')
+    def _compute_display_name(self):
         for record in self:
-            name = f"[{record.customer_id}] {record.customer_name}"
-            if record.customer_type == 'company': name += " (Công ty)"
-            result.append((record.id, name))
-        return result
+            name = f"[{record.customer_id or ''}] {record.customer_name or ''}".strip()
+            if record.customer_type == 'company':
+                name += " (Công ty)"
+            record.display_name = name
 
     def action_summarize_interactions(self):
         self.ensure_one()

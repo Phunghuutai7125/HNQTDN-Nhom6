@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_qlkh" model="res.groups.privilege">
+        <field name="name">Quản lý khách hàng (QLKH)</field>
+        <field name="sequence">15</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+    <record id="group_qlkh_user" model="res.groups">
+        <field name="name">Chuyên viên CSKH</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_qlkh"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Quản lý hồ sơ khách hàng, tương tác, phản hồi, ghi chú, nhiệm vụ và tạo/sửa hợp đồng; không được xóa.</field>
+    </record>
+
+    <record id="group_qlkh_manager" model="res.groups">
+        <field name="name">Trưởng phòng CSKH</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_qlkh"/>
+        <field name="implied_ids" eval="[(4, ref('group_qlkh_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Toàn quyền quản lý khách hàng, hợp đồng, phản hồi và chiến dịch marketing.</field>
+    </record>
+</odoo>

@@ -29,9 +29,12 @@
                                 <field name="so_nguoi_bang_tuoi"/>
                             </group>
                         </group>
-                                                <group string="Căn cước công dân (chọn ảnh để tự điền thông tin)">
+                        <group string="Căn cước công dân (nhấn nút để đọc bằng AI)" groups="nhan_su.group_nhan_su_user,nhan_su.group_nhan_su_manager">
                             <field name="anh_cccd" widget="image" options="{'size': [300, 200]}"/>
                             <field name="so_cccd"/>
+                            <div>
+                                <button name="action_read_cccd_ai" type="object" string="Đọc CCCD bằng AI" class="btn-secondary" icon="fa-magic" invisible="not anh_cccd"/>
+                            </div>
                         </group>
                         <notebook>
                             <page string="Danh sách lịch sử công tác">

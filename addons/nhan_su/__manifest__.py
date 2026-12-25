@@ -25,6 +25,7 @@
 
     # always loaded
     'data': [
+        'security/nhan_su_security.xml',
         'security/ir.access.csv',
         'views/chuc_vu.xml',
         'views/don_vi.xml',

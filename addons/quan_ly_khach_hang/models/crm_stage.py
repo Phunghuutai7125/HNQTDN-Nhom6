@@ -2,6 +2,7 @@ from odoo import models, fields, api
 
 class CrmStage(models.Model):
     _name = 'crm_stage'
+    _table = 'qlkh_legacy_crm_stage'
     _description = 'Giai đoạn Cơ hội'
 
     name = fields.Char("Tên giai đoạn", required=True)
@@ -22,4 +23,5 @@ class CrmStage(models.Model):
 
     # Gọi phương thức tạo các giai đoạn mặc định khi module được khởi tạo
     def init(self):
-        self._create_default_stages()
+        if not self.search_count([]):
+            self._create_default_stages()

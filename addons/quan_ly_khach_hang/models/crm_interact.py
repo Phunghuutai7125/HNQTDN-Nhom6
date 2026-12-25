@@ -18,9 +18,9 @@ class CrmInteract(models.Model):
     # --- ĐÃ SỬA: 'employee' thành 'nhan_vien' ---
     employee_id = fields.Many2one('nhan_vien', string="Nhân viên", ondelete='set null')
 
-    def name_get(self):
-        result = []
+    @api.depends('crm_interact_id', 'crm_interact_name')
+    def _compute_display_name(self):
         for record in self:
-            name = f"[{record.crm_interact_id}] {record.crm_interact_name}"
-            result.append((record.id, name))
-        return result
+            record.display_name = (
+                f"[{record.crm_interact_id or ''}] {record.crm_interact_name or ''}"
+            ).strip()
