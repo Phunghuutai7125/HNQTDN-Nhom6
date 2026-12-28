@@ -18,6 +18,7 @@
             id="menu_danh_muc_chung"
             parent="menu_root"
             sequence="1"
+            action="action_nhan_su_dashboard"
             groups="nhan_su.group_nhan_su_user,nhan_su.group_nhan_su_manager"
         />
 

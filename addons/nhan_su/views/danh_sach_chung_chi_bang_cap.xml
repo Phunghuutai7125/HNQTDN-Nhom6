@@ -5,17 +5,120 @@
             <field name="name">danh_sach_chung_chi_bang_cap</field>
             <field name="model">danh_sach_chung_chi_bang_cap</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Danh sách chứng chỉ, bằng cấp</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="nhan_vien_id"/>
-                            <field name="ma_dinh_danh"/>
-                            <field name="chung_chi_bang_cap_id"/>
-                            <field name="ghi_chu"/>
+                        <div class="oe_title">
+                            <h1>Hồ sơ chứng chỉ, bằng cấp</h1>
+                        </div>
+                        <group>
+                            <group string="Nhân viên">
+                                <field name="nhan_vien_id"/>
+                                <field name="ma_dinh_danh"/>
+                                <field name="don_vi_hien_tai_id"/>
+                                <field name="chuc_vu_hien_tai_id"/>
+                            </group>
+                            <group string="Thông tin chứng chỉ">
+                                <field name="chung_chi_bang_cap_id"/>
+                                <field name="ma_chung_chi"/>
+                                <field name="don_vi_cap"/>
+                                <field name="ghi_chu"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Thời hạn">
+                                <field name="ngay_cap"/>
+                                <field name="thoi_han"/>
+                                <field name="ngay_het_han"/>
+                                <field name="trang_thai" widget="badge"
+                                       decoration-success="trang_thai == 'valid'"
+                                       decoration-warning="trang_thai == 'expiring'"
+                                       decoration-danger="trang_thai == 'expired'"
+                                       decoration-info="trang_thai == 'permanent'"
+                                       decoration-muted="trang_thai == 'unknown'"/>
+                            </group>
+                            <group string="Tệp đính kèm">
+                                <field name="tep_dinh_kem" filename="ten_tep"/>
+                                <field name="ten_tep" invisible="1"/>
+                                <field name="create_date" string="Ngày ghi nhận" readonly="1"/>
+                            </group>
                         </group>
                     </sheet>
                 </form>
+            </field>
+        </record>
+
+        <record id="view_danh_sach_chung_chi_bang_cap_kanban" model="ir.ui.view">
+            <field name="name">danh_sach_chung_chi_bang_cap.kanban</field>
+            <field name="model">danh_sach_chung_chi_bang_cap</field>
+            <field name="arch" type="xml">
+                <kanban class="o_dnu_erp_view o_nhan_su_certificate_kanban"
+                        default_order="ngay_het_han asc">
+                    <field name="nhan_vien_id"/>
+                    <field name="ma_dinh_danh"/>
+                    <field name="chung_chi_bang_cap_id"/>
+                    <field name="ma_chung_chi"/>
+                    <field name="don_vi_cap"/>
+                    <field name="ngay_cap"/>
+                    <field name="thoi_han"/>
+                    <field name="ngay_het_han"/>
+                    <field name="trang_thai"/>
+                    <field name="ten_tep"/>
+                    <field name="tep_dinh_kem"/>
+                    <templates>
+                        <t t-name="card">
+                            <article class="o_nhan_su_certificate_card">
+                                <div class="o_nhan_su_certificate_header">
+                                    <span class="o_nhan_su_certificate_icon">
+                                        <i class="fa fa-certificate"/>
+                                    </span>
+                                    <field name="trang_thai" widget="badge"
+                                           decoration-success="trang_thai == 'valid'"
+                                           decoration-warning="trang_thai == 'expiring'"
+                                           decoration-danger="trang_thai == 'expired'"
+                                           decoration-info="trang_thai == 'permanent'"
+                                           decoration-muted="trang_thai == 'unknown'"/>
+                                </div>
+                                <h3><field name="chung_chi_bang_cap_id"/></h3>
+                                <div class="o_nhan_su_certificate_owner">
+                                    <i class="fa fa-user-o"/>
+                                    <strong><field name="nhan_vien_id"/></strong>
+                                    <span><field name="ma_dinh_danh"/></span>
+                                </div>
+                                <div class="o_nhan_su_certificate_meta">
+                                    <div t-if="record.ma_chung_chi.raw_value">
+                                        <span>Mã chứng chỉ</span>
+                                        <strong><field name="ma_chung_chi"/></strong>
+                                    </div>
+                                    <div t-if="record.don_vi_cap.raw_value">
+                                        <span>Đơn vị cấp</span>
+                                        <strong><field name="don_vi_cap"/></strong>
+                                    </div>
+                                    <div t-if="record.ngay_cap.raw_value">
+                                        <span>Ngày cấp</span>
+                                        <strong><field name="ngay_cap"/></strong>
+                                    </div>
+                                    <div>
+                                        <span>Hạn sử dụng</span>
+                                        <strong t-if="record.ngay_het_han.raw_value">
+                                            <field name="ngay_het_han"/>
+                                        </strong>
+                                        <strong t-elif="record.thoi_han.raw_value == 'permanent'">
+                                            Vô thời hạn
+                                        </strong>
+                                        <strong t-else="">Chưa cập nhật</strong>
+                                    </div>
+                                </div>
+                                <div class="o_nhan_su_certificate_file">
+                                    <i class="fa fa-file-pdf-o"/>
+                                    <t t-if="record.ten_tep.raw_value">
+                                        <field name="ten_tep"/>
+                                    </t>
+                                    <t t-else="">Chưa đính kèm tệp</t>
+                                </div>
+                            </article>
+                        </t>
+                    </templates>
+                </kanban>
             </field>
         </record>
 
@@ -23,11 +126,27 @@
             <field name="name">danh_sach_chung_chi_bang_cap</field>
             <field name="model">danh_sach_chung_chi_bang_cap</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view"
+                      decoration-danger="trang_thai == 'expired'"
+                      decoration-warning="trang_thai == 'expiring'"
+                      decoration-success="trang_thai == 'valid'">
                     <field name="nhan_vien_id"/>
-                    <field name="ma_dinh_danh"/>
+                    <field name="ma_dinh_danh" optional="hide"/>
+                    <field name="don_vi_hien_tai_id" optional="hide"/>
                     <field name="chung_chi_bang_cap_id"/>
-                    <field name="ghi_chu"/>
+                    <field name="ma_chung_chi" optional="show"/>
+                    <field name="don_vi_cap" optional="show"/>
+                    <field name="ngay_cap" optional="show"/>
+                    <field name="thoi_han" optional="hide"/>
+                    <field name="ngay_het_han" optional="show"/>
+                    <field name="trang_thai" widget="badge"
+                           decoration-success="trang_thai == 'valid'"
+                           decoration-warning="trang_thai == 'expiring'"
+                           decoration-danger="trang_thai == 'expired'"
+                           decoration-info="trang_thai == 'permanent'"
+                           decoration-muted="trang_thai == 'unknown'"/>
+                    <field name="ten_tep" optional="hide"/>
+                    <field name="ghi_chu" optional="hide"/>
                 </list>
             </field>
         </record>
@@ -39,7 +158,27 @@
                     <field name="nhan_vien_id"/>
                     <field name="ma_dinh_danh"/>
                     <field name="chung_chi_bang_cap_id"/>
-                    <field name="ghi_chu"/>
+                    <field name="ma_chung_chi"/>
+                    <field name="don_vi_cap"/>
+                    <filter name="expired" string="Đã hết hạn"
+                            domain="[('ngay_het_han', '!=', False), ('ngay_het_han', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                    <filter name="expiring" string="Sắp hết hạn"
+                            domain="[('ngay_het_han', '&gt;=', context_today().strftime('%Y-%m-%d')), ('ngay_het_han', '&lt;=', (context_today() + relativedelta(days=60)).strftime('%Y-%m-%d'))]"/>
+                    <filter name="valid" string="Còn hiệu lực"
+                            domain="[('ngay_het_han', '&gt;', (context_today() + relativedelta(days=60)).strftime('%Y-%m-%d'))]"/>
+                    <filter name="permanent" string="Vô thời hạn"
+                            domain="[('thoi_han', '=', 'permanent')]"/>
+                    <filter name="unknown" string="Chưa cập nhật thời hạn"
+                            domain="[('thoi_han', '=', 'unknown')]"/>
+                    <filter name="group_by_employee" string="Nhân viên"
+                            context="{'group_by': 'nhan_vien_id'}"/>
+                    <filter name="group_by_certificate" string="Chứng chỉ, bằng cấp"
+                            context="{'group_by': 'chung_chi_bang_cap_id'}"/>
+                    <searchpanel>
+                        <field name="nhan_vien_id" select="multi"/>
+                        <field name="don_vi_hien_tai_id" select="multi"/>
+                        <field name="chung_chi_bang_cap_id" select="multi"/>
+                    </searchpanel>
                 </search>
             </field>
         </record>
@@ -47,10 +186,12 @@
         <record id="action_danh_sach_chung_chi_bang_cap" model="ir.actions.act_window">
             <field name="name">Danh sách chứng chỉ bằng cấp</field>
             <field name="res_model">danh_sach_chung_chi_bang_cap</field>
-            <field name="view_mode">list,form</field>
-            <field name="search_view_id" ref = "danh_sach_chung_chi_bang_cap_search"/>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="search_view_id" ref="danh_sach_chung_chi_bang_cap_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Chưa có hồ sơ chứng chỉ, bằng cấp</p>
+                <p>Quản lý mã, đơn vị cấp, thời hạn và tệp chứng chỉ của từng nhân viên.</p>
+            </field>
         </record>
     </data>
 </odoo>
-        
-    

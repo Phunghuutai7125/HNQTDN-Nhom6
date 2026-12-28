@@ -5,10 +5,15 @@
     "category": "Sales/CRM",
     "version": "20.0.1.0.0",
     "license": "LGPL-3",
-    "depends": ["crm", "sale_management", "sale_crm", "dnu_ai_base"],
+    "depends": ["crm", "sale_management", "sale_crm", "dnu_ai_base", "quan_ly_khach_hang"],
     "data": [
         "security/ir.access.csv",
         "views/menus.xml",
+        "views/dashboard_views.xml",
+        "views/customer_views.xml",
+        "views/sale_order_views.xml",
+        "views/contract_views.xml",
+        "views/project_task_views.xml",
         "views/crm_lead_views.xml",
         "views/ai_audit_views.xml",
         "views/res_config_settings_views.xml",
@@ -16,4 +21,12 @@
     ],
     "application": True,
     "installable": True,
+    "post_init_hook": "post_init_hook",
+    "assets": {
+        "web.assets_backend": [
+            "quan_ly_kinh_doanh/static/src/dashboard/dashboard.js",
+            "quan_ly_kinh_doanh/static/src/dashboard/dashboard.xml",
+            "quan_ly_kinh_doanh/static/src/dashboard/dashboard.scss",
+        ],
+    },
 }

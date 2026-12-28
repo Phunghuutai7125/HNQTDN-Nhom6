@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="quan_ly_kinh_doanh.ManagementDashboard">
+        <div class="o_qlkd_dashboard">
+            <div class="o_qlkd_dashboard_header">
+                <div>
+                    <span class="o_qlkd_eyebrow">DNU ERP · NHÓM 06</span>
+                    <h1>Tổng quan điều hành</h1>
+                    <p>Theo dõi hoạt động khách hàng, kinh doanh và nhân sự</p>
+                </div>
+                <div class="o_qlkd_dashboard_tools">
+                    <span class="o_qlkd_period_label">
+                        <i class="fa fa-calendar-o"/>
+                        <t t-out="this.monthlyRangeLabel"/>
+                    </span>
+                    <div class="o_qlkd_period_controls" role="group" aria-label="Khoảng thời gian biểu đồ">
+                        <button type="button"
+                                t-att-class="this.state.period === '6m' ? 'active' : ''"
+                                t-on-click="() => this.setPeriod('6m')">6 tháng</button>
+                        <button type="button"
+                                t-att-class="this.state.period === '12m' ? 'active' : ''"
+                                t-on-click="() => this.setPeriod('12m')">12 tháng</button>
+                        <button type="button"
+                                t-att-class="this.state.period === 'year' ? 'active' : ''"
+                                t-on-click="() => this.setPeriod('year')">Năm nay</button>
+                    </div>
+                </div>
+            </div>
+
+            <t t-if="this.state.loading">
+                <div class="o_qlkd_loading">Đang tải dữ liệu tổng quan…</div>
+            </t>
+            <t t-elif="this.state.data">
+                <div class="o_qlkd_kpis">
+                    <button class="o_qlkd_kpi o_qlkd_kpi_customers"
+                            t-on-click="() => this.openModel('customer', [['active', '=', true]])">
+                        <span class="o_qlkd_kpi_label">Khách hàng đang hoạt động</span>
+                        <strong t-out="this.state.data.customers.total"/>
+                        <span class="o_qlkd_kpi_hint">
+                            +<t t-out="this.state.data.customers.new_month"/> khách hàng mới tháng này
+                        </span>
+                        <i class="fa fa-users o_qlkd_kpi_icon"/>
+                    </button>
+                    <button class="o_qlkd_kpi o_qlkd_kpi_pipeline"
+                            t-on-click="() => this.openModel('crm.lead', [['type', '=', 'opportunity'], ['probability', '&lt;', 100]])">
+                        <span class="o_qlkd_kpi_label">Cơ hội đang mở</span>
+                        <strong t-out="this.state.data.opportunities.open"/>
+                        <span class="o_qlkd_kpi_hint">
+                            Dự kiến <t t-out="this.formatCurrency(this.state.data.opportunities.expected_revenue)"/>
+                        </span>
+                        <i class="fa fa-bullseye o_qlkd_kpi_icon"/>
+                    </button>
+                    <button class="o_qlkd_kpi o_qlkd_kpi_revenue"
+                            t-on-click="() => this.openModel('sale.order', [['state', 'in', ['sale', 'done']]])">
+                        <span class="o_qlkd_kpi_label">Doanh thu đã xác nhận</span>
+                        <strong t-out="this.formatCurrency(this.state.data.sales.revenue)"/>
+                        <span class="o_qlkd_kpi_hint">
+                            Tháng này: <t t-out="this.formatCurrency(this.state.data.sales.monthly_revenue)"/>
+                        </span>
+                        <i class="fa fa-line-chart o_qlkd_kpi_icon"/>
+                    </button>
+                    <button class="o_qlkd_kpi o_qlkd_kpi_hr"
+                            t-on-click="() => this.openModel('nhan_vien')">
+                        <span class="o_qlkd_kpi_label">Nhân sự đang làm việc</span>
+                        <strong><t t-out="this.state.data.employees.active"/> / <t t-out="this.state.data.employees.total"/></strong>
+                        <span class="o_qlkd_kpi_hint">Đang làm việc / tổng hồ sơ</span>
+                        <i class="fa fa-id-card-o o_qlkd_kpi_icon"/>
+                    </button>
+                </div>
+
+                <div class="o_qlkd_dashboard_grid">
+                    <section class="o_qlkd_panel o_qlkd_chart_panel o_qlkd_revenue_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">KINH DOANH</span>
+                                <h2>Xu hướng doanh thu</h2>
+                            </div>
+                            <span class="o_qlkd_pill">
+                                <t t-out="this.state.data.sales.orders"/> đơn đã xác nhận
+                            </span>
+                        </div>
+                        <div class="o_qlkd_chart_canvas o_qlkd_chart_canvas_tall">
+                            <canvas t-ref="this.revenueChart.ref"
+                                    role="img"
+                                    aria-label="Biểu đồ doanh thu theo tháng"/>
+                        </div>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">NHÂN SỰ</span>
+                                <h2>Cơ cấu nhân sự</h2>
+                            </div>
+                            <span class="o_qlkd_pill">
+                                <t t-out="this.state.data.employees.total"/> hồ sơ
+                            </span>
+                        </div>
+                        <t t-if="this.hasValues('employee_status')">
+                            <div class="o_qlkd_chart_canvas o_qlkd_doughnut_canvas">
+                                <canvas t-ref="this.employeeChart.ref"
+                                        role="img"
+                                        aria-label="Biểu đồ cơ cấu nhân sự theo trạng thái"/>
+                            </div>
+                        </t>
+                        <t t-else=""><div class="o_qlkd_empty">Chưa có dữ liệu nhân sự.</div></t>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">KHÁCH HÀNG</span>
+                                <h2>Khách hàng mới</h2>
+                            </div>
+                            <span class="o_qlkd_pill">Theo tháng tạo hồ sơ</span>
+                        </div>
+                        <div class="o_qlkd_chart_canvas">
+                            <canvas t-ref="this.customersChart.ref"
+                                    role="img"
+                                    aria-label="Biểu đồ khách hàng mới theo tháng"/>
+                        </div>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">HỢP ĐỒNG</span>
+                                <h2>Trạng thái hợp đồng</h2>
+                            </div>
+                            <button class="o_qlkd_text_button"
+                                    t-on-click="() => this.openModel('contract')">Xem hồ sơ</button>
+                        </div>
+                        <t t-if="this.hasValues('contract_status')">
+                            <div class="o_qlkd_chart_canvas o_qlkd_doughnut_canvas">
+                                <canvas t-ref="this.contractStatusChart.ref"
+                                        role="img"
+                                        aria-label="Biểu đồ hợp đồng theo trạng thái"/>
+                            </div>
+                        </t>
+                        <t t-else=""><div class="o_qlkd_empty">Chưa có hợp đồng.</div></t>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">PIPELINE</span>
+                                <h2>Cơ hội theo giai đoạn</h2>
+                            </div>
+                            <span class="o_qlkd_pill">
+                                <t t-out="this.state.data.opportunities.open"/> đang mở
+                            </span>
+                        </div>
+                        <t t-if="this.state.data.opportunities.pipeline.length">
+                            <div class="o_qlkd_chart_canvas">
+                                <canvas t-ref="this.pipelineChart.ref"
+                                        role="img"
+                                        aria-label="Biểu đồ giá trị cơ hội theo giai đoạn"/>
+                            </div>
+                        </t>
+                        <t t-else=""><div class="o_qlkd_empty">Chưa có cơ hội đang mở.</div></t>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">CHĂM SÓC KHÁCH HÀNG</span>
+                                <h2>Đánh giá phản hồi</h2>
+                            </div>
+                            <button class="o_qlkd_text_button"
+                                    t-on-click="() => this.openModel('feedback')">Xem phản hồi</button>
+                        </div>
+                        <div class="o_qlkd_chart_canvas">
+                            <canvas t-ref="this.feedbackChart.ref"
+                                    role="img"
+                                    aria-label="Biểu đồ số lượng phản hồi theo số sao"/>
+                        </div>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">KHÁCH HÀNG</span>
+                                <h2>Cơ cấu khách hàng</h2>
+                            </div>
+                            <span class="o_qlkd_pill">
+                                <t t-out="this.state.data.customers.total"/> đang hoạt động
+                            </span>
+                        </div>
+                        <t t-if="this.hasValues('customer_types')">
+                            <div class="o_qlkd_chart_canvas o_qlkd_doughnut_canvas">
+                                <canvas t-ref="this.customerTypesChart.ref"
+                                        role="img"
+                                        aria-label="Biểu đồ khách hàng cá nhân và doanh nghiệp"/>
+                            </div>
+                        </t>
+                        <t t-else=""><div class="o_qlkd_empty">Chưa có hồ sơ khách hàng.</div></t>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">HIỆU SUẤT KINH DOANH</span>
+                                <h2>Doanh số theo nhân viên</h2>
+                            </div>
+                            <span class="o_qlkd_pill">
+                                <t t-out="this.state.data.sales.orders"/> đơn hàng
+                            </span>
+                        </div>
+                        <t t-if="this.state.data.sales.top_performers.length">
+                            <div class="o_qlkd_chart_canvas">
+                                <canvas t-ref="this.performersChart.ref"
+                                        role="img"
+                                        aria-label="Biểu đồ doanh số theo nhân viên"/>
+                            </div>
+                        </t>
+                        <t t-else=""><div class="o_qlkd_empty">Chưa có đơn bán được xác nhận.</div></t>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_chart_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">HỢP ĐỒNG</span>
+                                <h2>Hợp đồng mới theo tháng</h2>
+                            </div>
+                        </div>
+                        <div class="o_qlkd_chart_canvas">
+                            <canvas t-ref="this.contractsChart.ref"
+                                    role="img"
+                                    aria-label="Biểu đồ hợp đồng bắt đầu theo tháng"/>
+                        </div>
+                    </section>
+
+                    <section class="o_qlkd_panel o_qlkd_activity_panel">
+                        <div class="o_qlkd_panel_heading">
+                            <div>
+                                <span class="o_qlkd_eyebrow">CHĂM SÓC KHÁCH HÀNG</span>
+                                <h2>Tương tác gần đây</h2>
+                            </div>
+                            <button class="o_qlkd_text_button"
+                                    t-on-click="() => this.openModel('crm_interact')">Xem tất cả</button>
+                        </div>
+                        <t t-if="this.state.data.interactions.length">
+                            <div class="o_qlkd_timeline">
+                                <t t-foreach="this.state.data.interactions" t-as="item" t-key="item.date + item.customer">
+                                    <div class="o_qlkd_timeline_item">
+                                        <span class="o_qlkd_timeline_dot"/>
+                                        <div>
+                                            <strong t-out="item.customer"/>
+                                            <p t-out="item.note || item.type"/>
+                                            <small><t t-out="item.employee"/> · <t t-out="item.date"/></small>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else=""><div class="o_qlkd_empty">Chưa có tương tác khách hàng.</div></t>
+                    </section>
+
+                    <button class="o_qlkd_alert_card"
+                            t-on-click="() => this.openModel('project_task', [['deadline', '&lt;', this.state.data.today], ['state', '!=', 'done']])">
+                        <span class="o_qlkd_alert_icon"><i class="fa fa-clock-o"/></span>
+                        <span><strong>Công việc quá hạn</strong><small>Cần theo dõi và xử lý</small></span>
+                        <b t-out="this.state.data.tasks.overdue"/>
+                    </button>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

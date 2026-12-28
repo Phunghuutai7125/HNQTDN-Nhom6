@@ -5,6 +5,9 @@
         <field name="model">crm.lead</field>
         <field name="inherit_id" ref="crm.crm_lead_view_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="o_dnu_erp_view" separator=" "/>
+            </xpath>
             <xpath expr="//header" position="inside">
                 <button
                     name="action_qlkd_open_ai_suggestion"
@@ -12,6 +15,38 @@
                     string="Gợi ý AI"
                     class="oe_highlight"
                     groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"/>
+                <button
+                    name="action_qlkd_create_customer"
+                    type="object"
+                    string="Tạo hồ sơ khách hàng"
+                    class="btn-secondary"
+                    invisible="qlkd_customer_id"
+                    groups="base.group_system,quan_ly_khach_hang.group_qlkh_user,quan_ly_khach_hang.group_qlkh_manager"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="qlkd_customer_id"
+                       groups="base.group_system,quan_ly_khach_hang.group_qlkh_user,quan_ly_khach_hang.group_qlkh_manager"
+                       options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="crm_lead_view_list_qlkd_theme" model="ir.ui.view">
+        <field name="name">crm.lead.list.qlkd.theme</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="o_dnu_erp_view" separator=" "/>
+            </xpath>
+        </field>
+    </record>
+    <record id="crm_lead_view_kanban_qlkd_theme" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.qlkd.theme</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="o_dnu_erp_view" separator=" "/>
             </xpath>
         </field>
     </record>

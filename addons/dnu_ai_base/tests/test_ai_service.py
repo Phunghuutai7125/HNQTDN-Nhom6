@@ -4,8 +4,9 @@ from unittest.mock import patch
 import requests
 
 from odoo.addons.base.tests.common import BaseCommon
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
+from odoo.tests.common import new_test_user
 
 
 @tagged("post_install", "-at_install")
@@ -21,6 +22,18 @@ class TestDnuAiService(BaseCommon):
         with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
             with self.assertRaises(UserError):
                 self.service._generate_text("system", "prompt")
+
+    def test_chat_context_reports_key_status_without_exposing_the_key(self):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            context = self.env["dnu.ai.chat"].get_chat_context()
+
+        self.assertFalse(context["api_configured"])
+        self.assertNotIn("api_key", context)
+
+    def test_only_system_administrators_can_test_the_connection(self):
+        user = new_test_user(self.env, "ai-chat-no-config", groups="base.group_user")
+        with self.assertRaises(AccessError):
+            self.env["dnu.ai.chat"].with_user(user).test_connection()
 
     def test_json_response_is_decoded(self):
         self.env["ir.config_parameter"].sudo().set_str("dnu_ai_base.gemini_api_key", "test-key")

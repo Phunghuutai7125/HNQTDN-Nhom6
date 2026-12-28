@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from . import customer
+from . import ai_chat
 from . import crm_stage
 from . import crm_lead
 from . import crm_interact
@@ -10,3 +11,4 @@ from . import note
 from . import feedback
 from . import project_task
 from . import marketing_campaign
+from . import tag

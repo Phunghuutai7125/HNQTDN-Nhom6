@@ -1,4 +1,5 @@
 import logging
+from datetime import timedelta
 
 import requests
 
@@ -14,10 +15,28 @@ class Contract(models.Model):
     _contract_id_unique = models.Constraint(
         'UNIQUE(contract_id)', 'Mã hợp đồng phải là duy nhất!'
     )
-
     contract_id = fields.Char("Mã hợp đồng", required=True)
     contract_name = fields.Char("Tên hợp đồng")
     customer_id = fields.Many2one('customer', string="Khách hàng", required=True, ondelete='cascade')
+    owner_id = fields.Many2one(
+        'res.users',
+        string="Nhân viên phụ trách",
+        default=lambda self: self.env.user,
+    )
+    service_name = fields.Char("Sản phẩm / dịch vụ")
+    contract_value = fields.Monetary("Giá trị hợp đồng", currency_field="currency_id")
+    currency_id = fields.Many2one(
+        "res.currency",
+        string="Tiền tệ",
+        required=True,
+        default=lambda self: self.env.company.currency_id,
+    )
+    company_id = fields.Many2one(
+        'res.company',
+        string="Công ty",
+        default=lambda self: self.env.company,
+        required=True,
+    )
     start_date = fields.Date("Ngày bắt đầu hợp đồng", required=True)
     end_date = fields.Date("Ngày kết thúc hợp đồng", required=True)
 
@@ -27,12 +46,33 @@ class Contract(models.Model):
         ('active', 'Đang hoạt động'),
         ('ended', 'Đã kết thúc')
     ], string="Trạng thái hợp đồng", default='draft', required=True)
+    expiring_soon = fields.Boolean(
+        "Sắp hết hạn",
+        compute="_compute_expiring_soon",
+    )
 
     @api.constrains('start_date', 'end_date')
     def _check_contract_dates(self):
         for record in self:
             if record.start_date and record.end_date and record.end_date < record.start_date:
                 raise ValidationError("Ngày kết thúc hợp đồng không được trước ngày bắt đầu.")
+
+    @api.constrains("contract_value")
+    def _check_contract_value(self):
+        for record in self:
+            if record.contract_value < 0:
+                raise ValidationError("Giá trị hợp đồng không được âm.")
+
+    @api.depends("state", "end_date")
+    def _compute_expiring_soon(self):
+        today = fields.Date.today()
+        cutoff = today + timedelta(days=30)
+        for record in self:
+            record.expiring_soon = bool(
+                record.state == "active"
+                and record.end_date
+                and today <= record.end_date <= cutoff
+            )
 
     @api.depends('contract_id', 'contract_name')
     def _compute_display_name(self):
@@ -60,8 +100,18 @@ class Contract(models.Model):
             nhan_vien_phu_trach_name = "Chưa có người nhận"
 
             if 'project_task' in self.env and 'nhan_vien' in self.env:
-                # Quét tự động: Tìm 1 nhân viên đang có trạng thái "Đang làm việc" để giao việc
-                nhan_vien_phu_trach = self.env['nhan_vien'].sudo().search([], limit=1)
+                employee_domain = [
+                    ('employment_status', '=', 'active'),
+                    ('company_id', '=', record.company_id.id),
+                ]
+                if record.owner_id:
+                    employee_domain.append(('user_id', '=', record.owner_id.id))
+                else:
+                    employee_domain.append(('id', '=', False))
+                nhan_vien_phu_trach = self.env['nhan_vien'].sudo().search(
+                    employee_domain,
+                    limit=1,
+                )
 
                 if nhan_vien_phu_trach:
                     nhan_vien_phu_trach_name = nhan_vien_phu_trach.ho_va_ten
@@ -77,6 +127,7 @@ class Contract(models.Model):
                         'name': f"[Bắt đầu triển khai] Hợp đồng: {record.contract_name}",
                         'deadline': record.end_date,
                         'nhan_vien_id': nhan_vien_phu_trach.id if nhan_vien_phu_trach else False,
+                        'contract_id': record.id,
                     })
 
             # TÁC VỤ THÔNG BÁO: Gửi tiến độ hợp đồng tới nhóm Telegram nếu đã cấu hình.

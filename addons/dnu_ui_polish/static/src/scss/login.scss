@@ -1,0 +1,100 @@
+/* ==========================================================================
+ * DNU Modern Light SaaS Login & Frontend Auth Screen
+ * ========================================================================== */
+
+body.o_home_menu_background,
+main:has(.oe_login_form) {
+    background:
+        radial-gradient(ellipse 65% 50% at 12% 8%, rgba(79, 70, 229, 0.1), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 88% 92%, rgba(13, 148, 136, 0.08), transparent 60%),
+        #f8fafc;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+main:has(.oe_login_form) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 56px);
+    padding: 32px 16px;
+}
+
+.oe_website_login_container,
+.card.o_database_list {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 36px 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow:
+        0 24px 48px -12px rgba(15, 23, 42, 0.1),
+        0 4px 14px -4px rgba(15, 23, 42, 0.04);
+}
+
+.oe_login_form {
+    .form-label {
+        margin-bottom: 6px;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .form-control {
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 14px;
+        transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+
+        &:focus {
+            border-color: #4f46e5;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+    }
+
+    .btn-primary {
+        min-height: 44px;
+        border-color: #4f46e5;
+        border-radius: 10px;
+        background: #4f46e5;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.32);
+        transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+
+        &:hover {
+            border-color: #4338ca;
+            background: #4338ca;
+            box-shadow: 0 6px 16px -2px rgba(67, 56, 202, 0.38);
+        }
+    }
+
+    .btn-link {
+        color: #4f46e5;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+
+        &:hover {
+            color: #4338ca;
+            text-decoration: underline;
+        }
+    }
+
+    .alert-danger {
+        border-color: #fecdd3;
+        border-radius: 10px;
+        background: #fff1f2;
+        color: #be123c;
+        font-size: 13px;
+    }
+}

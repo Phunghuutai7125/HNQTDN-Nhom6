@@ -20,6 +20,58 @@ class NhanVien(models.Model):
     _order = 'ten asc, tuoi desc'
 
     ma_dinh_danh = fields.Char("Mã định danh", required=True)
+    user_id = fields.Many2one(
+        "res.users",
+        string="Tài khoản Odoo",
+        ondelete="set null",
+        index=True,
+    )
+    company_id = fields.Many2one(
+        "res.company",
+        string="Công ty",
+        default=lambda self: self.env.company,
+        required=True,
+    )
+    employment_status = fields.Selection(
+        [
+            ("active", "Đang làm việc"),
+            ("on_leave", "Nghỉ phép"),
+            ("inactive", "Đã nghỉ việc"),
+        ],
+        string="Trạng thái làm việc",
+        default="active",
+        required=True,
+    )
+    date_start = fields.Date("Ngày bắt đầu làm việc")
+    manager_id = fields.Many2one(
+        "nhan_vien",
+        string="Quản lý trực tiếp",
+        ondelete="set null",
+    )
+    work_location = fields.Selection(
+        [
+            ("ha_noi", "Trụ sở Hà Nội"),
+            ("ho_chi_minh", "Chi nhánh TP. Hồ Chí Minh"),
+            ("da_nang", "Chi nhánh Đà Nẵng"),
+            ("remote", "Làm việc từ xa"),
+        ],
+        string="Địa điểm làm việc",
+        default="ha_noi",
+    )
+    current_don_vi_id = fields.Many2one(
+        "don_vi",
+        string="Đơn vị hiện tại",
+        compute="_compute_current_assignment",
+        store=True,
+        index=True,
+    )
+    current_chuc_vu_id = fields.Many2one(
+        "chuc_vu",
+        string="Chức vụ hiện tại",
+        compute="_compute_current_assignment",
+        store=True,
+        index=True,
+    )
 
     ho_ten_dem = fields.Char("Họ tên đệm", required=True)
     ten = fields.Char("Tên", required=True)
@@ -49,6 +101,9 @@ class NhanVien(models.Model):
 
     _ma_dinh_danh_unique = models.Constraint(
         'UNIQUE(ma_dinh_danh)', 'Mã định danh phải là duy nhất!'
+    )
+    _user_id_unique = models.Constraint(
+        'UNIQUE(user_id)', 'Một tài khoản Odoo chỉ được liên kết với một hồ sơ nhân viên!'
     )
     _so_cccd_unique = models.Constraint(
         'UNIQUE(so_cccd)', 'Số CCCD phải là duy nhất!'
@@ -84,6 +139,35 @@ class NhanVien(models.Model):
         for record in self:
             record.ho_va_ten = ' '.join(filter(None, (record.ho_ten_dem, record.ten)))
 
+    @api.depends(
+        "lich_su_cong_tac_ids.chuc_vu_id",
+        "lich_su_cong_tac_ids.don_vi_id",
+        "lich_su_cong_tac_ids.ngay_hieu_luc",
+        "lich_su_cong_tac_ids.trang_thai",
+        "lich_su_cong_tac_ids.create_date",
+    )
+    def _compute_current_assignment(self):
+        today = fields.Date.today()
+        for record in self:
+            effective_history = record.lich_su_cong_tac_ids.filtered(
+                lambda history: history.trang_thai == "effective"
+                and (
+                    not history.ngay_hieu_luc
+                    or history.ngay_hieu_luc <= today
+                )
+            )
+            current_history = max(
+                effective_history,
+                key=lambda history: (
+                    history.ngay_hieu_luc
+                    or (history.create_date.date() if history.create_date else date.min),
+                    history.id,
+                ),
+                default=False,
+            )
+            record.current_don_vi_id = current_history.don_vi_id if current_history else False
+            record.current_chuc_vu_id = current_history.chuc_vu_id if current_history else False
+
     @api.onchange("ten", "ho_ten_dem")
     def _default_ma_dinh_danh(self):
         def bo_dau(chuoi):
@@ -115,6 +199,12 @@ class NhanVien(models.Model):
         for record in self:
             if record.ngay_sinh and record.tuoi < 18:
                 raise ValidationError("Tuổi không được bé hơn 18!")
+
+    @api.constrains("manager_id")
+    def _check_manager(self):
+        for record in self:
+            if record.manager_id == record:
+                raise ValidationError("Nhân viên không thể tự quản lý chính mình.")
 
     @api.constrains('so_cccd')
     def _check_so_cccd(self):

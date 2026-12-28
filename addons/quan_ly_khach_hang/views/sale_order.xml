@@ -5,7 +5,7 @@
             <field name="name">sale_order</field>
             <field name="model">sale_order</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <sheet>
                         <div class="oe_read_only" style="font-size:25px">Lịch sử giao dịch</div>
                         <group col="4" string="Thông tin chung">
@@ -25,7 +25,7 @@
             <field name="name">sale_order</field>
             <field name="model">sale_order</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view">
                     <field name="sale_order_id" />
                     <field name="sale_order_name" />
                     <field name="customer_id" />

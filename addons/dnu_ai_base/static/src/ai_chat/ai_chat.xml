@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dnu_ai_base.ChatWidget">
+        <div t-if="this.state.scopes.length || this.state.bootstrapError"
+             class="o_dnu_ai_chat">
+            <section t-if="this.state.open"
+                     class="o_dnu_ai_chat_panel"
+                     role="dialog"
+                     aria-label="Trợ lý DNU AI">
+                <header class="o_dnu_ai_chat_header">
+                    <div class="o_dnu_ai_header_title">
+                        <span class="o_dnu_ai_header_badge" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2L14.3 9.2L21.5 11.5L14.3 13.8L12 21L9.7 13.8L2.5 11.5L9.7 9.2L12 2Z"/>
+                                <path d="M19 3L19.8 5.2L22 6L19.8 6.8L19 9L18.2 6.8L16 6L18.2 5.2L19 3Z" opacity="0.85"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Trợ lý DNU AI</strong>
+                            <small>Hỏi đáp Gemini · lọc dữ liệu ngay trong Odoo</small>
+                        </div>
+                    </div>
+                    <button type="button" class="o_dnu_ai_icon_button"
+                            aria-label="Đóng trợ lý AI"
+                            t-on-click="() => this.state.open = false">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </header>
+
+                <div t-if="this.state.bootstrapError" class="o_dnu_ai_chat_error" role="alert"
+                     t-out="this.state.bootstrapError"/>
+                <t t-else="">
+                    <nav class="o_dnu_ai_scopes" aria-label="Phạm vi trợ lý">
+                        <t t-foreach="this.state.scopes" t-as="scope" t-key="scope.id">
+                            <button type="button"
+                                    t-att-class="this.state.scope === scope.id ? 'is-active' : ''"
+                                    t-on-click="() => this.state.scope = scope.id"
+                                    t-out="scope.label"/>
+                        </t>
+                    </nav>
+
+                    <div t-if="this.state.scope === 'business'" class="o_dnu_ai_modes">
+                        <button type="button"
+                                t-att-class="this.state.businessMode === 'query' ? 'is-active' : ''"
+                                t-on-click="() => this.selectBusinessMode('query')">
+                            Tra cứu
+                        </button>
+                        <button type="button"
+                                t-att-class="this.state.businessMode === 'coach' ? 'is-active' : ''"
+                                t-on-click="() => this.selectBusinessMode('coach')">
+                            Gợi ý cơ hội
+                        </button>
+                    </div>
+
+                    <div class="o_dnu_ai_messages" aria-live="polite">
+                        <t t-foreach="this.state.messages" t-as="message" t-key="message_index">
+                            <article t-att-class="'o_dnu_ai_message is-' + message.role + (message.error ? ' is-error' : '')">
+                                <p t-out="message.text"/>
+                                <details t-if="message.query" class="o_dnu_ai_query_details">
+                                    <summary>Xem bộ lọc đã chạy</summary>
+                                    <pre t-out="message.query"/>
+                                </details>
+                                <div t-if="message.coachingWizardId" class="o_dnu_ai_decisions">
+                                    <button type="button" class="btn btn-sm btn-primary"
+                                            t-att-disabled="message.decision || this.state.loading"
+                                            t-on-click="() => this.decideCoaching(message, 'approved')">
+                                        Ghi nhận đồng ý
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-secondary"
+                                            t-att-disabled="message.decision || this.state.loading"
+                                            t-on-click="() => this.decideCoaching(message, 'rejected')">
+                                        Từ chối gợi ý
+                                    </button>
+                                    <small t-if="message.decision">
+                                        Đã ghi nhận: <t t-out="message.decision === 'approved' ? 'đồng ý' : 'từ chối'"/>.
+                                    </small>
+                                </div>
+                            </article>
+                        </t>
+                        <div t-if="this.state.loading" class="o_dnu_ai_typing" role="status">
+                            Đang xử lý…
+                        </div>
+                    </div>
+
+                    <aside t-if="!this.state.apiConfigured" class="o_dnu_ai_key_notice" role="status">
+                        <span>Gemini API chưa được cấu hình. Hãy lưu API key trong Cài đặt để dùng AI.</span>
+                        <div t-if="this.state.canConfigureApi" class="o_dnu_ai_key_buttons">
+                            <button type="button" t-on-click="this.openAiSettings">Cấu hình</button>
+                            <button type="button" t-on-click="this.testConnection"
+                                    t-att-disabled="this.state.loading">Kiểm tra lại</button>
+                        </div>
+                    </aside>
+                    <aside t-elif="this.state.canConfigureApi" class="o_dnu_ai_key_actions">
+                        <button type="button" t-on-click="this.openAiSettings">Cài đặt API</button>
+                        <button type="button" t-on-click="this.testConnection"
+                                t-att-disabled="this.state.loading">
+                            Kiểm tra kết nối
+                        </button>
+                    </aside>
+
+                    <div t-if="this.state.scope === 'business' &amp;&amp; this.state.businessMode === 'coach'"
+                         class="o_dnu_ai_coach_form">
+                        <select t-att-value="this.state.coachingLeadId"
+                                t-on-change="(ev) => this.state.coachingLeadId = ev.target.value"
+                                aria-label="Chọn cơ hội">
+                            <option value="" t-att-selected="!this.state.coachingLeadId">
+                                Chọn cơ hội kinh doanh
+                            </option>
+                            <t t-foreach="this.state.coachingLeads" t-as="lead" t-key="lead.id">
+                                <option t-att-value="lead.id"
+                                        t-att-selected="lead.id == this.state.coachingLeadId"
+                                        t-out="lead.name"/>
+                            </t>
+                        </select>
+                        <button t-if="!this.state.coachingWizardId" type="button"
+                                class="btn btn-primary"
+                                t-att-disabled="!this.state.coachingLeadId || this.state.loading"
+                                t-on-click="this.prepareCoaching">
+                            Tạo bản xem trước
+                        </button>
+                        <t t-else="">
+                            <label for="o_dnu_ai_prompt_preview">Nội dung sẽ gửi Gemini</label>
+                            <textarea id="o_dnu_ai_prompt_preview"
+                                      t-att-value="this.state.promptPreview"
+                                      t-on-input="(ev) => this.state.promptPreview = ev.target.value"
+                                      rows="4"/>
+                            <p class="o_dnu_ai_consent">
+                                Xem và xóa thông tin nhạy cảm trước khi bấm gửi. AI chỉ đề xuất, không tự sửa cơ hội.
+                            </p>
+                            <button type="button" class="btn btn-primary"
+                                    t-att-disabled="this.state.loading"
+                                    t-on-click="this.sendCoaching">
+                                Gửi nội dung đã xem
+                            </button>
+                        </t>
+                    </div>
+                    <form t-else="" class="o_dnu_ai_composer" t-on-submit.prevent="this.ask">
+                        <textarea t-att-value="this.state.question"
+                                  t-on-input="(ev) => this.state.question = ev.target.value"
+                                  t-on-keydown="this.onQuestionKeydown"
+                                  placeholder="Hỏi bằng tiếng Việt… (Enter để gửi)"
+                                  aria-label="Câu hỏi cho AI"
+                                  rows="2"/>
+                        <button type="submit" class="btn btn-primary"
+                                t-att-disabled="!this.state.question.trim() || this.state.loading">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 2L11 13"/>
+                                <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                            </svg>
+                            <span>Gửi</span>
+                        </button>
+                    </form>
+                </t>
+            </section>
+
+            <button type="button"
+                    t-att-class="'o_dnu_ai_launcher' + (this.state.open ? ' is-open' : '')"
+                    aria-label="Mở Trợ lý DNU AI"
+                    t-att-aria-expanded="this.state.open"
+                    t-on-click="() => this.state.open = !this.state.open">
+                <span class="o_dnu_ai_launcher_icon" aria-hidden="true">
+                    <svg t-if="this.state.open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                    <svg t-else="" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.4 9.1L21.5 11.5L14.4 13.9L12 21L9.6 13.9L2.5 11.5L9.6 9.1L12 2Z"/>
+                        <path d="M19.2 2.5L20 4.8L22.3 5.6L20 6.4L19.2 8.7L18.4 6.4L16.1 5.6L18.4 4.8L19.2 2.5Z" opacity="0.9"/>
+                    </svg>
+                </span>
+                <span class="o_dnu_ai_launcher_text">
+                    <strong t-if="this.state.open">Đóng AI</strong>
+                    <strong t-else="">Hỏi AI</strong>
+                    <small t-if="!this.state.open">Trợ lý Gemini</small>
+                </span>
+            </button>
+        </div>
+    </t>
+</templates>

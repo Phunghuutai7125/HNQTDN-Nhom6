@@ -7,6 +7,13 @@
     'category': 'Productivity',
     'version': '20.0.1.0.0',
     'depends': ['dnu_ai_base', 'mail', 'nhan_su', 'quan_ly_khach_hang'],
+    'assets': {
+        'web.assets_backend': [
+            'quan_ly_van_ban/static/src/dashboard/document_dashboard.js',
+            'quan_ly_van_ban/static/src/dashboard/document_dashboard.xml',
+            'quan_ly_van_ban/static/src/dashboard/document_dashboard.scss',
+        ],
+    },
     'data': [
         'security/ir.access.csv',
         'data/document_agency_level_data.xml',
@@ -26,6 +33,7 @@
         'views/document_register.xml',
         'views/document_type.xml',
         'views/document_year.xml',
+        'views/dashboard_views.xml',
         'views/document_incoming_status_wizard_view.xml',
         'views/document_incoming_ai_views.xml',
         'views/document_outgoing_status_wizard_view.xml',

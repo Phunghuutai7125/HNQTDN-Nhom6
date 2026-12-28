@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_form_qlkd_sale_order" model="ir.ui.view">
+        <field name="name">project.task.form.qlkd.sale.order</field>
+        <field name="model">project_task</field>
+        <field name="inherit_id" ref="quan_ly_khach_hang.view_project_task_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='contract_id']" position="after">
+                <field name="sale_order_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="project_task_tree_qlkd_sale_order" model="ir.ui.view">
+        <field name="name">project.task.tree.qlkd.sale.order</field>
+        <field name="model">project_task</field>
+        <field name="inherit_id" ref="quan_ly_khach_hang.view_project_task_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='contract_id']" position="after">
+                <field name="sale_order_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

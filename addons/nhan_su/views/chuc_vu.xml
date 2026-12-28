@@ -5,7 +5,7 @@
             <field name="name">chuc_vu</field>
             <field name="model">chuc_vu</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <sheet>
                         <div class="oe_read_only" style="font-size:25px">Chức vụ</div>
                         <group col="4" string="Thông tin chung">
@@ -21,7 +21,7 @@
             <field name="name">chuc_vu</field>
             <field name="model">chuc_vu</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view">
                     <field name="ma_chuc_vu"/>
                     <field name="ten_chuc_vu"/>
                 </list>

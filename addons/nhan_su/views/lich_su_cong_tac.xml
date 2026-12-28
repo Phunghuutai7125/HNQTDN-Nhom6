@@ -5,17 +5,111 @@
             <field name="name">lich_su_cong_tac</field>
             <field name="model">lich_su_cong_tac</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Lịch sử công tác</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="nhan_vien_id"/>
-                            <field name="chuc_vu_id"/>
-                            <field name="don_vi_id"/>
-                            <field name="loai_chuc_vu"/>
+                        <div class="oe_title">
+                            <h1>Lịch sử công tác</h1>
+                        </div>
+                        <group>
+                            <group string="Thông tin biến động">
+                                <field name="nhan_vien_id"/>
+                                <field name="loai_bien_dong"/>
+                                <field name="ngay_hieu_luc"/>
+                                <field name="so_quyet_dinh"/>
+                                <field name="ghi_chu"/>
+                                <field name="trang_thai" widget="badge"
+                                       decoration-success="trang_thai == 'effective'"
+                                       decoration-info="trang_thai == 'approved'"
+                                       decoration-warning="trang_thai == 'pending'"
+                                       decoration-muted="trang_thai in ('draft', 'cancelled')"/>
+                            </group>
+                            <group string="Điều chuyển và bổ nhiệm">
+                                <field name="don_vi_cu_id"/>
+                                <field name="chuc_vu_cu_id"/>
+                                <field name="don_vi_id"/>
+                                <field name="chuc_vu_id"/>
+                                <field name="loai_chuc_vu"/>
+                            </group>
                         </group>
                     </sheet>
                 </form>
+            </field>
+        </record>
+
+        <record id="view_lich_su_cong_tac_kanban" model="ir.ui.view">
+            <field name="name">lich_su_cong_tac.kanban</field>
+            <field name="model">lich_su_cong_tac</field>
+            <field name="arch" type="xml">
+                <kanban class="o_dnu_erp_view o_nhan_su_history_kanban"
+                        default_order="ngay_hieu_luc desc">
+                    <field name="nhan_vien_id"/>
+                    <field name="ma_nhan_vien"/>
+                    <field name="loai_bien_dong"/>
+                    <field name="ngay_hieu_luc"/>
+                    <field name="so_quyet_dinh"/>
+                    <field name="trang_thai"/>
+                    <field name="chuc_vu_cu_id"/>
+                    <field name="don_vi_cu_id"/>
+                    <field name="chuc_vu_id"/>
+                    <field name="don_vi_id"/>
+                    <templates>
+                        <t t-name="card">
+                            <article class="o_nhan_su_history_card">
+                                <div class="o_nhan_su_history_topline">
+                                    <span class="o_nhan_su_history_date">
+                                        <i class="fa fa-calendar"/>
+                                        <t t-if="record.ngay_hieu_luc.raw_value">
+                                            <field name="ngay_hieu_luc"/>
+                                        </t>
+                                        <t t-else="">Chưa cập nhật ngày hiệu lực</t>
+                                    </span>
+                                    <field name="trang_thai" widget="badge"
+                                           decoration-success="trang_thai == 'effective'"
+                                           decoration-info="trang_thai == 'approved'"
+                                           decoration-warning="trang_thai == 'pending'"
+                                           decoration-muted="trang_thai in ('draft', 'cancelled')"/>
+                                </div>
+                                <div class="o_nhan_su_history_employee">
+                                    <h3><field name="nhan_vien_id"/></h3>
+                                    <span><field name="ma_nhan_vien"/></span>
+                                </div>
+                                <div class="o_nhan_su_history_event">
+                                    <field name="loai_bien_dong" widget="badge"/>
+                                    <span t-if="record.so_quyet_dinh.raw_value">
+                                        Quyết định · <field name="so_quyet_dinh"/>
+                                    </span>
+                                </div>
+                                <div class="o_nhan_su_history_assignment">
+                                    <div>
+                                        <span>Trước đây</span>
+                                        <strong>
+                                            <field name="chuc_vu_cu_id"/>
+                                            <t t-if="record.don_vi_cu_id.raw_value"> · <field name="don_vi_cu_id"/></t>
+                                        </strong>
+                                    </div>
+                                    <div>
+                                        <span>Sau điều chỉnh</span>
+                                        <strong>
+                                            <field name="chuc_vu_id"/>
+                                            <t t-if="record.don_vi_id.raw_value"> · <field name="don_vi_id"/></t>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </article>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_lich_su_cong_tac_graph" model="ir.ui.view">
+            <field name="name">lich_su_cong_tac.graph</field>
+            <field name="model">lich_su_cong_tac</field>
+            <field name="arch" type="xml">
+                <graph string="Biến động nhân sự theo tháng" type="bar">
+                    <field name="ngay_hieu_luc" type="row" interval="month"/>
+                    <field name="loai_bien_dong" type="col"/>
+                </graph>
             </field>
         </record>
 
@@ -23,11 +117,25 @@
             <field name="name">lich_su_cong_tac</field>
             <field name="model">lich_su_cong_tac</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view"
+                      decoration-success="trang_thai == 'effective'"
+                      decoration-warning="trang_thai == 'pending'"
+                      decoration-info="trang_thai == 'approved'">
+                    <field name="ngay_hieu_luc"/>
                     <field name="nhan_vien_id"/>
-                    <field name="chuc_vu_id"/>
+                    <field name="ma_nhan_vien" optional="hide"/>
+                    <field name="loai_bien_dong" widget="badge"/>
+                    <field name="don_vi_cu_id" optional="hide"/>
+                    <field name="chuc_vu_cu_id" optional="hide"/>
                     <field name="don_vi_id"/>
-                    <field name="loai_chuc_vu"/>
+                    <field name="chuc_vu_id"/>
+                    <field name="so_quyet_dinh" optional="show"/>
+                    <field name="ghi_chu" optional="hide"/>
+                    <field name="trang_thai" widget="badge"
+                           decoration-success="trang_thai == 'effective'"
+                           decoration-info="trang_thai == 'approved'"
+                           decoration-warning="trang_thai == 'pending'"
+                           decoration-muted="trang_thai in ('draft', 'cancelled')"/>
                 </list>
             </field>
         </record>
@@ -37,9 +145,30 @@
             <field name="arch" type="xml">
                 <search>
                     <field name="nhan_vien_id"/>
-                    <field name="chuc_vu_id"/>
+                    <field name="ma_nhan_vien"/>
+                    <field name="loai_bien_dong"/>
+                    <field name="so_quyet_dinh"/>
                     <field name="don_vi_id"/>
-                    <field name="loai_chuc_vu"/>
+                    <field name="chuc_vu_id"/>
+                    <filter name="effective" string="Có hiệu lực"
+                            domain="[('trang_thai', '=', 'effective')]"/>
+                    <filter name="pending" string="Chờ duyệt"
+                            domain="[('trang_thai', '=', 'pending')]"/>
+                    <filter name="approved" string="Đã duyệt"
+                            domain="[('trang_thai', '=', 'approved')]"/>
+                    <filter name="group_by_employee" string="Nhân viên"
+                            context="{'group_by': 'nhan_vien_id'}"/>
+                    <filter name="group_by_event" string="Loại biến động"
+                            context="{'group_by': 'loai_bien_dong'}"/>
+                    <filter name="group_by_unit" string="Đơn vị mới"
+                            context="{'group_by': 'don_vi_id'}"/>
+                    <filter name="group_by_effective_month" string="Tháng hiệu lực"
+                            context="{'group_by': 'ngay_hieu_luc:month'}"/>
+                    <searchpanel>
+                        <field name="trang_thai" select="multi"/>
+                        <field name="loai_bien_dong" select="multi"/>
+                        <field name="don_vi_id" select="multi"/>
+                    </searchpanel>
                 </search>
             </field>
         </record>
@@ -47,10 +176,12 @@
         <record id="action_lich_su_cong_tac" model="ir.actions.act_window">
             <field name="name">Lịch sử công tác</field>
             <field name="res_model">lich_su_cong_tac</field>
-            <field name="view_mode">list,form</field>
-            <field name="search_view_id" ref = "lich_su_cong_tac_search"/>
+            <field name="view_mode">kanban,graph,list,form</field>
+            <field name="search_view_id" ref="lich_su_cong_tac_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Chưa có lịch sử công tác</p>
+                <p>Ghi nhận biến động nhân sự theo ngày hiệu lực, quyết định và trạng thái xử lý.</p>
+            </field>
         </record>
     </data>
 </odoo>
-        
-    

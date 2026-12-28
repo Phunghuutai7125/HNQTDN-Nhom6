@@ -1,0 +1,863 @@
+/* ==========================================================================
+ * DNU Executive Light Design System — Unified Enterprise Odoo 20 UI
+ * Restrained neutral Slate palette with calm corporate accent (#2563eb),
+ * eliminating jarring rainbow/cartoon per-app color shifts.
+ * ========================================================================== */
+
+.o_web_client {
+    /* Core Neutrals (Slate scale) */
+    --dnu-ink: #0f172a;
+    --dnu-ink-secondary: #334155;
+    --dnu-muted: #64748b;
+    --dnu-subtle: #94a3b8;
+    --dnu-surface: #ffffff;
+    --dnu-surface-muted: #f8fafc;
+    --dnu-surface-subtle: #f1f5f9;
+    --dnu-border: #e2e8f0;
+    --dnu-border-strong: #cbd5e1;
+    --dnu-divider: #eef2f6;
+    --dnu-page-bg: #f6f7f9;
+    --dnu-page-tint: #ffffff;
+
+    /* Unified Executive Accent (Calm Corporate Blue) */
+    --dnu-accent: #1d4ed8;
+    --dnu-accent-hover: #1e40af;
+    --dnu-accent-soft: #eff6ff;
+    --dnu-accent-pale: #f8fbff;
+    --dnu-accent-border: #bfdbfe;
+    --dnu-accent-ring: rgba(29, 78, 216, 0.14);
+    --dnu-accent-glow: rgba(29, 78, 216, 0.05);
+
+    /* Subtle app identity dot (used only where helpful, never screaming) */
+    --dnu-app-dot: #1d4ed8;
+
+    /* Radii & Elevation */
+    --dnu-radius-xs: 4px;
+    --dnu-radius-sm: 6px;
+    --dnu-radius-md: 8px;
+    --dnu-radius-lg: 10px;
+    --dnu-radius-xl: 12px;
+    --dnu-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --dnu-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --dnu-shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --dnu-shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 6px 14px -6px rgba(15, 23, 42, 0.06);
+
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--dnu-ink);
+}
+
+/* Subtle app identity indicator (keeps global chrome calm & executive) */
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="quan_ly_khach_hang.menu_root"]) { --dnu-app-dot: #0f766e; }
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="nhan_su.menu_root"]) { --dnu-app-dot: #6d28d9; }
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="quan_ly_van_ban.menu_root"]) { --dnu-app-dot: #1d4ed8; }
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="quan_ly_kinh_doanh.qlkd_menu_root"]) { --dnu-app-dot: #b45309; }
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="crm.crm_menu_root"]) { --dnu-app-dot: #1d4ed8; }
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="sale.sale_menu_root"]) { --dnu-app-dot: #047857; }
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="contacts.menu_contacts"]) { --dnu-app-dot: #475569; }
+
+/* ---------- Core Canvas & Control Panel ---------- */
+
+.o_web_client .o_action_manager {
+    background: var(--dnu-page-bg);
+    color: var(--dnu-ink);
+}
+
+.o_web_client .o_control_panel {
+    padding: 10px clamp(14px, 1.8vw, 24px);
+    border-bottom: 1px solid var(--dnu-border);
+    background: var(--dnu-surface);
+}
+
+.o_web_client .o_control_panel .breadcrumb-item,
+.o_web_client .o_control_panel .o_last_breadcrumb_item {
+    color: var(--dnu-ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.o_web_client .o_control_panel .breadcrumb-item a {
+    color: var(--dnu-muted);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.o_web_client .o_control_panel .breadcrumb-item a:hover {
+    color: var(--dnu-ink);
+}
+
+.o_web_client .o_control_panel .o_cp_switch_buttons {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-md);
+    background: var(--dnu-surface-muted);
+    gap: 2px;
+}
+
+.o_web_client .o_control_panel .o_cp_switch_buttons .btn {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--dnu-radius-sm);
+    background: transparent;
+    color: var(--dnu-muted);
+    box-shadow: none;
+}
+
+.o_web_client .o_control_panel .o_cp_switch_buttons .btn:hover {
+    color: var(--dnu-ink);
+    background: rgba(15, 23, 42, 0.04);
+}
+
+.o_web_client .o_control_panel .o_cp_switch_buttons .btn.active {
+    background: var(--dnu-surface);
+    color: var(--dnu-ink);
+    box-shadow: var(--dnu-shadow-xs);
+}
+
+.o_web_client .o_pager .o_pager_counter {
+    color: var(--dnu-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_web_client .o_pager .btn {
+    border-color: var(--dnu-border);
+    border-radius: var(--dnu-radius-sm);
+    background: var(--dnu-surface);
+    color: var(--dnu-ink-secondary);
+}
+
+.o_web_client .o_pager .btn:hover:not(:disabled) {
+    border-color: var(--dnu-border-strong);
+    background: var(--dnu-surface-subtle);
+    color: var(--dnu-ink);
+}
+
+/* ---------- Buttons (Clean Executive Style) ---------- */
+
+.o_web_client .btn {
+    border-radius: var(--dnu-radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.o_web_client .o_control_panel .btn-primary,
+.o_web_client .o_form_button_save,
+.o_web_client .o_list_button_add,
+.o_web_client .btn-primary {
+    border-color: #0f172a;
+    background: #0f172a;
+    box-shadow: var(--dnu-shadow-xs);
+    color: #ffffff;
+    font-weight: 550;
+}
+
+.o_web_client .o_control_panel .btn-primary:hover,
+.o_web_client .o_form_button_save:hover,
+.o_web_client .o_list_button_add:hover,
+.o_web_client .btn-primary:hover {
+    border-color: #1e293b;
+    background: #1e293b;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    color: #ffffff;
+}
+
+.o_web_client .btn-secondary,
+.o_web_client .btn-outline-secondary {
+    border-color: var(--dnu-border);
+    background: var(--dnu-surface);
+    color: var(--dnu-ink-secondary);
+}
+
+.o_web_client .btn-secondary:hover,
+.o_web_client .btn-outline-secondary:hover {
+    border-color: var(--dnu-border-strong);
+    background: var(--dnu-surface-muted);
+    color: var(--dnu-ink);
+}
+
+.o_web_client .btn-link {
+    color: var(--dnu-accent);
+}
+
+.o_web_client .btn-link:hover {
+    color: var(--dnu-accent-hover);
+}
+
+/* ---------- Refined Enterprise Badges (Crisp Chips, Not Bubbles) ---------- */
+
+.o_web_client .o_field_badge .badge,
+.o_web_client .o_list_table .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px !important;
+    font-size: 11.5px;
+    font-weight: 550;
+    letter-spacing: 0.005em;
+    line-height: 1.3;
+}
+
+.o_web_client .badge.text-bg-success,
+.o_web_client .badge.bg-success {
+    border-color: #bbf7d0;
+    background-color: #f0fdf4 !important;
+    color: #166534 !important;
+}
+
+.o_web_client .badge.text-bg-warning,
+.o_web_client .badge.bg-warning {
+    border-color: #fde68a;
+    background-color: #fffbeb !important;
+    color: #92400e !important;
+}
+
+.o_web_client .badge.text-bg-danger,
+.o_web_client .badge.bg-danger {
+    border-color: #fecdd3;
+    background-color: #fff1f2 !important;
+    color: #9f1239 !important;
+}
+
+.o_web_client .badge.text-bg-info,
+.o_web_client .badge.bg-info {
+    border-color: #bfdbfe;
+    background-color: #eff6ff !important;
+    color: #1e40af !important;
+}
+
+.o_web_client .badge.text-bg-primary,
+.o_web_client .badge.bg-primary {
+    border-color: #c7d2fe;
+    background-color: #eef2ff !important;
+    color: #3730a3 !important;
+}
+
+.o_web_client .badge.text-bg-secondary,
+.o_web_client .badge.text-bg-muted,
+.o_web_client .badge.bg-secondary {
+    border-color: var(--dnu-border);
+    background-color: var(--dnu-surface-muted) !important;
+    color: var(--dnu-muted) !important;
+}
+
+/* ---------- Search Bar (FIXED: Single Crisp Border, No Double Ring!) ---------- */
+
+.o_web_client .o_cp_searchview {
+    border: 1px solid var(--dnu-border) !important;
+    border-radius: 8px !important;
+    background: var(--dnu-surface-muted) !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.o_web_client .o_cp_searchview:focus-within {
+    border-color: #94a3b8 !important;
+    background: var(--dnu-surface) !important;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+.o_web_client .o_cp_searchview .o_searchview,
+.o_web_client .o_cp_searchview .o_searchview_input_container,
+.o_web_client .o_cp_searchview .o_searchview_input,
+.o_web_client .o_cp_searchview .o_searchview_dropdown_toggler {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.o_web_client .o_cp_searchview .o_searchview_input:focus,
+.o_web_client .o_cp_searchview .o_searchview_input:focus-visible,
+.o_web_client .o_cp_searchview button:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.o_web_client .o_searchview_facet {
+    border: 1px solid var(--dnu-border) !important;
+    border-radius: 5px !important;
+    background: var(--dnu-surface) !important;
+    color: var(--dnu-ink) !important;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.o_web_client .o_searchview_facet .o_searchview_facet_label {
+    border-radius: 4px 0 0 4px !important;
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+/* ---------- Search Panel ---------- */
+
+.o_web_client .o_search_panel {
+    border-right: 1px solid var(--dnu-border);
+    background: var(--dnu-surface);
+    padding: 16px 12px;
+}
+
+.o_web_client .o_search_panel .o_search_panel_section_header {
+    color: var(--dnu-muted);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.o_web_client .o_search_panel .list-group-item {
+    border: 0;
+    border-radius: var(--dnu-radius-sm);
+    background: transparent;
+    color: var(--dnu-ink-secondary);
+    font-size: 13px;
+}
+
+.o_web_client .o_search_panel .list-group-item:hover {
+    background: var(--dnu-surface-subtle);
+    color: var(--dnu-ink);
+}
+
+.o_web_client .o_search_panel .list-group-item.active,
+.o_web_client .o_search_panel .list-group-item .active {
+    background: var(--dnu-surface-subtle);
+    color: var(--dnu-ink);
+    font-weight: 600;
+}
+
+.o_web_client .o_search_panel .o_search_panel_counter {
+    color: var(--dnu-subtle);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- List Views & Tables (Crisp, Calm Enterprise Rows) ---------- */
+
+.o_web_client .o_list_view .o_list_renderer {
+    background: var(--dnu-surface);
+}
+
+.o_web_client .o_list_view .o_list_table {
+    font-variant-numeric: tabular-nums;
+}
+
+.o_web_client .o_list_view .o_list_table thead th {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--dnu-border);
+    background: var(--dnu-surface-muted);
+    color: var(--dnu-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.o_web_client .o_list_view .o_list_table tbody td {
+    padding-top: 9px;
+    padding-bottom: 9px;
+    border-color: var(--dnu-divider);
+    color: var(--dnu-ink-secondary);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+/* Neutralize ugly beige/brown table row highlight on Sales Orders etc. */
+.o_web_client .o_list_view .o_list_table tbody tr.o_data_row > td {
+    background-color: transparent;
+}
+
+.o_web_client .o_list_view .o_list_table tbody tr.table-info > *,
+.o_web_client .o_list_view .o_list_table tbody tr.text-info > *,
+.o_web_client .o_list_view .o_list_table tbody tr.o_row_highlight > * {
+    --bs-table-bg: transparent;
+    background-color: transparent;
+}
+
+.o_web_client .o_list_view .o_list_table tbody tr:hover > * {
+    background-color: var(--dnu-surface-muted) !important;
+}
+
+.o_web_client .o_list_view .o_list_table tbody tr.o_data_row.o_selected_row > * {
+    background-color: var(--dnu-accent-soft) !important;
+}
+
+.o_web_client .o_list_view .o_list_table .o_data_cell.text-info,
+.o_web_client .o_list_view .o_list_table .o_data_cell.o_list_number {
+    color: var(--dnu-ink);
+}
+
+.o_web_client .o_list_view .o_list_table tfoot td {
+    border-top: 1px solid var(--dnu-border);
+    background: var(--dnu-surface-muted);
+    color: var(--dnu-ink);
+    font-weight: 600;
+}
+
+.o_web_client .o_list_view .o_list_table img.o_avatar {
+    border-radius: 6px;
+}
+
+.o_web_client .form-check-input:checked {
+    border-color: #0f172a;
+    background-color: #0f172a;
+}
+
+.o_web_client .form-check-input:focus {
+    border-color: #64748b;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+/* ---------- Forms, Inputs, Tabs, Stat Buttons & Statusbar ---------- */
+
+.o_web_client .o_form_view .o_form_sheet_bg {
+    background: var(--dnu-page-bg);
+}
+
+.o_web_client .o_form_view .o_form_sheet {
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-xl);
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+}
+
+.o_web_client .o_form_view .oe_avatar {
+    border: 1px solid var(--dnu-border);
+    border-radius: 10px;
+    box-shadow: var(--dnu-shadow-xs);
+    overflow: hidden;
+}
+
+.o_web_client .o_form_view .oe_button_box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.o_web_client .o_form_view .oe_button_box .oe_stat_button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--dnu-border) !important;
+    border-radius: var(--dnu-radius-md) !important;
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+    transition: border-color 0.13s ease, background-color 0.13s ease;
+}
+
+.o_web_client .o_form_view .oe_button_box .oe_stat_button:hover {
+    border-color: var(--dnu-border-strong) !important;
+    background: var(--dnu-surface-muted);
+}
+
+.o_web_client .o_form_view .oe_button_box .oe_stat_button .o_button_icon {
+    color: var(--dnu-ink-secondary);
+}
+
+.o_web_client .o_form_view .o_field_widget:not(.o_field_invalid) input:focus,
+.o_web_client .o_form_view .o_field_widget:not(.o_field_invalid) textarea:focus,
+.o_web_client .o_form_view .o_field_widget:not(.o_field_invalid) select:focus {
+    border-color: #64748b;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
+}
+
+.o_web_client .o_form_view .o_form_label {
+    color: var(--dnu-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.o_web_client .o_form_view .o_notebook .nav-tabs {
+    gap: 4px;
+    border-bottom: 1px solid var(--dnu-border);
+}
+
+.o_web_client .o_form_view .o_notebook .nav-link {
+    padding: 9px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--dnu-radius-sm) var(--dnu-radius-sm) 0 0;
+    background: transparent;
+    color: var(--dnu-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.o_web_client .o_form_view .o_notebook .nav-link:hover {
+    background: var(--dnu-surface-muted);
+    color: var(--dnu-ink);
+}
+
+.o_web_client .o_form_view .o_notebook .nav-link.active {
+    border-bottom: 2px solid var(--dnu-ink);
+    background: transparent;
+    color: var(--dnu-ink);
+    font-weight: 600;
+}
+
+.o_web_client .o_form_view .o_statusbar_status button.o_arrow_button_current {
+    background: var(--dnu-surface-subtle);
+    color: var(--dnu-ink);
+    font-weight: 600;
+}
+
+/* ---------- Chatter & Discuss ---------- */
+
+.o_web_client .o-mail-Chatter {
+    border-left: 1px solid var(--dnu-border);
+    background: var(--dnu-surface);
+}
+
+.o_web_client .o-mail-Chatter-topbar {
+    border-bottom: 1px solid var(--dnu-divider);
+}
+
+.o_web_client .o-mail-Discuss {
+    background: var(--dnu-page-bg);
+}
+
+.o_web_client .o-mail-DiscussSidebar {
+    border-right: 1px solid var(--dnu-border);
+    background: var(--dnu-surface);
+}
+
+/* ---------- Kanban Boards (Clean, Restrained, Executive — No Cartoon Look) ---------- */
+
+.o_web_client .o_kanban_view .o_kanban_renderer {
+    background: var(--dnu-page-bg);
+}
+
+.o_web_client .o_kanban_view .o_kanban_group {
+    padding: 0 8px 12px;
+    border-right: 1px solid var(--dnu-divider);
+    background: transparent;
+}
+
+.o_web_client .o_kanban_view .o_kanban_header .o_kanban_header_title {
+    color: var(--dnu-ink);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.o_web_client .o_kanban_view .o_kanban_counter {
+    margin-bottom: 10px;
+}
+
+.o_web_client .o_kanban_view .o_kanban_counter .progress,
+.o_web_client .o_kanban_view .o_kanban_counter_progress {
+    height: 4px !important;
+    border-radius: 99px;
+    background: var(--dnu-border);
+    overflow: hidden;
+}
+
+.o_web_client .o_kanban_view .o_kanban_counter_progress .progress-bar {
+    opacity: 0.78;
+}
+
+.o_web_client .o_kanban_view .o_kanban_counter_side {
+    color: var(--dnu-ink-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_web_client .o_kanban_view .o_kanban_record {
+    margin-bottom: 8px;
+    padding: 12px 13px;
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-lg);
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.o_web_client .o_kanban_view .o_kanban_record:hover {
+    border-color: var(--dnu-border-strong);
+    box-shadow: var(--dnu-shadow-sm);
+}
+
+/* Calm down CRM Opportunity Kanban tags, stars & avatars */
+.o_web_client .o_opportunity_kanban .o_kanban_record .fw-bold.fs-5,
+.o_web_client .o_opportunity_kanban .o_kanban_record .o_kanban_record_title {
+    color: var(--dnu-ink);
+    font-size: 13px !important;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.o_web_client .o_opportunity_kanban .o_kanban_card_crm_lead_revenue {
+    margin-top: 2px;
+    color: var(--dnu-ink-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_web_client .o_opportunity_kanban .o_tag,
+.o_web_client .o_kanban_view .o_kanban_record .o_tag {
+    border: 1px solid var(--dnu-border) !important;
+    border-radius: 5px !important;
+    background: var(--dnu-surface-muted) !important;
+    color: var(--dnu-ink-secondary) !important;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+}
+
+.o_web_client .o_kanban_view .o_kanban_record .o_priority_star {
+    font-size: 12px;
+}
+
+.o_web_client .o_kanban_view .o_kanban_record .o_priority_star.fa-star,
+.o_web_client .o_kanban_view .o_kanban_record .o_priority_star.o_priority_star_active {
+    color: #d97706 !important;
+}
+
+.o_web_client .o_kanban_view .o_kanban_record .o_m2o_avatar img,
+.o_web_client .o_kanban_view .o_kanban_record img.oe_kanban_avatar,
+.o_web_client .o_kanban_view .o_kanban_record .o_avatar img {
+    border-radius: 6px !important;
+    border: 1px solid var(--dnu-border);
+}
+
+.o_web_client .o_opportunity_kanban .o_kanban_record .badge {
+    border: 1px solid var(--dnu-border);
+    border-radius: 5px;
+    background: var(--dnu-surface-subtle) !important;
+    color: var(--dnu-muted) !important;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ---------- Graph, Pivot & Settings ---------- */
+
+.o_web_client .o_graph_view .o_graph_canvas_container,
+.o_web_client .o_pivot_view .o_pivot {
+    margin: 14px 18px;
+    padding: 18px;
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-xl);
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+}
+
+.o_web_client .o_base_settings_view .o_setting_container .settings_tab {
+    border-right: 1px solid var(--dnu-border);
+    background: var(--dnu-surface);
+}
+
+.o_web_client .o_base_settings_view .o_setting_container .settings_tab .tab.selected {
+    background: var(--dnu-surface-subtle);
+    box-shadow: inset 3px 0 0 #0f172a;
+    color: var(--dnu-ink);
+    font-weight: 600;
+}
+
+.o_web_client .o_base_settings_view .settings {
+    background: var(--dnu-page-bg);
+}
+
+.o_web_client .o_base_settings_view .app_settings_block h2 {
+    border-bottom: 1px solid var(--dnu-border);
+    background: transparent;
+    color: var(--dnu-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ---------- Empty States, Dialogs, Popovers & Notifications ---------- */
+
+.o_web_client .o_view_nocontent .o_nocontent_help {
+    padding: 36px 28px;
+    border: 1px dashed var(--dnu-border-strong);
+    border-radius: var(--dnu-radius-xl);
+    background: var(--dnu-surface);
+    color: var(--dnu-muted);
+}
+
+.o_web_client .o_dialog .modal-content,
+.o_web_client .o_popover,
+.o_web_client .o-dropdown--menu,
+.o_web_client .dropdown-menu {
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-lg);
+    box-shadow: var(--dnu-shadow-lg);
+}
+
+.o_web_client .o_dialog .modal-content {
+    overflow: hidden;
+}
+
+.o_web_client .o_dialog .modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--dnu-divider);
+    background: var(--dnu-surface);
+}
+
+.o_web_client .o_dialog .modal-title {
+    color: var(--dnu-ink);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.o_web_client .o_dialog .modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--dnu-divider);
+    background: var(--dnu-surface-muted);
+}
+
+.o_web_client .dropdown-item {
+    border-radius: var(--dnu-radius-sm);
+    font-size: 13px;
+}
+
+.o_web_client .dropdown-item:hover,
+.o_web_client .dropdown-item.focus {
+    background: var(--dnu-surface-subtle);
+    color: var(--dnu-ink);
+}
+
+.o_web_client .o_notification_manager .o_notification {
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-lg);
+    box-shadow: var(--dnu-shadow-lg);
+}
+
+.o_web_client :focus-visible {
+    outline: 2px solid var(--dnu-border-strong);
+    outline-offset: 2px;
+}
+
+/* ---------- DNU Enhanced ERP Views (.o_dnu_erp_view) ---------- */
+
+.o_action_manager:has(.o_dnu_erp_view) .o_control_panel,
+.o_action_manager:has(.o_qlkd_dashboard) .o_control_panel {
+    padding: 11px clamp(16px, 2vw, 24px);
+    border-bottom: 1px solid var(--dnu-border);
+    background: var(--dnu-surface);
+}
+
+.o_form_view.o_dnu_erp_view .o_form_renderer {
+    background: var(--dnu-page-bg);
+}
+
+.o_form_view.o_dnu_erp_view .o_form_sheet_bg {
+    padding: 20px clamp(14px, 2vw, 28px);
+    background: transparent;
+}
+
+.o_form_view.o_dnu_erp_view .o_form_sheet {
+    max-width: 1340px;
+    padding: clamp(20px, 2.5vw, 32px);
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-xl);
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+}
+
+.o_form_view.o_dnu_erp_view .oe_title h1,
+.o_form_view.o_dnu_erp_view .o_form_sheet > .oe_read_only {
+    margin-bottom: 14px;
+    color: var(--dnu-ink);
+    font-size: clamp(20px, 1.8vw, 25px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.o_form_view.o_dnu_erp_view .o_group {
+    margin-bottom: 16px;
+}
+
+.o_form_view.o_dnu_erp_view .o_group .o_inner_group {
+    padding: 15px 18px;
+    border: 1px solid var(--dnu-divider);
+    border-radius: var(--dnu-radius-lg);
+    background: var(--dnu-surface-muted);
+}
+
+.o_form_view.o_dnu_erp_view .o_group .o_inner_group thead th,
+.o_form_view.o_dnu_erp_view .o_group .o_inner_group .o_horizontal_separator,
+.o_form_view.o_dnu_erp_view .o_horizontal_separator {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--dnu-border);
+    color: var(--dnu-ink-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.o_form_view.o_dnu_erp_view .o_form_statusbar {
+    margin: 14px 20px 0;
+    padding: 8px 14px;
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-lg);
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+}
+
+.o_form_view.o_dnu_erp_view .o_notebook {
+    margin-top: 22px;
+}
+
+.o_form_view.o_dnu_erp_view .o_notebook .tab-content {
+    padding-top: 16px;
+}
+
+.o_list_view.o_dnu_erp_view {
+    margin: 14px 18px 20px;
+    overflow: hidden;
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-xl);
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+}
+
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="contacts.menu_contacts"]) .o_contact_hierarchy_card {
+    border: 1px solid var(--dnu-border);
+    border-radius: var(--dnu-radius-lg);
+    background: var(--dnu-surface);
+    box-shadow: var(--dnu-shadow-xs);
+}
+
+.o_web_client:has(.o_menu_brand[data-menu-xmlid="contacts.menu_contacts"]) .o_hierarchy_node_header {
+    background: var(--dnu-surface-subtle);
+    color: var(--dnu-ink);
+}
+
+@media (max-width: 767px) {
+    .o_list_view.o_dnu_erp_view {
+        margin: 8px;
+        border-radius: var(--dnu-radius-lg);
+    }
+
+    .o_form_view.o_dnu_erp_view .o_form_sheet_bg {
+        padding: 8px;
+    }
+
+    .o_form_view.o_dnu_erp_view .o_form_sheet {
+        padding: 16px 14px;
+        border-radius: var(--dnu-radius-lg);
+    }
+
+    .o_form_view.o_dnu_erp_view .o_form_statusbar {
+        margin: 8px;
+    }
+}

@@ -5,7 +5,7 @@
             <field name="name">contract.form</field>
             <field name="model">contract</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <header>
                         <button name="action_ky_ket_hop_dong" type="object"
                             string="Ký kết / Xác nhận" class="oe_highlight btn-success"
@@ -14,11 +14,18 @@
                             statusbar_visible="draft,active,ended" />
                     </header>
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Hợp đồng</div>
+                        <div class="oe_title mb-3">
+                            <h1>Hợp đồng</h1>
+                        </div>
                         <group col="4" string="Thông tin chung">
                             <field name="contract_id" />
                             <field name="contract_name" />
+                            <field name="service_name" />
                             <field name="customer_id" />
+                            <field name="owner_id" />
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="contract_value" />
+                            <field name="currency_id" />
                             <field name="start_date" />
                             <field name="end_date" />
                         </group>
@@ -31,17 +38,21 @@
             <field name="name">contract.tree</field>
             <field name="model">contract</field>
             <field name="arch" type="xml">
-                <list decoration-muted="state == 'ended'">
+                <list class="o_dnu_erp_view" decoration-danger="state == 'ended'">
                     <field name="contract_id" />
                     <field name="contract_name" />
+                    <field name="service_name" optional="show"/>
                     <field name="customer_id" />
+                    <field name="owner_id" optional="show"/>
+                    <field name="contract_value" sum="Tổng giá trị"/>
                     <field name="start_date" />
                     <field name="end_date" />
 
+                    <field name="expiring_soon" optional="hide"/>
                     <field name="state" widget="badge"
                         decoration-info="state == 'draft'"
                         decoration-success="state == 'active'"
-                        decoration-muted="state == 'ended'" />
+                        decoration-danger="state == 'ended'" />
                 </list>
             </field>
         </record>
@@ -52,15 +63,20 @@
                 <search>
                     <field name="contract_id" />
                     <field name="contract_name" />
+                    <field name="service_name" />
                     <field name="customer_id" />
+                    <field name="owner_id"/>
                     <field name="start_date" />
                     <field name="end_date" />
                     <field name="state" />
+                    <field name="contract_value" />
 
                     <filter name="draft_contracts" string="Nháp / Chờ ký"
                         domain="[('state', '=', 'draft')]" />
                     <filter name="active_contracts" string="Đang hoạt động"
                         domain="[('state', '=', 'active')]" />
+                    <filter name="expiring_contracts" string="Sắp hết hạn trong 30 ngày"
+                        domain="[('state', '=', 'active'), ('end_date', '&gt;=', context_today()), ('end_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]" />
 
                     <group>
                         <filter string="Khách hàng" name="group_customer"
@@ -68,6 +84,10 @@
                         <filter string="Trạng thái" name="group_state"
                             context="{'group_by': 'state'}" />
                     </group>
+                    <searchpanel>
+                        <field name="state" select="multi" enable_counters="1"/>
+                        <field name="owner_id" select="multi" enable_counters="1"/>
+                    </searchpanel>
                 </search>
             </field>
         </record>

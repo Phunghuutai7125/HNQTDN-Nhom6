@@ -25,7 +25,54 @@ class Feedback(models.Model):
         ('5', '5 sao')
     ], string="Đánh giá", required=True)
 
+    state = fields.Selection(
+        [
+            ("new", "Mới"),
+            ("in_progress", "Đang xử lý"),
+            ("investigating", "Đang xác minh"),
+            ("resolved", "Đã giải quyết"),
+        ],
+        string="Trạng thái xử lý",
+        default="new",
+        required=True,
+    )
+    category = fields.Selection(
+        [
+            ("complaint", "Khiếu nại"),
+            ("suggestion", "Góp ý"),
+            ("service", "Chất lượng dịch vụ"),
+            ("compliment", "Khen ngợi"),
+            ("other", "Khác"),
+        ],
+        string="Phân loại",
+        default="other",
+        required=True,
+    )
+    priority = fields.Selection(
+        [
+            ("low", "Thấp"),
+            ("normal", "Bình thường"),
+            ("high", "Cao"),
+            ("urgent", "Khẩn cấp"),
+        ],
+        string="Ưu tiên",
+        default="normal",
+        required=True,
+    )
     employee_id = fields.Many2one('nhan_vien', string="Nhân viên", ondelete='set null')
+    response_date = fields.Datetime("Thời gian phản hồi")
+    response_note = fields.Text("Nội dung xử lý")
+    resolution_date = fields.Datetime("Thời gian giải quyết", copy=False)
+    processing_hours = fields.Float(
+        "Thời gian xử lý (giờ)",
+        compute="_compute_processing_hours",
+        store=True,
+    )
+    rating_score = fields.Integer(
+        "Điểm đánh giá",
+        compute="_compute_rating_score",
+        store=True,
+    )
     ai_sentiment = fields.Selection([
         ('positive', 'Tích cực'),
         ('neutral', 'Trung lập'),
@@ -45,6 +92,41 @@ class Feedback(models.Model):
     def _compute_display_name(self):
         for record in self:
             record.display_name = f"[{record.feedback_id or ''}] {record.feedback_name or ''}".strip()
+
+    @api.depends("feedback_date", "resolution_date")
+    def _compute_processing_hours(self):
+        for record in self:
+            if record.feedback_date and record.resolution_date:
+                duration = record.resolution_date - record.feedback_date
+                record.processing_hours = max(duration.total_seconds() / 3600, 0)
+            else:
+                record.processing_hours = 0
+
+    @api.depends("rating")
+    def _compute_rating_score(self):
+        for record in self:
+            record.rating_score = int(record.rating) if record.rating else 0
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("state") == "resolved" and not vals.get("resolution_date"):
+                vals["resolution_date"] = fields.Datetime.now()
+        records = super().create(vals_list)
+        records.filtered(lambda record: record.rating in ('1', '2'))._trigger_emergency_workflow()
+        return records
+
+    def write(self, vals):
+        vals = dict(vals)
+        if vals.get("state") == "resolved" and not vals.get("resolution_date"):
+            vals["resolution_date"] = fields.Datetime.now()
+        elif vals.get("state") in {"new", "in_progress", "investigating"}:
+            vals.setdefault("resolution_date", False)
+        return super().write(vals)
+
+    def action_mark_resolved(self):
+        self.write({"state": "resolved"})
+        return True
 
     def action_analyze_with_ai(self):
         self.ensure_one()
@@ -90,16 +172,6 @@ class Feedback(models.Model):
             "view_mode": "form",
             "target": "current",
         }
-
-    # =========================================================================
-    # KHU VỰC TỰ ĐỘNG HÓA QUY TRÌNH (EVENT-DRIVEN AUTOMATION)
-    # =========================================================================
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        records = super().create(vals_list)
-        records.filtered(lambda record: record.rating in ('1', '2'))._trigger_emergency_workflow()
-        return records
 
     def _trigger_emergency_workflow(self):
         """Hàm thực thi các tác vụ khẩn cấp xuyên module"""

@@ -5,14 +5,29 @@
             <field name="name">marketing_campaign</field>
             <field name="model">marketing_campaign</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Chiến dịch marketing</div>
+                        <div class="oe_title mb-3">
+                            <h1>Chiến dịch marketing</h1>
+                        </div>
                         <group col="4" string="Thông tin chung">
                             <field name="marketing_campaign_id" />
                             <field name="marketing_campaign_name" />
+                            <field name="campaign_type" />
+                            <field name="channel" />
+                            <field name="target_segment" />
                             <field name="start_date" />
                             <field name="end_date" />
+                            <field name="budget" />
+                            <field name="attributed_revenue" />
+                            <field name="reach" />
+                            <field name="conversions" />
+                            <field name="roi_percent" readonly="1"/>
+                            <field name="conversion_rate" readonly="1"/>
+                            <field name="currency_id" />
                             <field name="customer_ids" widget="many2many_tags" />
                             <field name="nhan_vien_id" widget="many2one" />
                         </group>
@@ -25,11 +40,23 @@
             <field name="name">marketing_campaign</field>
             <field name="model">marketing_campaign</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view">
                     <field name="marketing_campaign_id" />
                     <field name="marketing_campaign_name" />
+                    <field name="campaign_type"/>
+                    <field name="channel"/>
+                    <field name="state" widget="badge"
+                        decoration-info="state in ['draft', 'scheduled']"
+                        decoration-success="state == 'active'"
+                        decoration-muted="state == 'completed'"
+                        decoration-warning="state == 'paused'"/>
+                    <field name="target_segment"/>
                     <field name="start_date" />
                     <field name="end_date" />
+                    <field name="budget" sum="Tổng ngân sách"/>
+                    <field name="reach" sum="Tổng tiếp cận" optional="show"/>
+                    <field name="conversions" sum="Tổng chuyển đổi" optional="show"/>
+                    <field name="roi_percent" optional="show"/>
                     <field name="customer_ids" widget="many2many_tags" />
                     <field name="nhan_vien_id" />
                 </list>
@@ -43,10 +70,29 @@
                     <field name="marketing_campaign_id" />
                     <field name="marketing_campaign_name" />
                     <field name="nhan_vien_id" />
+                    <field name="campaign_type"/>
+                    <field name="channel"/>
+                    <field name="state"/>
+                    <field name="target_segment"/>
+                    <field name="roi_percent"/>
+                    <filter name="active_campaigns" string="Đang chạy"
+                        domain="[('state', '=', 'active')]"/>
+                    <filter name="high_roi" string="ROI từ 20%"
+                        domain="[('roi_percent', '&gt;=', 20)]"/>
                     <group>
                         <filter string="Nhân viên phụ trách" name="group_by_nhan_vien"
                             context="{'group_by': 'nhan_vien_id'}" />
+                        <filter string="Trạng thái" name="group_by_state"
+                            context="{'group_by': 'state'}" />
+                        <filter string="Kênh" name="group_by_channel"
+                            context="{'group_by': 'channel'}" />
                     </group>
+                    <searchpanel>
+                        <field name="campaign_type" select="multi" enable_counters="1"/>
+                        <field name="state" select="multi" enable_counters="1"/>
+                        <field name="target_segment" select="multi" enable_counters="1"/>
+                        <field name="nhan_vien_id" select="multi" enable_counters="1"/>
+                    </searchpanel>
                 </search>
             </field>
         </record>
@@ -57,9 +103,5 @@
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="marketing_campaign_search" />
         </record>
-
-        <menuitem id="menu_marketing_campaign_root" name="Quản lý Marketing" />
-        <menuitem id="menu_marketing_campaign" name="Chiến dịch Marketing"
-            parent="menu_marketing_campaign_root" action="action_marketing_campaign" sequence="10" />
     </data>
 </odoo>

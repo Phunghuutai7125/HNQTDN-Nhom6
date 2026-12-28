@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="nhan_su.CategoryDashboard">
+        <main class="o_nhan_su_dashboard">
+            <header class="o_nhan_su_dashboard_header">
+                <div>
+                    <span class="o_nhan_su_eyebrow">DNU ERP · QUẢN LÝ NHÂN SỰ</span>
+                    <h1>Danh mục chung</h1>
+                    <p>Tổng quan nhân sự và các danh mục đang được sử dụng trong hệ thống.</p>
+                    <small class="o_nhan_su_sample_notice">
+                        Thông tin mới được bổ sung là dữ liệu minh họa (mã bắt đầu bằng MAU);
+                        hãy thay bằng hồ sơ thực tế trước khi sử dụng.
+                    </small>
+                </div>
+                <button class="btn btn-primary o_nhan_su_view_employees"
+                        t-on-click="() => this.openModel('nhan_vien')">
+                    <i class="fa fa-users"/> Xem nhân viên
+                </button>
+            </header>
+
+            <t t-if="this.state.loading">
+                <div class="o_nhan_su_loading">Đang tải dữ liệu nhân sự…</div>
+            </t>
+            <t t-elif="this.state.data">
+                <section class="o_nhan_su_kpis">
+                    <button class="o_nhan_su_kpi o_nhan_su_kpi_employees"
+                            t-on-click="() => this.openModel('nhan_vien')">
+                        <span>Hồ sơ nhân viên</span>
+                        <strong t-out="this.state.data.employees.total"/>
+                        <small>
+                            <t t-out="this.state.data.employees.active"/> đang làm việc
+                        </small>
+                        <i class="fa fa-id-card-o"/>
+                    </button>
+                    <button class="o_nhan_su_kpi o_nhan_su_kpi_units"
+                            t-on-click="() => this.openModel('don_vi')">
+                        <span>Đơn vị</span>
+                        <strong t-out="this.state.data.unitCount"/>
+                        <small>Đơn vị trong hệ thống</small>
+                        <i class="fa fa-building-o"/>
+                    </button>
+                    <button class="o_nhan_su_kpi o_nhan_su_kpi_positions"
+                            t-on-click="() => this.openModel('chuc_vu')">
+                        <span>Chức vụ</span>
+                        <strong t-out="this.state.data.positionCount"/>
+                        <small>Chức vụ trong hệ thống</small>
+                        <i class="fa fa-briefcase"/>
+                    </button>
+                    <button class="o_nhan_su_kpi o_nhan_su_kpi_certificates"
+                            t-on-click="() => this.openModel('danh_sach_chung_chi_bang_cap')">
+                        <span>Hồ sơ chứng chỉ</span>
+                        <strong t-out="this.state.data.certificateAssignmentCount"/>
+                        <small>
+                            <t t-out="this.state.data.certificateTypeCount"/> loại chứng chỉ
+                        </small>
+                        <i class="fa fa-certificate"/>
+                    </button>
+                </section>
+
+                <section class="o_nhan_su_catalog_grid">
+                    <article class="o_nhan_su_panel o_nhan_su_unit_panel">
+                        <div class="o_nhan_su_panel_heading">
+                            <div>
+                                <span class="o_nhan_su_eyebrow">CƠ CẤU TỔ CHỨC</span>
+                                <h2>Đơn vị</h2>
+                            </div>
+                            <button class="o_nhan_su_text_button"
+                                    t-on-click="() => this.openModel('don_vi')">Xem tất cả</button>
+                        </div>
+                        <t t-if="this.state.data.units.length">
+                            <div class="o_nhan_su_unit_grid">
+                                <t t-foreach="this.state.data.units" t-as="unit" t-key="unit.id">
+                                    <button class="o_nhan_su_unit_card"
+                                            t-on-click="() => this.openModel('don_vi', [['id', '=', unit.id]])">
+                                        <span class="o_nhan_su_unit_icon"><i class="fa fa-building-o"/></span>
+                                        <span class="o_nhan_su_unit_identity">
+                                            <strong t-out="unit.ten_don_vi"/>
+                                            <small t-out="unit.ma_don_vi"/>
+                                        </span>
+                                        <span class="o_nhan_su_unit_status"
+                                              t-att-class="unit.active ? 'is-active' : 'is-inactive'">
+                                            <t t-if="unit.active">Đang hoạt động</t>
+                                            <t t-else="">Ngừng hoạt động</t>
+                                        </span>
+                                        <span class="o_nhan_su_unit_staffing">
+                                            <strong><t t-out="this.countLabel(unit.employee_count || 0)"/> / <t t-out="this.countLabel(unit.capacity || 0)"/></strong>
+                                            <small>Nhân sự / định biên</small>
+                                        </span>
+                                        <span class="o_nhan_su_unit_progress">
+                                            <span t-att-style="'width: ' + unit.utilizationPercent + '%'"/>
+                                        </span>
+                                        <span class="o_nhan_su_unit_meta">
+                                            <i class="fa fa-user-o"/>
+                                            <t t-if="unit.manager_id">
+                                                <t t-out="unit.manager_id[1]"/>
+                                            </t>
+                                            <t t-else="">Chưa phân công trưởng đơn vị</t>
+                                        </span>
+                                        <span class="o_nhan_su_unit_meta" t-if="unit.email">
+                                            <i class="fa fa-envelope-o"/><t t-out="unit.email"/>
+                                        </span>
+                                        <span class="o_nhan_su_unit_meta" t-if="unit.extension">
+                                            <i class="fa fa-phone"/><t t-out="unit.extension"/>
+                                        </span>
+                                        <span class="o_nhan_su_unit_focus" t-if="unit.focus_areas"
+                                              t-out="unit.focus_areas"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="o_nhan_su_empty">Chưa có danh mục đơn vị.</div>
+                        </t>
+                    </article>
+
+                    <article class="o_nhan_su_panel">
+                        <div class="o_nhan_su_panel_heading">
+                            <div>
+                                <span class="o_nhan_su_eyebrow">VỊ TRÍ CÔNG VIỆC</span>
+                                <h2>Chức vụ</h2>
+                            </div>
+                            <button class="o_nhan_su_text_button"
+                                    t-on-click="() => this.openModel('chuc_vu')">Xem tất cả</button>
+                        </div>
+                        <t t-if="this.state.data.positions.length">
+                            <div class="o_nhan_su_catalog_list">
+                                <t t-foreach="this.state.data.positions" t-as="position" t-key="position.id">
+                                    <button class="o_nhan_su_catalog_row"
+                                            t-on-click="() => this.openModel('chuc_vu', [['id', '=', position.id]])">
+                                        <span class="o_nhan_su_catalog_icon o_nhan_su_position_icon">
+                                            <i class="fa fa-briefcase"/>
+                                        </span>
+                                        <span class="o_nhan_su_catalog_name">
+                                            <strong t-out="position.ten_chuc_vu"/>
+                                            <small t-out="position.ma_chuc_vu"/>
+                                        </span>
+                                        <span class="o_nhan_su_count">
+                                            <t t-out="this.countLabel(position.employeeCount)"/> nhân viên
+                                        </span>
+                                    </button>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="o_nhan_su_empty">Chưa có danh mục chức vụ.</div>
+                        </t>
+                    </article>
+
+                    <article class="o_nhan_su_panel">
+                        <div class="o_nhan_su_panel_heading">
+                            <div>
+                                <span class="o_nhan_su_eyebrow">PHÁT TRIỂN NĂNG LỰC</span>
+                                <h2>Chứng chỉ, bằng cấp</h2>
+                            </div>
+                            <button class="o_nhan_su_text_button"
+                                    t-on-click="() => this.openModel('chung_chi_bang_cap')">Xem tất cả</button>
+                        </div>
+                        <t t-if="this.state.data.certificates.length">
+                            <div class="o_nhan_su_catalog_list">
+                                <t t-foreach="this.state.data.certificates"
+                                   t-as="certificate" t-key="certificate.id">
+                                    <button class="o_nhan_su_catalog_row"
+                                            t-on-click="() => this.openModel('chung_chi_bang_cap', [['id', '=', certificate.id]])">
+                                        <span class="o_nhan_su_catalog_icon o_nhan_su_certificate_icon">
+                                            <i class="fa fa-certificate"/>
+                                        </span>
+                                        <span class="o_nhan_su_catalog_name">
+                                            <strong t-out="certificate.ten_chung_chi_bang_cap"/>
+                                            <small t-out="certificate.ma_chung_chi_bang_cap"/>
+                                        </span>
+                                        <span class="o_nhan_su_count">
+                                            <t t-out="certificate.assignedCount"/> hồ sơ
+                                        </span>
+                                    </button>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="o_nhan_su_empty">Chưa có danh mục chứng chỉ, bằng cấp.</div>
+                        </t>
+                    </article>
+
+                    <button class="o_nhan_su_history_link"
+                            t-on-click="() => this.openModel('lich_su_cong_tac')">
+                        <span class="o_nhan_su_history_link_icon"><i class="fa fa-history"/></span>
+                        <span>
+                            <strong>Lịch sử công tác</strong>
+                            <small><t t-out="this.state.data.historyCount"/> bản ghi · xem dòng thời gian</small>
+                        </span>
+                        <i class="fa fa-arrow-right"/>
+                    </button>
+                </section>
+            </t>
+        </main>
+    </t>
+</templates>

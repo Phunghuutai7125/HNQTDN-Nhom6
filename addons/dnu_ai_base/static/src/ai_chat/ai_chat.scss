@@ -1,0 +1,453 @@
+/* ==========================================================================
+ * DNU AI Assistant — Standout, Crisp, Executive Floating AI Launcher & Panel
+ * Uses inline SVGs so icons are 100% sharp on all icon font setups.
+ * ========================================================================== */
+
+@keyframes dnu_ai_aura {
+    0%, 100% {
+        box-shadow:
+            0 10px 26px -4px rgba(67, 56, 202, 0.48),
+            0 0 0 0 rgba(99, 102, 241, 0.34);
+    }
+    50% {
+        box-shadow:
+            0 12px 30px -4px rgba(37, 99, 235, 0.56),
+            0 0 0 7px rgba(99, 102, 241, 0);
+    }
+}
+
+.o_dnu_ai_chat {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1080;
+    pointer-events: none;
+    font-family: inherit;
+}
+
+.o_dnu_ai_launcher,
+.o_dnu_ai_chat_panel {
+    pointer-events: auto;
+}
+
+/* Standout AI Launcher Button */
+.o_dnu_ai_launcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    margin-left: auto;
+    padding: 8px 20px 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #3730a3 0%, #4f46e5 48%, #2563eb 100%);
+    color: #ffffff;
+    cursor: pointer;
+    animation: dnu_ai_aura 3.2s ease-in-out infinite;
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.o_dnu_ai_launcher:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.07);
+    box-shadow: 0 14px 34px -4px rgba(67, 56, 202, 0.58), 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.o_dnu_ai_launcher:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.o_dnu_ai_launcher_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.o_dnu_ai_launcher_text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+}
+
+.o_dnu_ai_launcher_text strong {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.o_dnu_ai_launcher_text small {
+    margin-top: 1px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: rgba(224, 231, 255, 0.92);
+    letter-spacing: 0.01em;
+}
+
+.o_dnu_ai_launcher.is-open {
+    animation: none;
+    padding: 8px 18px 8px 10px;
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.36);
+}
+
+/* Chat Panel */
+.o_dnu_ai_chat_panel {
+    display: flex;
+    flex-direction: column;
+    width: 408px;
+    max-width: calc(100vw - 28px);
+    height: 620px;
+    max-height: calc(100vh - 112px);
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 24px 56px -12px rgba(15, 23, 42, 0.22), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+}
+
+.o_dnu_ai_chat_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef2f6;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e40af 100%);
+    color: #ffffff;
+}
+
+.o_dnu_ai_header_title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.o_dnu_ai_header_badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.o_dnu_ai_chat_header strong,
+.o_dnu_ai_chat_header small {
+    display: block;
+}
+
+.o_dnu_ai_chat_header strong {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.o_dnu_ai_chat_header small {
+    margin-top: 2px;
+    color: rgba(224, 231, 255, 0.85);
+    font-size: 11px;
+}
+
+.o_dnu_ai_icon_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    transition: background-color 0.12s ease;
+}
+
+.o_dnu_ai_icon_button:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.o_dnu_ai_scopes,
+.o_dnu_ai_modes {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 14px 0;
+    background: #ffffff;
+}
+
+.o_dnu_ai_scopes button,
+.o_dnu_ai_modes button,
+.o_dnu_ai_key_actions button {
+    padding: 5px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.o_dnu_ai_scopes button:hover,
+.o_dnu_ai_modes button:hover,
+.o_dnu_ai_key_actions button:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.o_dnu_ai_scopes button.is-active,
+.o_dnu_ai_modes button.is-active {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+    color: #3730a3;
+    font-weight: 600;
+}
+
+.o_dnu_ai_modes {
+    padding-top: 7px;
+}
+
+.o_dnu_ai_messages {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 90px;
+    padding: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #f8fafc;
+}
+
+.o_dnu_ai_message {
+    max-width: 90%;
+    padding: 10px 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.o_dnu_ai_message p {
+    margin: 0;
+}
+
+.o_dnu_ai_message.is-user {
+    align-self: flex-end;
+    border-color: #3730a3;
+    border-bottom-right-radius: 4px;
+    background: linear-gradient(135deg, #3730a3, #2563eb);
+    color: #ffffff;
+}
+
+.o_dnu_ai_message.is-assistant {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.o_dnu_ai_message.is-error,
+.o_dnu_ai_chat_error {
+    border-color: #fecdd3;
+    background: #fff1f2;
+    color: #9f1239;
+}
+
+.o_dnu_ai_query_details {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eef2f6;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.o_dnu_ai_query_details pre {
+    max-height: 110px;
+    margin: 6px 0 0;
+    padding: 8px;
+    border-radius: 8px;
+    background: #f8fafc;
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+.o_dnu_ai_decisions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.o_dnu_ai_decisions small {
+    width: 100%;
+    color: #64748b;
+}
+
+.o_dnu_ai_typing {
+    align-self: flex-start;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.o_dnu_ai_key_notice,
+.o_dnu_ai_key_actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    border-top: 1px solid #eef2f6;
+    font-size: 11.5px;
+}
+
+.o_dnu_ai_key_notice {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.o_dnu_ai_key_notice button {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    border: 1px solid #fcd34d;
+    border-radius: 7px;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 600;
+}
+
+.o_dnu_ai_key_notice button:hover {
+    background: #fde68a;
+}
+
+.o_dnu_ai_key_buttons {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+}
+
+.o_dnu_ai_key_actions {
+    justify-content: flex-end;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    background: #ffffff;
+}
+
+.o_dnu_ai_coach_form,
+.o_dnu_ai_composer {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 11px 14px;
+    border-top: 1px solid #eef2f6;
+    background: #ffffff;
+}
+
+.o_dnu_ai_coach_form {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.o_dnu_ai_coach_form select,
+.o_dnu_ai_coach_form textarea,
+.o_dnu_ai_composer textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 13px;
+    resize: vertical;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.o_dnu_ai_coach_form select:focus,
+.o_dnu_ai_coach_form textarea:focus,
+.o_dnu_ai_composer textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+}
+
+.o_dnu_ai_consent {
+    margin: 0;
+    color: #b45309;
+    font-size: 11px;
+}
+
+.o_dnu_ai_composer textarea {
+    flex: 1 1 auto;
+    max-height: 120px;
+    resize: none;
+}
+
+.o_dnu_ai_composer button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3730a3, #2563eb);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.o_dnu_ai_composer button:disabled {
+    opacity: 0.45;
+}
+
+.o_dnu_ai_chat_error {
+    margin: 12px;
+    padding: 10px 12px;
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+@media (max-width: 560px) {
+    .o_dnu_ai_chat {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .o_dnu_ai_chat_panel {
+        width: calc(100vw - 24px);
+        height: 600px;
+        max-height: 75vh;
+    }
+}

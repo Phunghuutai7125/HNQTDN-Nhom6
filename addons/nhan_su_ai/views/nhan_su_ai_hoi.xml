@@ -50,4 +50,7 @@
     <menuitem id="menu_nhan_su_ai_hoi" name="Hỏi AI" parent="nhan_su.menu_root"
               action="action_nhan_su_ai_hoi" sequence="1"
               groups="nhan_su.group_nhan_su_user,nhan_su.group_nhan_su_manager"/>
+    <record id="menu_nhan_su_ai_hoi" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
 </odoo>

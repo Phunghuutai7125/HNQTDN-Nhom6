@@ -5,15 +5,99 @@
             <field name="name">don_vi</field>
             <field name="model">don_vi</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Đơn vị</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="ma_don_vi"/>
-                            <field name="ten_don_vi"/>
+                        <div class="oe_title">
+                            <h1><field name="ten_don_vi" placeholder="Tên đơn vị"/></h1>
+                        </div>
+                        <group>
+                            <group string="Thông tin đơn vị">
+                                <field name="ma_don_vi"/>
+                                <field name="ten_don_vi"/>
+                                <field name="manager_id"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Liên hệ và định biên">
+                                <field name="email" widget="email"/>
+                                <field name="extension"/>
+                                <field name="capacity"/>
+                                <field name="employee_count" readonly="1"/>
+                                <field name="focus_areas"/>
+                            </group>
                         </group>
+                        <notebook>
+                            <page string="Nhân sự hiện tại">
+                                <field name="employee_ids" readonly="1">
+                                    <list>
+                                        <field name="ho_va_ten"/>
+                                        <field name="ma_dinh_danh"/>
+                                        <field name="current_chuc_vu_id"/>
+                                        <field name="employment_status" widget="badge"/>
+                                        <field name="email" widget="email" optional="hide"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
                     </sheet>
                 </form>
+            </field>
+        </record>
+
+        <record id="view_don_vi_kanban" model="ir.ui.view">
+            <field name="name">don_vi.kanban</field>
+            <field name="model">don_vi</field>
+            <field name="arch" type="xml">
+                <kanban class="o_dnu_erp_view o_nhan_su_unit_kanban">
+                    <field name="ma_don_vi"/>
+                    <field name="ten_don_vi"/>
+                    <field name="manager_id"/>
+                    <field name="employee_count"/>
+                    <field name="capacity"/>
+                    <field name="email"/>
+                    <field name="extension"/>
+                    <field name="focus_areas"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="card">
+                            <article class="o_nhan_su_unit_record">
+                                <div class="o_nhan_su_unit_record_header">
+                                    <span class="o_nhan_su_unit_record_icon">
+                                        <i class="fa fa-building-o"/>
+                                    </span>
+                                    <div>
+                                        <h3><field name="ten_don_vi"/></h3>
+                                        <small><field name="ma_don_vi"/></small>
+                                    </div>
+                                    <span t-if="record.active.raw_value"
+                                          class="o_nhan_su_unit_status is-active">Đang hoạt động</span>
+                                    <span t-else="" class="o_nhan_su_unit_status is-inactive">
+                                        Ngừng hoạt động
+                                    </span>
+                                </div>
+                                <div class="o_nhan_su_unit_record_lead">
+                                    <span>Trưởng đơn vị</span>
+                                    <strong><field name="manager_id"/></strong>
+                                </div>
+                                <div class="o_nhan_su_unit_record_capacity">
+                                    <strong><field name="employee_count"/> / <field name="capacity"/></strong>
+                                    <span>Nhân sự hiện tại / định biên</span>
+                                </div>
+                                <div class="o_nhan_su_unit_record_contact">
+                                    <span t-if="record.email.raw_value">
+                                        <i class="fa fa-envelope-o"/> <field name="email"/>
+                                    </span>
+                                    <span t-if="record.extension.raw_value">
+                                        <i class="fa fa-phone"/> Máy lẻ <field name="extension"/>
+                                    </span>
+                                </div>
+                                <p t-if="record.focus_areas.raw_value"
+                                   class="o_nhan_su_unit_record_focus">
+                                    <field name="focus_areas"/>
+                                </p>
+                            </article>
+                        </t>
+                    </templates>
+                </kanban>
             </field>
         </record>
 
@@ -21,9 +105,15 @@
             <field name="name">don_vi</field>
             <field name="model">don_vi</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view">
                     <field name="ma_don_vi"/>
                     <field name="ten_don_vi"/>
+                    <field name="manager_id"/>
+                    <field name="employee_count"/>
+                    <field name="capacity"/>
+                    <field name="email" optional="hide"/>
+                    <field name="extension" optional="hide"/>
+                    <field name="active" widget="boolean_toggle"/>
                 </list>
             </field>
         </record>
@@ -34,6 +124,10 @@
                 <search>
                     <field name="ma_don_vi"/>
                     <field name="ten_don_vi"/>
+                    <field name="manager_id"/>
+                    <field name="email"/>
+                    <filter name="active" string="Đang hoạt động" domain="[('active', '=', True)]"/>
+                    <filter name="inactive" string="Ngừng hoạt động" domain="[('active', '=', False)]"/>
                 </search>
             </field>
         </record>
@@ -41,10 +135,8 @@
         <record id="action_don_vi" model="ir.actions.act_window">
             <field name="name">Đơn vị</field>
             <field name="res_model">don_vi</field>
-            <field name="view_mode">list,form</field>
-            <field name="search_view_id" ref = "don_vi_search"/>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="search_view_id" ref="don_vi_search"/>
         </record>
     </data>
 </odoo>
-        
-    

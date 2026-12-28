@@ -23,5 +23,11 @@ class CrmStage(models.Model):
 
     # Gọi phương thức tạo các giai đoạn mặc định khi module được khởi tạo
     def init(self):
+        self.env.cr.execute(
+            "SELECT to_regclass(%s)",
+            [self._table],
+        )
+        if not self.env.cr.fetchone()[0]:
+            return
         if not self.search_count([]):
             self._create_default_stages()

@@ -5,7 +5,7 @@
             <field name="name">document_incoming.form</field>
             <field name="model">document_incoming</field>
             <field name="arch" type="xml">
-                <form string="Văn bản đến">
+                <form string="Văn bản đến" class="o_dnu_erp_view">
                     <header>
                         <button name="action_open_status_wizard" string="Cập nhật trạng thái"
                             type="object" class="oe_highlight"
@@ -127,7 +127,7 @@
             <field name="name">document_incoming.tree</field>
             <field name="model">document_incoming</field>
             <field name="arch" type="xml">
-                <list decoration-danger="priority_level in ('urgent', 'very_urgent', 'express')"
+                <list class="o_dnu_erp_view" decoration-danger="priority_level in ('urgent', 'very_urgent', 'express')"
                     decoration-muted="state == 'processed'"
                     decoration-info="state == 'processing'"
                     sample="1">

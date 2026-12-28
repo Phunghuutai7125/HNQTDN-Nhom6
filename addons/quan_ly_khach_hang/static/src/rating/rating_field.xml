@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="quan_ly_khach_hang.DnuRatingField">
+        <div class="o_dnu_rating"
+             role="img"
+             t-if="this.props.readonly"
+             t-att-aria-label="this.ariaLabel">
+            <t t-foreach="this.stars" t-as="star" t-key="star.value">
+                <span class="oi"
+                      data-icon="star"
+                      t-att-class="star.filled ? 'oi-filled' : 'o_dnu_rating_empty'"/>
+            </t>
+        </div>
+        <div class="o_dnu_rating"
+             role="radiogroup"
+             t-else=""
+             aria-label="Đánh giá">
+            <t t-foreach="this.stars" t-as="star" t-key="star.value">
+                <button type="button"
+                        class="oi o_dnu_rating_button"
+                        data-icon="star"
+                        t-att-class="star.filled ? 'oi-filled' : 'o_dnu_rating_empty'"
+                        t-att-aria-label="star.label"
+                        t-att-aria-checked="star.value === this.props.record.data[this.props.name]"
+                        role="radio"
+                        t-on-mouseenter="() => this.state.hoverIndex = star_index"
+                        t-on-mouseleave="() => this.state.hoverIndex = -1"
+                        t-on-click.stop="() => this.setRating(star.value)"/>
+            </t>
+        </div>
+    </t>
+</templates>

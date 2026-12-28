@@ -7,6 +7,16 @@
     'category': 'Sales/CRM',
     'version': '20.0.1.0.0',
     'depends': ['dnu_ai_base', 'mail', 'nhan_su'],
+    'assets': {
+        'web.assets_backend': [
+            'quan_ly_khach_hang/static/src/rating/rating_field.js',
+            'quan_ly_khach_hang/static/src/rating/rating_field.xml',
+            'quan_ly_khach_hang/static/src/rating/rating_field.scss',
+            'quan_ly_khach_hang/static/src/workspace/qlkh_workspace.js',
+            'quan_ly_khach_hang/static/src/workspace/qlkh_workspace.xml',
+            'quan_ly_khach_hang/static/src/workspace/qlkh_workspace.scss',
+        ],
+    },
     'data': [
         'security/qlkh_security.xml',
         'security/ir.access.csv',
@@ -22,6 +32,7 @@
         'views/feedback.xml',
         'views/project_task.xml',
         'views/marketing_campaign.xml',
+        'views/workspace_views.xml',
         'views/menu.xml',
         'views/customer_ai_views.xml',
     ],

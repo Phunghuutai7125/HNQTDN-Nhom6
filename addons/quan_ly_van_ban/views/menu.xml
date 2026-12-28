@@ -5,6 +5,14 @@
             id="menu_root"
             name="QLVB"
             sequence="0"
+            groups="base.group_no_one"
+        />
+
+        <menuitem name="Tổng quan"
+            id="menu_document_dashboard"
+            parent="menu_root"
+            sequence="0"
+            action="action_document_dashboard"
         />
 
         <menuitem name="Văn bản đi"

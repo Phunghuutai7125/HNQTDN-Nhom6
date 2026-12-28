@@ -4,7 +4,7 @@
         <field name="name">customer.ai.query.form</field>
         <field name="model">customer.ai.query</field>
         <field name="arch" type="xml">
-            <form string="Hỏi AI về dữ liệu kinh doanh">
+            <form class="o_dnu_erp_view" string="Hỏi AI về dữ liệu kinh doanh">
                 <sheet>
                     <group>
                         <field name="question"
@@ -31,7 +31,9 @@
         <field name="target">current</field>
     </record>
 
-    <menuitem id="customer_ai_query_menu" name="Hỏi AI"
-              parent="menu_root" action="customer_ai_query_action" sequence="11"
-              groups="quan_ly_khach_hang.group_qlkh_user,quan_ly_khach_hang.group_qlkh_manager"/>
+    <record id="customer_ai_query_menu" model="ir.ui.menu">
+        <field name="name">Hỏi AI</field>
+        <field name="parent_id" ref="menu_root" />
+        <field name="active">False</field>
+    </record>
 </odoo>

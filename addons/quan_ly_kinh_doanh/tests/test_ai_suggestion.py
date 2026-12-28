@@ -1,12 +1,169 @@
 import os
 from unittest.mock import patch
 
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
+from odoo.tests.common import new_test_user
+
+from ..wizard.ai_query import _validate_query_domain
 
 
 @tagged("post_install", "-at_install")
 class TestQlkdAiSuggestion(TransactionCase):
+    def test_business_query_domain_only_allows_declared_fields(self):
+        self.assertEqual(
+            _validate_query_domain("crm.lead", [
+                ["customer_name", "ilike", "Vingroup"],
+                ["probability", ">=", 70],
+            ]),
+            [
+                ("partner_id.name", "ilike", "Vingroup"),
+                ("probability", ">=", 70),
+            ],
+        )
+        with self.assertRaises(ValueError):
+            _validate_query_domain("res.users", [["login", "=", "admin"]])
+        with self.assertRaises(ValueError):
+            _validate_query_domain("sale.order", [["amount_total", "ilike", "100"]])
+        self.assertEqual(
+            _validate_query_domain("crm.lead", []),
+            [],
+        )
+
+    def test_business_chat_lists_sale_orders_with_order_date(self):
+        user = new_test_user(
+            self.env,
+            "ai-chat-sale-list-user",
+            groups="sales_team.group_sale_salesman",
+        )
+        partner = self.env["res.partner"].create({"name": "AI Order Customer"})
+        order = self.env["sale.order"].create({
+            "name": "AI-ORDER-001",
+            "partner_id": partner.id,
+            "user_id": user.id,
+        })
+        with patch(
+            "odoo.addons.dnu_ai_base.models.ai_service.DnuAiService._generate_json",
+            return_value={
+                "valid": True,
+                "model": "sale.order",
+                "domain": [["state", "=", "draft"]],
+                "fields": ["order_name", "customer_name", "state", "order_date"],
+            },
+        ):
+            result = self.env["dnu.ai.chat"].with_user(user).ask(
+                "Liệt kê đơn hàng nháp",
+                "business",
+            )
+
+        self.assertIn(order.name, result["answer"])
+        self.assertIn("Ngày đặt hàng", result["answer"])
+
+    def test_business_chat_lists_leads_with_deadline(self):
+        user = new_test_user(
+            self.env,
+            "ai-chat-lead-list-user",
+            groups="sales_team.group_sale_salesman",
+        )
+        lead = self.env["crm.lead"].create({
+            "name": "AI Deadline Opportunity",
+            "type": "opportunity",
+            "user_id": user.id,
+        })
+        with patch(
+            "odoo.addons.dnu_ai_base.models.ai_service.DnuAiService._generate_json",
+            return_value={
+                "valid": True,
+                "model": "crm.lead",
+                "domain": [],
+                "fields": ["opportunity_name", "deadline"],
+            },
+        ):
+            result = self.env["dnu.ai.chat"].with_user(user).ask(
+                "Liệt kê tất cả cơ hội kinh doanh",
+                "business",
+            )
+
+        self.assertIn(lead.name, result["answer"])
+        self.assertIn("Ngày dự kiến chốt", result["answer"])
+
+    def test_business_chat_queries_sales_records_with_current_user_access(self):
+        user = new_test_user(
+            self.env,
+            "ai-chat-sales-user",
+            groups="sales_team.group_sale_salesman",
+        )
+        partner = self.env["res.partner"].create({"name": "AI Query Customer"})
+        lead = self.env["crm.lead"].create({
+            "name": "AI Query Opportunity",
+            "type": "opportunity",
+            "partner_id": partner.id,
+            "user_id": user.id,
+        })
+        with patch(
+            "odoo.addons.dnu_ai_base.models.ai_service.DnuAiService._generate_json",
+            return_value={
+                "valid": True,
+                "model": "crm.lead",
+                "domain": [["opportunity_name", "ilike", "AI Query Opportunity"]],
+                "fields": ["opportunity_name", "customer_name"],
+            },
+        ):
+            result = self.env["dnu.ai.chat"].with_user(user).ask(
+                "Tìm cơ hội thử nghiệm",
+                "business",
+            )
+
+        self.assertIn(lead.name, result["answer"])
+        self.assertIn(partner.name, result["answer"])
+        self.assertIn('"type"', result["query"])
+
+    def test_business_chat_rejects_users_without_sales_access(self):
+        user = new_test_user(self.env, "ai-chat-no-sales", groups="base.group_user")
+
+        with self.assertRaises(AccessError):
+            self.env["dnu.ai.chat"].with_user(user).ask("Tìm đơn hàng", "business")
+
+    def test_chat_coaching_keeps_preview_consent_and_audit_flow(self):
+        lead = self.env["crm.lead"].create(
+            {
+                "name": "Chat coaching opportunity",
+                "type": "opportunity",
+                "description": "Liên hệ demo@example.test, gọi 0912345678.",
+            }
+        )
+        chat = self.env["dnu.ai.chat"]
+        preview = chat.prepare_coaching(lead.id)
+
+        self.assertNotIn("demo@example.test", preview["prompt_preview"])
+        self.assertNotIn("0912345678", preview["prompt_preview"])
+
+        with patch.object(
+            type(self.env["dnu.ai.service"]),
+            "_get_api_key",
+            return_value="test-key",
+        ), patch.object(
+            type(self.env["dnu.ai.service"]),
+            "_get_model",
+            return_value="gemini-test",
+        ), patch.object(
+            type(self.env["dnu.ai.service"]),
+            "_generate_json",
+            return_value={
+                "summary": "Tóm tắt",
+                "next_step": "Gọi lại",
+                "risks": "Thiếu dữ liệu",
+                "questions": "Hỏi nhu cầu",
+            },
+        ):
+            result = chat.send_coaching(preview["wizard_id"], preview["prompt_preview"])
+
+        self.assertIn("Gọi lại", result["answer"])
+        chat.decide_coaching(result["wizard_id"], "approved")
+        wizard = self.env["qlkd.ai.suggestion"].browse(result["wizard_id"])
+        audit = self.env["qlkd.ai.audit"].sudo().browse(wizard.audit_id)
+        self.assertEqual(audit.state, "approved")
+
     def test_suggestion_is_previewed_and_does_not_change_opportunity(self):
         lead = self.env["crm.lead"].create(
             {

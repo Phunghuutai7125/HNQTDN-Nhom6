@@ -1,0 +1,338 @@
+/* ==========================================================================
+ * DNU Executive Light Shell — Navbar, Sidebar, App Launcher & Scrollbars
+ * Fixes dark pill navbar buttons via Odoo CSS vars + hides placeholder logo.
+ * ========================================================================== */
+
+/* ---------- Top Navigation Bar (Clean Light Enterprise Surface) ---------- */
+
+.o_web_client .o_navbar {
+    height: 52px;
+    min-height: 52px;
+}
+
+.o_web_client .o_main_navbar {
+    /* Override Odoo 20 & MuK navbar CSS variables to eliminate dark black pills! */
+    --NavBar-entry-backgroundColor: transparent;
+    --NavBar-entry-backgroundColor--hover: #f1f5f9;
+    --NavBar-entry-backgroundColor--focus: #f1f5f9;
+    --NavBar-entry-backgroundColor--active: #e2e8f0;
+    --NavBar-entry-borderColor-active: transparent;
+    --NavBar-entry-color: #475569;
+    --NavBar-entry-color--hover: #0f172a;
+    --NavBar-entry-color--active: #0f172a;
+    --NavBar-brand-color: #0f172a;
+    --o-navbar-badge-bg: #1e293b;
+    --o-navbar-badge-color: #ffffff;
+    --o-navbar-badge-text-shadow: none;
+
+    display: flex;
+    align-items: center;
+    height: 52px;
+    min-height: 52px;
+    padding-inline: 12px;
+    background: #ffffff !important;
+    color: #0f172a;
+    box-shadow: inset 0 -1px 0 #e2e8f0, 0 1px 2px rgba(15, 23, 42, 0.025);
+}
+
+.o_web_client .o_main_navbar .o_navbar_apps_menu .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_brand {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    border-radius: 7px;
+    background: transparent !important;
+    color: #0f172a !important;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.o_web_client .o_main_navbar .o_navbar_apps_menu .dropdown-toggle {
+    width: 34px;
+    justify-content: center;
+    padding: 0 !important;
+    color: #475569 !important;
+}
+
+.o_web_client .o_main_navbar .o_navbar_apps_menu .dropdown-toggle:hover,
+.o_web_client .o_main_navbar .o_navbar_apps_menu .dropdown-toggle[aria-expanded="true"] {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.o_web_client .o_main_navbar .o_menu_brand {
+    margin-left: 4px;
+    padding-inline: 10px;
+}
+
+.o_web_client .o_main_navbar .o_menu_brand:hover {
+    background: #f1f5f9 !important;
+}
+
+.o_web_client .o_main_navbar .o_menu_sections,
+.o_web_client .o_main_navbar .o_menu_systray {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 52px;
+}
+
+.o_web_client .o_main_navbar .o_menu_sections {
+    margin-left: 8px;
+}
+
+/* Force ALL top-nav links/buttons/dropdowns transparent (kills black Sales/Reporting/Config pills) */
+.o_web_client .o_main_navbar .o_menu_sections .o_nav_entry,
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_sections > a,
+.o_web_client .o_main_navbar .o_menu_sections > button,
+.o_web_client .o_main_navbar .o_menu_systray .o_nav_entry,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_systray > div > button {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: #475569 !important;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    box-shadow: none !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.o_web_client .o_main_navbar .o_menu_sections .o_nav_entry:hover,
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle:hover,
+.o_web_client .o_main_navbar .o_menu_sections .dropdown-toggle[aria-expanded="true"],
+.o_web_client .o_main_navbar .o_menu_sections .dropdown.show > .dropdown-toggle,
+.o_web_client .o_main_navbar .o_menu_sections > a:hover,
+.o_web_client .o_main_navbar .o_menu_sections > button:hover,
+.o_web_client .o_main_navbar .o_menu_systray .o_nav_entry:hover,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle:hover,
+.o_web_client .o_main_navbar .o_menu_systray .dropdown-toggle[aria-expanded="true"],
+.o_web_client .o_main_navbar .o_menu_systray > div > button:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.o_web_client .o_main_navbar .o_switch_company_menu,
+.o_web_client .o_main_navbar .o_user_menu {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    border-radius: 6px;
+    color: #334155;
+}
+
+.o_web_client .o_main_navbar .o_user_menu img.o_user_avatar {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.o_web_client .o_main_navbar .oe_topbar_name {
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.o_web_client .o_main_navbar .oe_topbar_name mark {
+    background: transparent;
+    color: #64748b;
+    font-size: 11.5px;
+}
+
+/* Crisp compact micro-badges in top right (instead of huge cartoon circles) */
+.o_web_client .o_main_navbar .o_menu_systray .badge {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #ffffff !important;
+    border-radius: 999px !important;
+    background: #0f172a !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    transform: translate(-4px, -7px) !important;
+    text-shadow: none !important;
+}
+
+/* ---------- Frosted Light Full-Screen App Switcher ---------- */
+
+.o_web_client .o-dropdown--menu.mk_app_menu {
+    background:
+        radial-gradient(ellipse 65% 45% at 15% 5%, rgba(29, 78, 216, 0.06), transparent 60%),
+        rgba(248, 250, 252, 0.96) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+}
+
+.o_web_client .o-dropdown--menu.mk_app_menu .o_app {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    padding: 8px;
+}
+
+.o_web_client .o-dropdown--menu.mk_app_menu .o_app > a {
+    gap: 10px;
+    padding: 16px 10px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+}
+
+.o_web_client .o-dropdown--menu.mk_app_menu .o_app > a:hover {
+    border-color: #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.1);
+    transform: translateY(-2px);
+}
+
+.o_web_client .o-dropdown--menu.mk_app_menu .o_app > a .mk_app_icon {
+    max-width: 62px;
+    padding: 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+}
+
+.o_web_client .o-dropdown--menu.mk_app_menu .o_app:hover .mk_app_icon {
+    box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.1);
+    transform: none;
+}
+
+.o_web_client .o-dropdown--menu.mk_app_menu .o_app > a .mk_app_name {
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-shadow: none;
+}
+
+/* ---------- Light Executive Sidebar (No Truncation, No Placeholder Logo) ---------- */
+
+.o_web_client .mk_sidebar_type_large {
+    --mk-sidebar-width: 228px;
+}
+
+.o_web_client .mk_apps_sidebar_panel {
+    background: #ffffff;
+    box-shadow: inset -1px 0 0 #e2e8f0;
+}
+
+/* Hide Odoo's default "Your logo" placeholder at bottom of sidebar */
+.o_web_client .mk_apps_sidebar_panel .mk_apps_sidebar_logo {
+    display: none !important;
+}
+
+.o_web_client .mk_apps_sidebar_panel .mk_apps_sidebar_menu {
+    padding: 12px 0;
+}
+
+.o_web_client .mk_apps_sidebar_panel .mk_apps_sidebar_menu > li > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    margin: 2px 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.o_web_client .mk_apps_sidebar_panel .mk_apps_sidebar_menu .mk_apps_sidebar_icon {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    border-radius: 5px;
+    object-fit: contain;
+}
+
+.o_web_client .mk_apps_sidebar_panel .mk_apps_sidebar_menu > li:not(.active) > a:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.o_web_client .mk_apps_sidebar_panel .mk_apps_sidebar_menu > li.active > a {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.o_web_client .mk_apps_sidebar_panel .mk_apps_sidebar_menu > li.active > a::before {
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: -8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--dnu-app-dot, #0f172a);
+    content: "";
+}
+
+/* Keep legacy core HR app hidden because nhan_su replaces it */
+.o_web_client .mk_apps_sidebar_menu a[data-menu-xmlid="hr.menu_hr_root"] {
+    display: none;
+}
+
+.o_web_client .mk_apps_sidebar_name {
+    overflow: hidden;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Subtle Modern Scrollbars ---------- */
+
+.o_web_client ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.o_web_client ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.o_web_client ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: #cbd5e1;
+    background-clip: padding-box;
+}
+
+.o_web_client ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+    background-clip: padding-box;
+}
+
+/* ---------- Mobile Polish ---------- */
+
+@media (max-width: 767px) {
+    .o_web_client .o_main_navbar .oe_topbar_name {
+        display: none;
+    }
+
+    .o_web_client .o-dropdown--menu.mk_app_menu {
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+}

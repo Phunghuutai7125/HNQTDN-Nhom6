@@ -5,11 +5,30 @@
             <field name="name">customer.form</field>
             <field name="model">customer</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <sheet>
-                        <div class="oe_read_only"
-                            style="font-size:25px; font-weight: bold; margin-bottom: 20px;">Thông
-                            tin khách hàng</div>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_summarize_interactions" type="object"
+                                string="AI tóm tắt tương tác" class="oe_stat_button"
+                                icon="fa-magic" confirm="Tối đa 20 ghi chú tương tác gần nhất (mỗi ghi chú tối đa 2.000 ký tự) sẽ được gửi tới Gemini. Chỉ tiếp tục nếu bạn được phép chia sẻ dữ liệu này. Tiếp tục?" />
+                            <button name="action_send_welcome_email" type="object"
+                                string="Gửi email chào mừng" class="oe_stat_button"
+                                icon="fa-handshake-o" invisible="not email"
+                                confirm="Bạn có chắc chắn muốn gửi email chào mừng tới khách hàng này?" />
+                            <button name="action_send_birthday_email" type="object"
+                                string="Gửi email sinh nhật" class="oe_stat_button"
+                                icon="fa-birthday-cake"
+                                invisible="not email"
+                                confirm="Bạn có chắc chắn muốn gửi email chúc mừng sinh nhật tới khách hàng này?" />
+                        </div>
+
+                        <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                            <div class="oe_title">
+                                <h1>Thông tin khách hàng</h1>
+                            </div>
+                            <field name="image" widget="image" class="oe_avatar flex-shrink-0" />
+                        </div>
+
                         <group col="4" string="Thông tin chung">
                             <field name="customer_id" readonly="1" />
                             <field name="customer_name" string="Tên khách hàng *" />
@@ -31,25 +50,6 @@
                             <field name="active" />
                             <field name="near_birthday" readonly="1" string="Gần tới sinh nhật" />
                         </group>
-
-                        <group col="2" string="Ảnh">
-                            <field name="image" widget="image" class="oe_avatar" />
-                        </group>
-
-                        <div class="oe_button_box" name="button_box" style="text-align: left;">
-                            <button name="action_summarize_interactions" type="object"
-                                string="AI tóm tắt tương tác" class="oe_stat_button"
-                                icon="fa-magic" confirm="Tối đa 20 ghi chú tương tác gần nhất (mỗi ghi chú tối đa 2.000 ký tự) sẽ được gửi tới Gemini. Chỉ tiếp tục nếu bạn được phép chia sẻ dữ liệu này. Tiếp tục?" />
-                            <button name="action_send_welcome_email" type="object"
-                                string="Gửi email chào mừng" class="oe_stat_button"
-                                icon="fa-handshake-o" invisible="not email"
-                                confirm="Bạn có chắc chắn muốn gửi email chào mừng tới khách hàng này?" />
-                            <button name="action_send_birthday_email" type="object"
-                                string="Gửi email sinh nhật" class="oe_stat_button"
-                                icon="fa-birthday-cake"
-                                invisible="not email"
-                                confirm="Bạn có chắc chắn muốn gửi email chúc mừng sinh nhật tới khách hàng này?" />
-                        </div>
 
                         <group col="4" string="Thống kê">
                             <field name="total_contracts" readonly="1" />
@@ -95,7 +95,7 @@
             <field name="name">customer.tree</field>
             <field name="model">customer</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view">
                     <field name="customer_id" />
                     <field name="customer_name" />
                     <field name="email" />
@@ -104,7 +104,10 @@
                     <field name="customer_type" />
                     <field name="income_level" />
                     <field name="company_name" />
-                    <field name="customer_status" />
+                    <field name="customer_status" widget="badge"
+                        decoration-info="customer_status == 'new'"
+                        decoration-success="customer_status == 'active'"
+                        decoration-danger="customer_status == 'inactive'"/>
                     <field name="total_sale_orders" />
                 </list>
             </field>

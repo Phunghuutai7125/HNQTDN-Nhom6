@@ -1,0 +1,35 @@
+.o_dnu_rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #f59e0b;
+    white-space: nowrap;
+}
+
+.o_dnu_rating .oi {
+    font-size: 18px;
+}
+
+.o_dnu_rating .o_dnu_rating_empty {
+    color: #cbd5e1;
+}
+
+.o_dnu_rating_button {
+    padding: 1px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    line-height: 1;
+    transition: color 0.12s ease, transform 0.12s ease;
+}
+
+.o_dnu_rating_button:hover {
+    color: #d97706;
+    transform: scale(1.1);
+}
+
+.o_dnu_rating_button:focus-visible {
+    outline: 2px solid var(--dnu-accent, #4f46e5);
+    outline-offset: 2px;
+}

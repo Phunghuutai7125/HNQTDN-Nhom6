@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_customer_workspace" model="ir.actions.client">
+        <field name="name">Khách hàng</field>
+        <field name="tag">qlkh.workspace</field>
+        <field name="params" eval="{'model': 'customer'}"/>
+    </record>
+    <record id="action_contract_workspace" model="ir.actions.client">
+        <field name="name">Hợp đồng</field>
+        <field name="tag">qlkh.workspace</field>
+        <field name="params" eval="{'model': 'contract'}"/>
+    </record>
+    <record id="action_note_workspace" model="ir.actions.client">
+        <field name="name">Ghi chú</field>
+        <field name="tag">qlkh.workspace</field>
+        <field name="params" eval="{'model': 'note'}"/>
+    </record>
+    <record id="action_feedback_workspace" model="ir.actions.client">
+        <field name="name">Phản hồi</field>
+        <field name="tag">qlkh.workspace</field>
+        <field name="params" eval="{'model': 'feedback'}"/>
+    </record>
+    <record id="action_project_task_workspace" model="ir.actions.client">
+        <field name="name">Nhiệm vụ</field>
+        <field name="tag">qlkh.workspace</field>
+        <field name="params" eval="{'model': 'project_task'}"/>
+    </record>
+    <record id="action_marketing_campaign_workspace" model="ir.actions.client">
+        <field name="name">Marketing</field>
+        <field name="tag">qlkh.workspace</field>
+        <field name="params" eval="{'model': 'marketing_campaign'}"/>
+    </record>
+</odoo>

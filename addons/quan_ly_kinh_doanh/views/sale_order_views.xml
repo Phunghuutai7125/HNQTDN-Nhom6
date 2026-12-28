@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_qlkd_customer" model="ir.ui.view">
+        <field name="name">sale.order.form.qlkd.customer</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="o_dnu_erp_view" separator=" "/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_qlkd_create_contract"
+                    type="object"
+                    string="Tạo hợp đồng"
+                    class="btn-secondary"
+                    invisible="state not in ['sale', 'done'] or contract_ids"
+                    groups="base.group_system,quan_ly_khach_hang.group_qlkh_user,quan_ly_khach_hang.group_qlkh_manager"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="qlkd_customer_id"
+                       groups="base.group_system,quan_ly_khach_hang.group_qlkh_user,quan_ly_khach_hang.group_qlkh_manager"
+                       options="{'no_create': True}"/>
+                <field name="contract_ids" invisible="1"
+                       groups="base.group_system,quan_ly_khach_hang.group_qlkh_user,quan_ly_khach_hang.group_qlkh_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_view_list_qlkd_theme" model="ir.ui.view">
+        <field name="name">sale.order.list.qlkd.theme</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class" add="o_dnu_erp_view" separator=" "/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="decoration-danger">state == 'cancel'</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_view_kanban_qlkd_theme" model="ir.ui.view">
+        <field name="name">sale.order.kanban.qlkd.theme</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sale_order_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="o_dnu_erp_view" separator=" "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

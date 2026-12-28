@@ -9,6 +9,8 @@ from ..wizards.customer_ai_query import _validate_query_domain, validate_custome
 
 @tagged("post_install", "-at_install")
 class TestCustomerAi(BaseCommon):
+    _test_user_groups = ("base.group_user", "quan_ly_khach_hang.group_qlkh_manager")
+
     def _create_customer(self):
         return self.env["customer"].create({
             "customer_name": "AI Test Customer",
@@ -101,6 +103,22 @@ class TestCustomerAi(BaseCommon):
         self.assertIn("customer_name", query.generated_domain)
         self.assertIn('"valid": true', generate_json.call_args.args[1])
         self.assertIn("Do not mark a supported filter invalid", generate_json.call_args.args[1])
+
+    def test_shared_chat_routes_customer_queries_to_the_existing_safe_query(self):
+        customer = self._create_customer()
+        with patch(
+            "odoo.addons.dnu_ai_base.models.ai_service.DnuAiService._generate_json",
+            return_value={
+                "valid": True,
+                "model": "customer",
+                "domain": [["customer_name", "ilike", "AI Test Customer"]],
+                "fields": ["customer_name", "customer_type", "customer_status"],
+            },
+        ):
+            result = self.env["dnu.ai.chat"].ask("Tìm khách hàng thử nghiệm", "customer")
+
+        self.assertIn(customer.customer_name, result["answer"])
+        self.assertIn("customer_name", result["query"])
 
     def test_unsupported_question_returns_search_guidance(self):
         query = self.env["customer.ai.query"].create({

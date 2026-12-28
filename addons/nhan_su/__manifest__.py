@@ -33,9 +33,17 @@
         'views/lich_su_cong_tac.xml',
         'views/chung_chi_bang_cap.xml',
         'views/danh_sach_chung_chi_bang_cap.xml',
+        'views/dashboard_views.xml',
         'views/menu.xml',
     ],
     'demo': [
         'demo/demo_nhan_vien.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'nhan_su/static/src/dashboard/hr_dashboard.js',
+            'nhan_su/static/src/dashboard/hr_dashboard.xml',
+            'nhan_su/static/src/dashboard/hr_dashboard.scss',
+        ],
+    },
 }

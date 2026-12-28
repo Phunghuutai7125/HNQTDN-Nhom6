@@ -1,0 +1,864 @@
+.o_web_client .o_action_manager:has(> .o_nhan_su_dashboard) {
+    overflow-y: auto;
+}
+
+.o_nhan_su_dashboard {
+    --hr-ink: var(--dnu-ink, #0f172a);
+    --hr-muted: var(--dnu-muted, #64748b);
+    --hr-accent: var(--dnu-accent, #7c3aed);
+    --hr-accent-hover: var(--dnu-accent-hover, #6d28d9);
+    --hr-accent-soft: var(--dnu-accent-soft, #f5f3ff);
+    --hr-accent-pale: var(--dnu-accent-pale, #faf8ff);
+    --hr-accent-border: var(--dnu-accent-border, #ddd6fe);
+    --hr-border: var(--dnu-border, #e2e8f0);
+    min-height: 100%;
+    padding: 28px clamp(18px, 3vw, 40px) 40px;
+    background: var(--dnu-page-bg, #f8fafc);
+    color: var(--hr-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.o_nhan_su_dashboard_header,
+.o_nhan_su_panel_heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.o_nhan_su_dashboard_header {
+    margin-bottom: 24px;
+}
+
+.o_nhan_su_dashboard_header h1 {
+    margin: 4px 0;
+    color: var(--hr-ink);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.o_nhan_su_dashboard_header p {
+    margin: 0;
+    color: var(--hr-muted);
+    font-size: 13.5px;
+}
+
+.o_nhan_su_sample_notice {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 4px 9px;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 11px;
+}
+
+.o_nhan_su_eyebrow {
+    color: var(--hr-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.o_nhan_su_view_employees {
+    border-color: var(--hr-accent);
+    background: var(--hr-accent);
+    white-space: nowrap;
+}
+
+.o_nhan_su_view_employees:hover {
+    border-color: var(--hr-accent-hover);
+    background: var(--hr-accent-hover);
+}
+
+.o_nhan_su_kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.o_nhan_su_kpi,
+.o_nhan_su_panel,
+.o_nhan_su_history_link {
+    border: 1px solid var(--hr-border);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: var(--dnu-shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
+}
+
+.o_nhan_su_kpi {
+    position: relative;
+    min-width: 0;
+    min-height: 128px;
+    padding: 18px 20px;
+    text-align: left;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.o_nhan_su_kpi:hover,
+.o_nhan_su_unit_card:hover,
+.o_nhan_su_history_link:hover {
+    transform: translateY(-2px);
+    border-color: var(--hr-accent-border);
+    box-shadow: var(--dnu-shadow-md, 0 6px 18px -4px rgba(15, 23, 42, 0.08));
+}
+
+.o_nhan_su_kpi > span,
+.o_nhan_su_kpi strong,
+.o_nhan_su_kpi small {
+    display: block;
+}
+
+.o_nhan_su_kpi > span {
+    padding-right: 40px;
+    color: var(--hr-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.o_nhan_su_kpi strong {
+    margin: 9px 0 4px;
+    color: var(--hr-ink);
+    font-size: clamp(22px, 2vw, 27px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.o_nhan_su_kpi small {
+    color: var(--dnu-subtle, #94a3b8);
+    font-size: 11.5px;
+}
+
+.o_nhan_su_kpi > i {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--hr-accent-soft);
+    color: var(--hr-accent);
+    font-size: 15px;
+}
+
+.o_nhan_su_kpi_units > i,
+.o_nhan_su_unit_icon {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.o_nhan_su_kpi_positions > i,
+.o_nhan_su_position_icon {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.o_nhan_su_kpi_certificates > i,
+.o_nhan_su_certificate_icon {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.o_nhan_su_catalog_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.o_nhan_su_panel {
+    min-width: 0;
+    padding: 20px 22px;
+}
+
+.o_nhan_su_panel_heading {
+    margin-bottom: 14px;
+}
+
+.o_nhan_su_panel_heading h2 {
+    margin: 3px 0 0;
+    color: var(--hr-ink);
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.o_nhan_su_text_button {
+    padding: 6px 10px;
+    border: 1px solid var(--hr-accent-border);
+    border-radius: 8px;
+    background: var(--hr-accent-soft);
+    color: var(--hr-accent);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.12s ease;
+}
+
+.o_nhan_su_text_button:hover {
+    background: #ede9fe;
+}
+
+.o_nhan_su_unit_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.o_nhan_su_unit_card {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 10px;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--dnu-divider, #eef2f6);
+    border-radius: 12px;
+    background: #f8fafc;
+    text-align: left;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.o_nhan_su_unit_card:hover {
+    background: #ffffff;
+}
+
+.o_nhan_su_unit_icon,
+.o_nhan_su_catalog_icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.o_nhan_su_unit_icon {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.o_nhan_su_unit_identity {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+    grid-column: 2;
+}
+
+.o_nhan_su_unit_card strong,
+.o_nhan_su_catalog_name strong {
+    overflow: hidden;
+    color: var(--hr-ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_unit_card small,
+.o_nhan_su_catalog_name small {
+    overflow: hidden;
+    color: var(--hr-muted);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_unit_status {
+    grid-column: 3;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.o_nhan_su_unit_status.is-active {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.o_nhan_su_unit_status.is-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.o_nhan_su_unit_staffing {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    grid-column: 1 / -1;
+    margin-top: 8px;
+}
+
+.o_nhan_su_unit_staffing strong {
+    color: var(--hr-ink);
+    font-size: 12px;
+}
+
+.o_nhan_su_unit_staffing small {
+    color: var(--hr-muted);
+    font-size: 10.5px;
+}
+
+.o_nhan_su_unit_progress {
+    overflow: hidden;
+    height: 5px;
+    grid-column: 1 / -1;
+    border-radius: 99px;
+    background: #e2e8f0;
+}
+
+.o_nhan_su_unit_progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--hr-accent);
+}
+
+.o_nhan_su_unit_meta,
+.o_nhan_su_unit_focus {
+    overflow: hidden;
+    grid-column: 1 / -1;
+    color: var(--dnu-ink-secondary, #334155);
+    font-size: 10.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_unit_meta i {
+    width: 15px;
+    color: var(--hr-accent);
+}
+
+.o_nhan_su_unit_focus {
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--hr-accent-soft);
+    color: var(--hr-accent);
+}
+
+.o_nhan_su_count {
+    color: var(--hr-accent);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.o_nhan_su_unit_card .o_nhan_su_count {
+    grid-column: 1 / -1;
+}
+
+.o_nhan_su_catalog_list {
+    display: grid;
+}
+
+.o_nhan_su_catalog_row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 10px 6px;
+    border: 0;
+    border-bottom: 1px solid var(--dnu-divider, #eef2f6);
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    transition: background-color 0.1s ease;
+}
+
+.o_nhan_su_catalog_row:last-child {
+    border-bottom: 0;
+}
+
+.o_nhan_su_catalog_row:hover {
+    background: #f8fafc;
+}
+
+.o_nhan_su_catalog_name {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+}
+
+.o_nhan_su_history_link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 16px 20px;
+    color: var(--hr-ink);
+    text-align: left;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.o_nhan_su_history_link > span:nth-child(2) {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+}
+
+.o_nhan_su_history_link small {
+    color: var(--hr-muted);
+    font-size: 12px;
+}
+
+.o_nhan_su_history_link > i {
+    color: var(--hr-accent);
+}
+
+.o_nhan_su_history_link_icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--hr-accent-soft);
+    color: var(--hr-accent);
+}
+
+.o_nhan_su_empty,
+.o_nhan_su_loading {
+    padding: 28px 12px;
+    color: var(--hr-muted);
+    text-align: center;
+}
+
+/* ---------- HR Kanban Cards (4 Views) ---------- */
+
+.o_kanban_view.o_nhan_su_employee_kanban .o_kanban_record,
+.o_kanban_view.o_nhan_su_history_kanban .o_kanban_record,
+.o_kanban_view.o_nhan_su_certificate_kanban .o_kanban_record,
+.o_kanban_view.o_nhan_su_unit_kanban .o_kanban_record {
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--dnu-border, #e2e8f0);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: var(--dnu-shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
+    transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+}
+
+.o_kanban_view.o_nhan_su_employee_kanban .o_kanban_record:hover,
+.o_kanban_view.o_nhan_su_history_kanban .o_kanban_record:hover,
+.o_kanban_view.o_nhan_su_certificate_kanban .o_kanban_record:hover,
+.o_kanban_view.o_nhan_su_unit_kanban .o_kanban_record:hover {
+    border-color: var(--dnu-accent-border, #ddd6fe);
+    box-shadow: var(--dnu-shadow-md, 0 6px 18px -4px rgba(15, 23, 42, 0.08));
+    transform: translateY(-1px);
+}
+
+.o_nhan_su_employee_card {
+    min-height: 204px;
+    padding: 16px;
+}
+
+.o_nhan_su_employee_heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.o_nhan_su_employee_avatar {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    overflow: hidden;
+    border: 1px solid var(--dnu-border, #e2e8f0);
+    border-radius: 50%;
+    background: #f1f5f9;
+}
+
+.o_nhan_su_employee_avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.o_nhan_su_employee_identity {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+}
+
+.o_nhan_su_employee_identity strong {
+    overflow: hidden;
+    color: var(--dnu-ink, #0f172a);
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_employee_code {
+    color: var(--dnu-muted, #64748b);
+    font-size: 11px;
+}
+
+.o_nhan_su_employee_heading .o_field_badge {
+    flex-shrink: 0;
+    font-size: 10px;
+}
+
+.o_nhan_su_employee_details {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0 14px;
+    color: var(--dnu-ink-secondary, #334155);
+    font-size: 12px;
+}
+
+.o_nhan_su_employee_details > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.o_nhan_su_employee_details > div > i {
+    width: 14px;
+    color: var(--dnu-accent, #7c3aed);
+    text-align: center;
+}
+
+.o_nhan_su_employee_details .o_field_widget,
+.o_nhan_su_employee_details span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_employee_footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--dnu-divider, #eef2f6);
+    color: var(--dnu-accent, #7c3aed);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.o_nhan_su_history_card {
+    position: relative;
+    min-height: 186px;
+    padding: 16px;
+}
+
+.o_nhan_su_history_date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    color: var(--dnu-accent, #7c3aed);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.o_nhan_su_history_topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.o_nhan_su_history_employee {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.o_nhan_su_history_employee > span {
+    color: var(--dnu-muted, #64748b);
+    font-size: 10.5px;
+}
+
+.o_nhan_su_history_card h3 {
+    margin: 0 0 12px;
+    color: var(--dnu-ink, #0f172a);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.o_nhan_su_history_event {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--dnu-muted, #64748b);
+    font-size: 10.5px;
+}
+
+.o_nhan_su_history_assignment {
+    display: grid;
+    gap: 8px;
+}
+
+.o_nhan_su_history_assignment > div {
+    display: grid;
+    gap: 2px;
+}
+
+.o_nhan_su_history_assignment span {
+    color: var(--dnu-subtle, #94a3b8);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.o_nhan_su_history_assignment strong {
+    color: var(--dnu-ink-secondary, #334155);
+    font-size: 12px;
+}
+
+.o_nhan_su_history_type {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.o_nhan_su_certificate_card,
+.o_nhan_su_unit_record {
+    min-height: 224px;
+    padding: 16px;
+}
+
+.o_nhan_su_certificate_header,
+.o_nhan_su_unit_record_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.o_nhan_su_certificate_icon,
+.o_nhan_su_unit_record_icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--dnu-accent-soft, #f5f3ff);
+    color: var(--dnu-accent, #7c3aed);
+}
+
+.o_nhan_su_certificate_card h3 {
+    overflow: hidden;
+    margin: 12px 0 9px;
+    color: var(--dnu-ink, #0f172a);
+    font-size: 14px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_certificate_owner {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--dnu-ink-secondary, #334155);
+    font-size: 11.5px;
+}
+
+.o_nhan_su_certificate_owner i {
+    color: var(--dnu-accent, #7c3aed);
+}
+
+.o_nhan_su_certificate_owner strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_certificate_owner > span {
+    flex-shrink: 0;
+    color: var(--dnu-muted, #64748b);
+}
+
+.o_nhan_su_certificate_meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 12px;
+    margin: 14px 0;
+}
+
+.o_nhan_su_certificate_meta > div {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+}
+
+.o_nhan_su_certificate_meta span {
+    color: var(--dnu-subtle, #94a3b8);
+    font-size: 9.5px;
+    text-transform: uppercase;
+}
+
+.o_nhan_su_certificate_meta strong {
+    overflow: hidden;
+    color: var(--dnu-ink-secondary, #334155);
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_certificate_file {
+    overflow: hidden;
+    padding-top: 10px;
+    border-top: 1px solid var(--dnu-divider, #eef2f6);
+    color: var(--dnu-muted, #64748b);
+    font-size: 10.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_certificate_file i {
+    margin-right: 5px;
+    color: #e11d48;
+}
+
+.o_nhan_su_unit_record_header {
+    justify-content: flex-start;
+}
+
+.o_nhan_su_unit_record_header > div {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+}
+
+.o_nhan_su_unit_record_header h3 {
+    overflow: hidden;
+    margin: 0;
+    color: var(--dnu-ink, #0f172a);
+    font-size: 14px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_unit_record_header small {
+    color: var(--dnu-muted, #64748b);
+    font-size: 10.5px;
+}
+
+.o_nhan_su_unit_record_header .o_nhan_su_unit_status {
+    flex-shrink: 0;
+}
+
+.o_nhan_su_unit_record_lead,
+.o_nhan_su_unit_record_capacity {
+    display: grid;
+    gap: 4px;
+    margin-top: 14px;
+}
+
+.o_nhan_su_unit_record_lead > span,
+.o_nhan_su_unit_record_capacity > span {
+    color: var(--dnu-muted, #64748b);
+    font-size: 10.5px;
+}
+
+.o_nhan_su_unit_record_lead > strong {
+    overflow: hidden;
+    color: var(--dnu-ink-secondary, #334155);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_nhan_su_unit_record_capacity {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 11px;
+    border-top: 1px solid var(--dnu-divider, #eef2f6);
+}
+
+.o_nhan_su_unit_record_capacity > strong {
+    color: var(--dnu-accent, #7c3aed);
+    font-size: 16px;
+}
+
+.o_nhan_su_unit_record_contact {
+    display: grid;
+    gap: 5px;
+    margin-top: 11px;
+    color: var(--dnu-muted, #64748b);
+    font-size: 10.5px;
+}
+
+.o_nhan_su_unit_record_contact i {
+    width: 14px;
+    color: var(--dnu-accent, #7c3aed);
+}
+
+.o_nhan_su_unit_record_focus {
+    overflow: hidden;
+    margin: 10px 0 0;
+    color: var(--dnu-accent, #7c3aed);
+    font-size: 10.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+    .o_nhan_su_kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_nhan_su_catalog_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .o_nhan_su_dashboard {
+        padding: 18px 12px 28px;
+    }
+
+    .o_nhan_su_dashboard_header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .o_nhan_su_kpis {
+        gap: 10px;
+    }
+
+    .o_nhan_su_kpi {
+        min-height: 116px;
+        padding: 14px;
+    }
+
+    .o_nhan_su_unit_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .o_nhan_su_panel {
+        padding: 15px;
+    }
+
+    .o_nhan_su_employee_heading {
+        flex-wrap: wrap;
+    }
+
+    .o_nhan_su_history_topline,
+    .o_nhan_su_history_employee {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

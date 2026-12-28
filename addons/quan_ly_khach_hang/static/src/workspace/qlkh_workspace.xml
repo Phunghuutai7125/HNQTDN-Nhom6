@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="quan_ly_khach_hang.Workspace">
+        <main t-att-class="'o_qlkh_workspace is-' + this.config.layout">
+            <header t-if="this.config.layout === 'customer'" class="o_qlkh_customer_header">
+                <div class="o_qlkh_customer_toolbar">
+                    <button t-if="this.state.canCreate" class="btn o_qlkh_primary_button"
+                            t-on-click="() => this.createRecord()">
+                        <i class="oi" data-icon="add" aria-hidden="true"/> Thêm mới
+                    </button>
+                    <label class="o_qlkh_search o_qlkh_customer_search">
+                        <i class="oi" data-icon="search" aria-hidden="true"/>
+                        <input type="search" t-att-value="this.state.query"
+                               placeholder="Tìm kiếm khách hàng, mã KH, số điện thoại..."
+                               t-on-input="(event) => this.onSearchInput(event)"/>
+                    </label>
+                    <div class="o_qlkh_customer_tools">
+                        <span class="o_qlkh_customer_range">
+                            <t t-out="this.formatNumber(this.state.records.length ? 1 : 0)"/>–
+                            <t t-out="this.formatNumber(this.state.offset)"/> /
+                            <t t-out="this.formatNumber(this.state.total)"/>
+                        </span>
+                        <button t-if="this.hasMore" class="o_qlkh_customer_load_more"
+                                t-on-click="() => this.loadMore()" t-att-disabled="this.state.loading">
+                            <i class="oi" data-icon="chevron_right" aria-hidden="true"/>
+                            Tải thêm
+                        </button>
+                        <button class="o_qlkh_export_button" t-on-click="() => this.exportCustomers()"
+                                t-att-disabled="!this.state.records.length"
+                                t-att-title="this.hasSelectedRecords ? 'Xuất dữ liệu đã chọn' : 'Xuất dữ liệu đang hiển thị'">
+                            <i class="oi" data-icon="download" aria-hidden="true"/>
+                            <t t-if="this.hasSelectedRecords">Xuất đã chọn</t>
+                            <t t-else="">Xuất</t>
+                        </button>
+                    </div>
+                </div>
+                <div class="o_qlkh_customer_heading">
+                    <div class="o_qlkh_customer_title">
+                        <h1 t-out="this.config.title"/>
+                        <span class="o_qlkh_customer_total">
+                            <i class="oi" data-icon="groups" aria-hidden="true"/>
+                            <t t-out="this.formatNumber(this.state.total)"/>
+                        </span>
+                    </div>
+                    <div class="o_qlkh_customer_shortcuts">
+                        <button t-att-class="this.isQuickFilterSelected('customer_status', 'active') ? 'is-active' : ''"
+                                t-att-aria-pressed="this.isQuickFilterSelected('customer_status', 'active') ? 'true' : 'false'"
+                                t-on-click="() => this.setQuickFilter('customer_status', 'active')">
+                            <i class="oi" data-icon="circle" aria-hidden="true"/>
+                            Đang hoạt động
+                        </button>
+                        <button t-att-class="this.isQuickFilterSelected('customer_type', 'individual') ? 'is-active' : ''"
+                                t-att-aria-pressed="this.isQuickFilterSelected('customer_type', 'individual') ? 'true' : 'false'"
+                                t-on-click="() => this.setQuickFilter('customer_type', 'individual')">
+                            <i class="oi" data-icon="person" aria-hidden="true"/>
+                            Cá nhân
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <header t-else="" class="o_qlkh_header">
+                <div class="o_qlkh_header_copy">
+                    <span class="o_qlkh_eyebrow">DNU ERP <i class="oi" data-icon="circle" aria-hidden="true"/> QUẢN LÝ KHÁCH HÀNG</span>
+                    <div class="o_qlkh_title">
+                        <span class="o_qlkh_title_icon"><i class="oi" t-att-data-icon="this.config.icon" aria-hidden="true"/></span>
+                        <h1 t-out="this.config.title"/>
+                    </div>
+                    <p t-out="this.config.description"/>
+                </div>
+                <button t-if="this.state.canCreate" class="btn o_qlkh_primary_button"
+                        t-on-click="() => this.createRecord()">
+                    <i class="oi" data-icon="add" aria-hidden="true"/> Tạo mới
+                </button>
+            </header>
+
+            <section t-if="this.config.layout !== 'customer'" class="o_qlkh_kpis">
+                <t t-foreach="this.state.metrics || []" t-as="metric" t-key="metric.label">
+                    <article t-att-class="'o_qlkh_kpi ' + (metric.tone || '')">
+                        <span class="o_qlkh_kpi_icon"><i class="oi" t-att-data-icon="metric.icon" aria-hidden="true"/></span>
+                        <span class="o_qlkh_kpi_label" t-out="metric.label"/>
+                        <strong t-out="metric.display"/>
+                    </article>
+                </t>
+            </section>
+
+            <div t-att-class="'o_qlkh_content ' + (this.model === 'customer' ? 'is-customer' : '')">
+                <aside class="o_qlkh_filter_panel">
+                    <div class="o_qlkh_filter_heading">
+                        <div>
+                            <h2 t-if="this.config.layout === 'customer'">
+                                <i class="oi" data-icon="filter_alt" aria-hidden="true"/> Bộ lọc tìm kiếm
+                            </h2>
+                            <div t-else="">
+                                <span class="o_qlkh_eyebrow">TÌM NHANH</span>
+                                <h2><i class="oi" data-icon="filter_alt" aria-hidden="true"/> Bộ lọc</h2>
+                            </div>
+                        </div>
+                        <button t-if="this.config.layout !== 'customer'" class="o_qlkh_reset"
+                                t-on-click="() => this.refresh()">
+                            <i class="oi" data-icon="refresh" aria-hidden="true"/> Tải lại
+                        </button>
+                    </div>
+                    <t t-foreach="this.config.filters" t-as="filter" t-key="filter.key">
+                        <section class="o_qlkh_filter_group">
+                            <h3><i class="oi" t-att-data-icon="this.filterIcon(filter)" aria-hidden="true"/>
+                                <span t-out="filter.label"/>
+                            </h3>
+                            <div class="o_qlkh_filter_options">
+                                <t t-foreach="this.getFilterOptions(filter)" t-as="option" t-key="option.value">
+                                    <button t-if="filter.multiple" type="button" role="checkbox"
+                                            t-att-aria-checked="this.isFilterSelected(filter.key, option.value) ? 'true' : 'false'"
+                                            t-att-class="this.isFilterSelected(filter.key, option.value) ? 'is-selected' : ''"
+                                            t-on-click="() => this.setFilter(filter.key, option.value)">
+                                        <span class="o_qlkh_filter_checkbox">
+                                            <i t-if="this.isFilterSelected(filter.key, option.value)"
+                                               class="oi" data-icon="check" aria-hidden="true"/>
+                                        </span>
+                                        <span class="o_qlkh_filter_option_label" t-out="option.label"/>
+                                        <small t-if="this.config.layout === 'customer'"
+                                               class="o_qlkh_filter_count"
+                                               t-out="this.formatNumber(this.getFilterCount(filter, option))"/>
+                                    </button>
+                                    <button t-else=""
+                                            t-att-class="this.state.filters[filter.key] === option.value ? 'is-selected' : ''"
+                                            t-on-click="() => this.setFilter(filter.key, option.value)">
+                                        <span class="o_qlkh_filter_dot"/>
+                                        <span t-out="option.label"/>
+                                    </button>
+                                </t>
+                                <span t-if="!this.getFilterOptions(filter).length"
+                                      class="o_qlkh_filter_empty">Chưa có lựa chọn</span>
+                            </div>
+                        </section>
+                    </t>
+                    <section class="o_qlkh_saved_filters">
+                        <label for="o_qlkh_saved_filter_name">Bộ lọc của tôi</label>
+                        <div class="o_qlkh_saved_filter_input">
+                            <input id="o_qlkh_saved_filter_name" type="text"
+                                   t-att-value="this.state.filterName"
+                                   t-on-input="(event) => this.onFilterNameInput(event)"
+                                   placeholder="Tên bộ lọc hiện tại"/>
+                            <button type="button" t-att-disabled="!this.state.filterName.trim()"
+                                    t-on-click="() => this.saveCurrentFilter()">Lưu</button>
+                        </div>
+                        <div t-if="this.state.savedFilters.length" class="o_qlkh_saved_filter_select">
+                            <select aria-label="Chọn bộ lọc đã lưu"
+                                    t-att-value="this.state.activeSavedFilter"
+                                    t-on-change="(event) => this.applySavedFilter(event)">
+                                <option value="">Chọn bộ lọc đã lưu</option>
+                                <t t-foreach="this.state.savedFilters" t-as="savedFilter" t-key="savedFilter.id">
+                                    <option t-att-value="savedFilter.id" t-out="savedFilter.name"/>
+                                </t>
+                            </select>
+                            <button t-if="this.state.activeSavedFilter" type="button"
+                                    class="o_qlkh_saved_filter_delete"
+                                    aria-label="Xóa bộ lọc đang chọn"
+                                    t-on-click="() => this.deleteSavedFilter()">
+                                <i class="oi" data-icon="delete" aria-hidden="true"/>
+                            </button>
+                        </div>
+                        <small>Bộ lọc được lưu trên trình duyệt này.</small>
+                    </section>
+                </aside>
+
+                <section class="o_qlkh_results">
+                    <div t-if="this.config.layout !== 'customer'" class="o_qlkh_toolbar">
+                        <label class="o_qlkh_search">
+                            <i class="oi" data-icon="search" aria-hidden="true"/>
+                            <input type="search" t-att-value="this.state.query"
+                                   placeholder="Tìm theo tên, mã hoặc thông tin liên hệ..."
+                                   t-on-input="(event) => this.onSearchInput(event)"/>
+                        </label>
+                        <div class="o_qlkh_result_count">
+                            <i class="oi" data-icon="format_list_bulleted" aria-hidden="true"/>
+                            <strong t-out="this.formatNumber(this.state.total)"/>
+                            <span>kết quả</span>
+                            <button type="button" class="o_qlkh_export_button"
+                                    t-on-click="() => this.exportCurrentRecords()"
+                                    title="Xuất các bản ghi đang hiển thị"
+                                    t-att-disabled="!this.state.records.length">
+                                <i class="oi" data-icon="download" aria-hidden="true"/> Xuất trang
+                            </button>
+                        </div>
+                    </div>
+
+                    <div t-if="this.state.error" class="o_qlkh_error" role="alert">
+                        <i class="oi" data-icon="warning" aria-hidden="true"/>
+                        <span t-out="this.state.error"/>
+                        <button t-on-click="() => this.refresh()">Thử lại</button>
+                    </div>
+
+                    <div t-if="this.state.loading &amp;&amp; !this.state.records.length" class="o_qlkh_loading">
+                        <span class="o_qlkh_spinner"/>
+                        Đang tải dữ liệu...
+                    </div>
+
+                    <div t-elif="!this.state.records.length &amp;&amp; !this.state.loading &amp;&amp; !this.state.error"
+                         class="o_qlkh_empty">
+                        <span class="o_qlkh_empty_icon"><i class="oi" data-icon="inbox" aria-hidden="true"/></span>
+                        <strong>Chưa có dữ liệu phù hợp</strong>
+                        <p>Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.</p>
+                    </div>
+
+                    <div t-elif="this.config.layout === 'customer'" class="o_qlkh_table_wrap o_qlkh_customer_table_wrap">
+                        <table class="o_qlkh_table o_qlkh_customer_table">
+                            <thead>
+                                <tr>
+                                    <th class="o_qlkh_selection_cell">
+                                        <input type="checkbox" aria-label="Chọn tất cả khách hàng đang hiển thị"
+                                               t-att-checked="this.allVisibleRecordsSelected"
+                                               t-on-change="(event) => this.toggleVisibleRecords(event)"/>
+                                    </th>
+                                    <th>Mã khách hàng</th>
+                                    <th>Họ tên khách hàng</th>
+                                    <th>Email</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Loại khách</th>
+                                    <th>Mức thu nhập</th>
+                                    <th>Tên công ty</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.state.records" t-as="record" t-key="record.id">
+                                    <tr t-att-class="this.state.selectedIds.includes(record.id) ? 'is-selected' : ''"
+                                        t-on-click="() => this.openRecord(record.id)">
+                                        <td class="o_qlkh_selection_cell">
+                                            <input type="checkbox" t-att-aria-label="'Chọn ' + record.customer_name"
+                                                   t-att-checked="this.state.selectedIds.includes(record.id)"
+                                                   t-on-click.stop="() => this.toggleRecordSelection(record.id)"/>
+                                        </td>
+                                        <td><span class="o_qlkh_customer_id" t-out="record.customer_id"/></td>
+                                        <td>
+                                            <div class="o_qlkh_customer_identity">
+                                                <img t-att-class="'o_qlkh_avatar o_qlkh_avatar_img' + (record.customer_type === 'company' ? ' is-company' : '')"
+                                                     t-att-src="this.customerAvatarUrl(record)"
+                                                     t-att-alt="record.customer_name"
+                                                     loading="lazy"
+                                                     t-on-error="(ev) => this.onAvatarError(ev, record.customer_name)"/>
+                                                <span>
+                                                    <strong t-out="record.customer_name"/>
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td class="o_qlkh_customer_email" t-out="record.email || '—'"/>
+                                        <td t-out="record.phone || '—'"/>
+                                        <td class="o_qlkh_customer_address" t-out="record.address || '—'"/>
+                                        <td>
+                                            <span class="o_qlkh_type">
+                                                <i class="oi"
+                                                   t-att-data-icon="record.customer_type === 'company' ? 'business' : 'person'"
+                                                   aria-hidden="true"/>
+                                                <t t-out="this.labelFor('customer_type', record.customer_type)"/>
+                                            </span>
+                                        </td>
+                                        <td t-out="this.labelFor('income_level', record.income_level) || '—'"/>
+                                        <td class="o_qlkh_customer_company" t-out="record.company_name || '—'"/>
+                                        <td><span t-att-class="'o_qlkh_badge ' + this.stateClass(record.customer_status)"
+                                                  t-out="this.labelFor('customer_status', record.customer_status)"/></td>
+                                        <td class="o_qlkh_row_action_cell">
+                                            <button type="button" class="o_qlkh_row_action"
+                                                    t-att-aria-label="'Mở ' + record.customer_name"
+                                                    t-on-click.stop="() => this.openRecord(record.id)">
+                                                <i class="oi" data-icon="open_in_new" aria-hidden="true"/>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div t-elif="this.config.layout === 'contract'" class="o_qlkh_table_wrap">
+                        <table class="o_qlkh_table">
+                            <thead>
+                                <tr>
+                                    <th>Hợp đồng</th>
+                                    <th>Khách hàng</th>
+                                    <th>Dịch vụ</th>
+                                    <th>Giá trị</th>
+                                    <th>Thời hạn</th>
+                                    <th>Phụ trách</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.state.records" t-as="record" t-key="record.id">
+                                    <tr t-on-click="() => this.openRecord(record.id)">
+                                        <td>
+                                            <div class="o_qlkh_record_identity">
+                                                <span class="o_qlkh_record_icon"><i class="oi" data-icon="description" aria-hidden="true"/></span>
+                                                <span>
+                                                    <strong t-out="record.contract_name || record.contract_id"/>
+                                                    <small class="o_qlkh_secondary" t-out="record.contract_id"/>
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td t-out="this.relationName(record.customer_id)"/>
+                                        <td t-out="record.service_name || 'Chưa phân loại'"/>
+                                        <td class="o_qlkh_money" t-out="this.formatRecordCurrency(record, 'contract_value')"/>
+                                        <td><span t-out="this.formatDate(record.start_date)"/> – <span t-out="this.formatDate(record.end_date)"/></td>
+                                        <td t-out="this.relationName(record.owner_id) || 'Chưa giao'"/>
+                                        <td>
+                                            <span t-if="record.expiring_soon" class="o_qlkh_badge is-expiring">Sắp hết hạn</span>
+                                            <span t-else="" t-att-class="'o_qlkh_badge ' + this.stateClass(record.state)"
+                                                  t-out="this.labelFor('state', record.state)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div t-elif="this.config.layout === 'note'" class="o_qlkh_note_grid">
+                        <t t-foreach="this.state.records" t-as="record" t-key="record.id">
+                            <article class="o_qlkh_note_card" t-on-click="() => this.openRecord(record.id)">
+                                <div class="o_qlkh_card_topline">
+                                    <span t-att-class="'o_qlkh_badge ' + this.priorityClass(record.priority)"
+                                          t-out="this.labelFor('priority', record.priority)"/>
+                                    <button class="o_qlkh_icon_button" title="Ghim / bỏ ghim"
+                                            t-on-click.stop="() => this.toggleNoteField(record, 'is_pinned')">
+                                        <i class="oi" data-icon="push_pin"
+                                           t-att-class="record.is_pinned ? 'oi oi-filled is-pinned' : 'oi'"/>
+                                    </button>
+                                </div>
+                                <span class="o_qlkh_note_category">
+                                    <i class="oi" t-att-data-icon="this.categoryIcon(record.category)" aria-hidden="true"/>
+                                    <t t-out="this.labelFor('category', record.category)"/>
+                                </span>
+                                <h3 t-out="record.note_name || record.note_id"/>
+                                <p t-out="record.note"/>
+                                <div class="o_qlkh_tags">
+                                    <t t-foreach="record.tag_ids || []" t-as="tagId" t-key="tagId">
+                                        <span t-if="this.tagName(tagId)" t-out="this.tagName(tagId)"/>
+                                    </t>
+                                </div>
+                                <footer>
+                                    <span><i class="oi" data-icon="person" aria-hidden="true"/> <t t-out="this.relationName(record.employee_id) || 'Chưa giao'"/></span>
+                                    <span t-out="this.formatDate(record.date)"/>
+                                </footer>
+                                <button t-if="record.requires_action" class="o_qlkh_note_action"
+                                        t-on-click.stop="() => this.toggleNoteField(record, 'requires_action')">
+                                    <i class="oi" data-icon="notifications_active" aria-hidden="true"/> Đang cần xử lý
+                                </button>
+                                <button class="o_qlkh_archive_button"
+                                        t-on-click.stop="() => this.archiveNote(record)">
+                                    <i class="oi" data-icon="inventory_2" aria-hidden="true"/> Lưu trữ
+                                </button>
+                            </article>
+                        </t>
+                    </div>
+
+                    <div t-elif="this.config.layout === 'feedback'" class="o_qlkh_board">
+                        <section t-foreach="this.config.columns" t-as="column" t-key="column.value"
+                                 class="o_qlkh_board_column">
+                            <header>
+                                <span t-att-class="'o_qlkh_column_icon ' + this.stateClass(column.value)">
+                                    <i class="oi" t-att-data-icon="this.columnIcon(column.value)" aria-hidden="true"/>
+                                </span>
+                                <strong t-out="column.label"/>
+                                <span class="o_qlkh_column_count"
+                                      t-out="this.recordsForState(column.value).length"/>
+                            </header>
+                            <div class="o_qlkh_board_cards">
+                                <t t-foreach="this.recordsForState(column.value)" t-as="record" t-key="record.id">
+                                    <article class="o_qlkh_feedback_card" t-on-click="() => this.openRecord(record.id)">
+                                        <div class="o_qlkh_card_topline">
+                                            <small t-out="record.feedback_id"/>
+                                            <span t-att-class="'o_qlkh_badge ' + this.priorityClass(record.priority)"
+                                                  t-out="this.labelFor('priority', record.priority)"/>
+                                        </div>
+                                        <h3 t-out="record.feedback_name || 'Phản hồi khách hàng'"/>
+                                        <p t-out="record.feedback"/>
+                                        <strong class="o_qlkh_feedback_customer"
+                                                t-out="this.relationName(record.customer_id)"/>
+                                        <div class="o_qlkh_stars">
+                                            <i t-foreach="[1, 2, 3, 4, 5]" t-as="star" t-key="star"
+                                               t-att-class="this.isStarFilled(record.rating, star) ? 'oi oi-filled is-filled' : 'oi'"
+                                               data-icon="star"/>
+                                            <span t-out="this.labelFor('category', record.category)"/>
+                                        </div>
+                                        <footer>
+                                            <span><i class="oi" data-icon="person" aria-hidden="true"/> <t t-out="this.relationName(record.employee_id) || 'Chưa giao'"/></span>
+                                            <span t-out="this.formatDate(record.feedback_date)"/>
+                                        </footer>
+                                    </article>
+                                </t>
+                                <div t-if="!this.recordsForState(column.value).length"
+                                     class="o_qlkh_column_empty">Chưa có phản hồi</div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div t-elif="this.config.layout === 'task'" class="o_qlkh_board">
+                        <section t-foreach="this.config.columns" t-as="column" t-key="column.value"
+                                 class="o_qlkh_board_column">
+                            <header>
+                                <span t-att-class="'o_qlkh_column_icon ' + this.stateClass(column.value)">
+                                    <i class="oi" t-att-data-icon="this.columnIcon(column.value)" aria-hidden="true"/>
+                                </span>
+                                <strong t-out="column.label"/>
+                                <span class="o_qlkh_column_count"
+                                      t-out="this.recordsForState(column.value).length"/>
+                            </header>
+                            <div class="o_qlkh_board_cards">
+                                <t t-foreach="this.recordsForState(column.value)" t-as="record" t-key="record.id">
+                                    <article class="o_qlkh_task_card" t-on-click="() => this.openRecord(record.id)">
+                                        <div class="o_qlkh_card_topline">
+                                            <small t-out="record.project_task_id"/>
+                                            <span t-att-class="'o_qlkh_badge ' + this.priorityClass(record.priority)"
+                                                  t-out="this.labelFor('priority', record.priority)"/>
+                                        </div>
+                                        <h3 t-out="record.name"/>
+                                        <p class="o_qlkh_task_customer">
+                                            <i class="oi" data-icon="business" aria-hidden="true"/> <t t-out="this.relationName(record.customer_id)"/>
+                                        </p>
+                                        <div class="o_qlkh_tags">
+                                            <t t-foreach="record.tag_ids || []" t-as="tagId" t-key="tagId">
+                                                <span t-if="this.tagName(tagId)" t-out="this.tagName(tagId)"/>
+                                            </t>
+                                        </div>
+                                        <footer>
+                                            <span t-att-class="record.is_overdue ? 'is-overdue' : ''">
+                                                <i class="oi" data-icon="calendar_month" aria-hidden="true"/> <t t-out="this.formatDate(record.deadline)"/>
+                                            </span>
+                                            <span t-if="this.relationName(record.nhan_vien_id)"
+                                                  class="o_qlkh_task_owner"
+                                                  t-att-title="this.relationName(record.nhan_vien_id)"
+                                                  t-out="this.initials(this.relationName(record.nhan_vien_id))"/>
+                                            <span t-else="" class="o_qlkh_task_owner is-unassigned"
+                                                  title="Chưa phân công">
+                                                <i class="oi" data-icon="person" aria-hidden="true"/>
+                                            </span>
+                                        </footer>
+                                    </article>
+                                </t>
+                                <div t-if="!this.recordsForState(column.value).length"
+                                     class="o_qlkh_column_empty">Chưa có nhiệm vụ</div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div t-elif="this.config.layout === 'campaign'" class="o_qlkh_campaign_grid">
+                        <t t-foreach="this.state.records" t-as="record" t-key="record.id">
+                            <article class="o_qlkh_campaign_card" t-on-click="() => this.openRecord(record.id)">
+                                <div class="o_qlkh_campaign_header">
+                                    <span class="o_qlkh_campaign_icon"><i class="oi" data-icon="campaign" aria-hidden="true"/></span>
+                                    <span t-att-class="'o_qlkh_badge ' + this.stateClass(record.state)"
+                                              t-out="this.labelFor('campaign_state', record.state)"/>
+                                </div>
+                                <span class="o_qlkh_campaign_channel">
+                                    <t t-out="this.labelFor('channel', record.channel)"/> ·
+                                    <t t-out="this.labelFor('campaign_type', record.campaign_type)"/>
+                                </span>
+                                <h3 t-out="record.marketing_campaign_name"/>
+                                <p class="o_qlkh_campaign_segment">
+                                    <i class="oi" data-icon="groups" aria-hidden="true"/> <t t-out="this.labelFor('target_segment', record.target_segment)"/>
+                                </p>
+                                <div class="o_qlkh_campaign_dates">
+                                    <span><small>Bắt đầu</small><strong t-out="this.formatDate(record.start_date)"/></span>
+                                    <span><small>Kết thúc</small><strong t-out="this.formatDate(record.end_date)"/></span>
+                                </div>
+                                <div class="o_qlkh_campaign_stats">
+                                    <span><strong t-out="this.formatNumber(record.reach)"/><small><i class="oi" data-icon="visibility" aria-hidden="true"/> Tiếp cận</small></span>
+                                    <span><strong t-out="this.formatNumber(record.conversions)"/><small><i class="oi" data-icon="swap_horiz" aria-hidden="true"/> Chuyển đổi</small></span>
+                                    <span><strong t-out="this.formatNumber(record.roi_percent, 1) + '%'"/><small><i class="oi" data-icon="monitoring" aria-hidden="true"/> ROI</small></span>
+                                </div>
+                                <div class="o_qlkh_campaign_progress">
+                                    <span t-att-style="'width: ' + this.progressWidth(record.conversion_rate)"/>
+                                </div>
+                                <footer>
+                                    <span><i class="oi" data-icon="payments" aria-hidden="true"/> Ngân sách</span>
+                                    <strong t-out="this.formatRecordCurrency(record, 'budget')"/>
+                                </footer>
+                            </article>
+                        </t>
+                    </div>
+
+                    <div t-if="this.state.loading &amp;&amp; this.state.records.length"
+                         class="o_qlkh_loading_more">Đang cập nhật dữ liệu...</div>
+                    <button t-if="this.hasMore &amp;&amp; this.config.layout !== 'customer'" class="o_qlkh_load_more"
+                            t-on-click="() => this.loadMore()" t-att-disabled="this.state.loading">
+                        Tải thêm (<t t-out="this.formatNumber(this.state.offset)"/> / <t t-out="this.formatNumber(this.state.total)"/>)
+                    </button>
+                </section>
+            </div>
+        </main>
+    </t>
+</templates>

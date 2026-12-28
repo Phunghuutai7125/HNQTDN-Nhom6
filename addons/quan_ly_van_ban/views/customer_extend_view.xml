@@ -7,7 +7,7 @@
             <field name="inherit_id" ref="quan_ly_khach_hang.view_customer_form" />
             <field name="arch" type="xml">
                 <xpath expr="//notebook" position="inside">
-                    <page string="🗂️ Văn bản liên quan">
+                    <page string="🗂️ Văn bản liên quan" groups="base.group_no_one">
                         <div class="o_horizontal_separator text-uppercase fw-bold small mb-2 mt-2">Văn
                             bản hành chính</div>
                         <div class="row">

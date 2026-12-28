@@ -19,5 +19,7 @@ access_project_task_qlkh_user,project_task qlkh user,project_task,quan_ly_khach_
 access_project_task_qlkh_manager,project_task qlkh manager,project_task,quan_ly_khach_hang.group_qlkh_manager,crud,
 access_marketing_campaign_qlkh_user,marketing_campaign qlkh user,marketing_campaign,quan_ly_khach_hang.group_qlkh_user,r,
 access_marketing_campaign_qlkh_manager,marketing_campaign qlkh manager,marketing_campaign,quan_ly_khach_hang.group_qlkh_manager,crud,
+access_qlkh_tag_user,qlkh tag qlkh user,qlkh.tag,quan_ly_khach_hang.group_qlkh_user,cru,
+access_qlkh_tag_manager,qlkh tag qlkh manager,qlkh.tag,quan_ly_khach_hang.group_qlkh_manager,crud,
 access_customer_ai_query_qlkh_user,customer.ai.query qlkh user,customer.ai.query,quan_ly_khach_hang.group_qlkh_user,crud,
 access_customer_ai_query_qlkh_manager,customer.ai.query qlkh manager,customer.ai.query,quan_ly_khach_hang.group_qlkh_manager,crud,

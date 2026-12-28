@@ -5,7 +5,7 @@
             <field name="name">document_outgoing.form</field>
             <field name="model">document_outgoing</field>
             <field name="arch" type="xml">
-                <form string="Văn bản đi">
+                <form string="Văn bản đi" class="o_dnu_erp_view">
                     <header>
                         <button name="action_open_status_wizard" string="Cập nhật trạng thái"
                             type="object" class="oe_highlight"
@@ -110,7 +110,7 @@
             <field name="name">document_outgoing.tree</field>
             <field name="model">document_outgoing</field>
             <field name="arch" type="xml">
-                <list decoration-muted="state=='processed'" decoration-info="state=='processing'"
+                <list class="o_dnu_erp_view" decoration-muted="state=='processed'" decoration-info="state=='processing'"
                     sample="1">
                     <field name="out_number" string="Số đi" />
                     <field name="name" string="Ký hiệu" decoration-bf="1" />

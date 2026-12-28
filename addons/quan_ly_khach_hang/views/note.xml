@@ -6,14 +6,22 @@
             <field name="name">note</field>
             <field name="model">note</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Ghi chú</div>
+                        <div class="oe_title mb-3">
+                            <h1>Ghi chú</h1>
+                        </div>
                         <group col="4" string="Thông tin chung">
                             <field name="note_id"/>
                             <field name="note_name"/>
                             <field name="customer_id"/>
                             <field name="employee_id" widget="many2one"/>
+                            <field name="category"/>
+                            <field name="priority"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="is_pinned"/>
+                            <field name="requires_action"/>
+                            <field name="active"/>
                             <field name="note"/>
                             <field name="date"/>
                         </group>
@@ -27,13 +35,22 @@
             <field name="name">note</field>
             <field name="model">note</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view">
                     <field name="note_id"/>
                     <field name="note_name"/>
                     <field name="customer_id"/>
                     <field name="employee_id"/>
+                    <field name="category"/>
+                    <field name="priority" widget="badge"
+                        decoration-info="priority in ['low', 'normal']"
+                        decoration-warning="priority == 'high'"
+                        decoration-danger="priority == 'urgent'"/>
+                    <field name="tag_ids" widget="many2many_tags" optional="show"/>
+                    <field name="is_pinned" widget="boolean_toggle"/>
+                    <field name="requires_action" widget="boolean_toggle"/>
                     <field name="note"/>
                     <field name="date"/>
+                    <field name="active" column_invisible="True"/>
                 </list>
             </field>
         </record>
@@ -49,9 +66,23 @@
                     <field name="employee_id"/>
                     <field name="note"/>
                     <field name="date"/>
+                    <field name="category"/>
+                    <field name="priority"/>
+                    <field name="tag_ids"/>
+                    <filter string="Đã ghim" name="pinned" domain="[('is_pinned', '=', True)]"/>
+                    <filter string="Cần xử lý" name="requires_action" domain="[('requires_action', '=', True)]"/>
+                    <filter string="Đã lưu trữ" name="archived" domain="[('active', '=', False)]"/>
+                    <filter string="Ghi chú đang hoạt động" name="active_notes" domain="[('active', '=', True)]"/>
                     <group>
                         <filter string="Nhân viên" name="group_by_employee" context="{'group_by': 'employee_id'}"/>
+                        <filter string="Phân loại" name="group_by_category" context="{'group_by': 'category'}"/>
+                        <filter string="Ưu tiên" name="group_by_priority" context="{'group_by': 'priority'}"/>
                     </group>
+                    <searchpanel>
+                        <field name="category" select="multi" enable_counters="1"/>
+                        <field name="priority" select="multi" enable_counters="1"/>
+                        <field name="tag_ids" select="multi" enable_counters="1"/>
+                    </searchpanel>
                 </search>
             </field>
         </record>
@@ -63,9 +94,5 @@
             <field name="view_mode">list,form</field>
             <field name="search_view_id" ref="note_search"/>
         </record>
-
-        <!-- Menu -->
-        <menuitem id="menu_note_root" name="Quản lý Ghi chú"/>
-        <menuitem id="menu_note" name="Ghi chú" parent="menu_note_root" action="action_note" sequence="10"/>
     </data>
 </odoo>

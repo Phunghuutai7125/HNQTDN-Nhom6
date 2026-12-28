@@ -11,10 +11,33 @@ class Customer(models.Model):
     _customer_id_unique = models.Constraint(
         'UNIQUE(customer_id)', 'Mã khách hàng phải là duy nhất!'
     )
+    _customer_email_unique = models.Constraint(
+        'UNIQUE(email)', 'Email khách hàng phải là duy nhất!'
+    )
+    _customer_tax_code_unique = models.Constraint(
+        'UNIQUE(tax_code)', 'Mã số thuế khách hàng phải là duy nhất!'
+    )
 
     # --- CẬP NHẬT TRƯỜNG NÀY ---
     # Đảm bảo trường này có default='New' và readonly=True
     customer_id = fields.Char("Mã khách hàng", required=True, index=True, copy=False, default="New", readonly=True)
+    partner_id = fields.Many2one(
+        'res.partner',
+        string="Liên kết đối tác Odoo",
+        copy=False,
+        ondelete='set null',
+    )
+    owner_id = fields.Many2one(
+        'res.users',
+        string="Nhân viên phụ trách",
+        default=lambda self: self.env.user,
+    )
+    company_id = fields.Many2one(
+        'res.company',
+        string="Công ty",
+        default=lambda self: self.env.company,
+        required=True,
+    )
 
     # --- CÁC TRƯỜNG CƠ BẢN KHÁC (Giữ nguyên) ---
     customer_name = fields.Char("Tên khách hàng", required=True)
@@ -69,8 +92,8 @@ class Customer(models.Model):
 
     total_contracts = fields.Integer("Tổng số hợp đồng", compute="_compute_total_contracts", store=True)
     total_interactions = fields.Integer("Tổng số tương tác", compute="_compute_total_interactions", store=True)
-    total_sale_orders = fields.Integer("Tổng số đơn hàng", compute="_compute_total_sale_orders", store=True)
-    total_amount = fields.Float("Tổng số tiền đơn hàng", compute="_compute_total_amount", store=True)
+    total_sale_orders = fields.Integer("Tổng số đơn hàng", compute="_compute_total_sale_orders")
+    total_amount = fields.Float("Tổng số tiền đơn hàng", compute="_compute_total_amount")
     recent_interactions = fields.Integer("Số tương tác trong tháng", compute="_compute_recent_interactions", store=True)
     ai_interaction_summary = fields.Text("AI tóm tắt tương tác", readonly=True, copy=False)
 
@@ -80,7 +103,49 @@ class Customer(models.Model):
         for vals in vals_list:
             if vals.get('customer_id', 'New') == 'New':
                 vals['customer_id'] = self.env['ir.sequence'].next_by_code('customer.id') or 'New'
-        return super().create(vals_list)
+            vals.setdefault('owner_id', self.env.user.id)
+            vals.setdefault('company_id', self.env.company.id)
+        customers = super().create(vals_list)
+        for customer in customers:
+            if not customer.partner_id:
+                partner = self.env['res.partner'].sudo().create({
+                    'name': customer.customer_name,
+                    'email': customer.email,
+                    'phone': customer.phone,
+                    'street': customer.address,
+                    'is_company': customer.customer_type == 'company',
+                    'company_id': customer.company_id.id,
+                    'vat': customer.tax_code,
+                })
+                customer.partner_id = partner
+            else:
+                customer.partner_id.sudo().with_context(
+                    skip_qlkd_customer_sync=True
+                ).write({
+                    'name': customer.customer_name,
+                    'email': customer.email,
+                    'phone': customer.phone,
+                    'street': customer.address,
+                    'vat': customer.tax_code,
+                })
+        return customers
+
+    def write(self, vals):
+        result = super().write(vals)
+        for customer in self:
+            if customer.partner_id and not self.env.context.get("skip_qlkd_customer_sync"):
+                customer.partner_id.sudo().with_context(
+                    skip_qlkd_customer_sync=True
+                ).write({
+                    'name': customer.customer_name,
+                    'email': customer.email,
+                    'phone': customer.phone,
+                    'street': customer.address,
+                    'vat': customer.tax_code,
+                    'is_company': customer.customer_type == 'company',
+                    'company_id': customer.company_id.id,
+                })
+        return result
 
     # --- CÁC HÀM COMPUTE & CONSTRAINT KHÁC (Giữ nguyên code cũ của bạn) ---
     @api.depends('age')
@@ -127,12 +192,23 @@ class Customer(models.Model):
     @api.depends('sale_order_ids')
     def _compute_total_amount(self):
         for record in self:
-            record.total_amount = sum(record.sale_order_ids.mapped('amount_total')) or 0.0
+            if "sale.order" in self.env and "qlkd_customer_id" in self.env["sale.order"]._fields:
+                order_model = self.env["sale.order"].sudo()
+                orders = order_model.search([("qlkd_customer_id", "=", record.id)])
+                record.total_amount = sum(orders.mapped("amount_total"))
+            else:
+                record.total_amount = sum(record.sale_order_ids.mapped('amount_total')) or 0.0
 
     @api.depends('sale_order_ids')
     def _compute_total_sale_orders(self):
         for record in self:
-            record.total_sale_orders = len(record.sale_order_ids)
+            if "sale.order" in self.env and "qlkd_customer_id" in self.env["sale.order"]._fields:
+                order_model = self.env["sale.order"].sudo()
+                record.total_sale_orders = order_model.search_count(
+                    [("qlkd_customer_id", "=", record.id)]
+                )
+            else:
+                record.total_sale_orders = len(record.sale_order_ids)
 
     @api.constrains('date_of_birth')
     def _check_date_of_birth(self):
@@ -261,3 +337,33 @@ class Customer(models.Model):
 
         for customer in customers:
             customer.action_send_birthday_email()
+
+
+class ResPartner(models.Model):
+    _inherit = "res.partner"
+
+    def write(self, vals):
+        result = super().write(vals)
+        if self.env.context.get("skip_qlkd_customer_sync"):
+            return result
+        sync_fields = {"name", "email", "phone", "street", "vat", "is_company", "company_id"}
+        if not sync_fields.intersection(vals):
+            return result
+        for partner in self:
+            customer = self.env["customer"].sudo().search(
+                [("partner_id", "=", partner.id)],
+                limit=1,
+            )
+            if not customer:
+                continue
+            customer.with_context(skip_qlkd_customer_sync=True).write({
+                "customer_name": partner.name,
+                "email": partner.email,
+                "phone": partner.phone,
+                "address": partner.street,
+                "tax_code": partner.vat,
+                "customer_type": "company" if partner.is_company else "individual",
+                "company_name": partner.name if partner.is_company else False,
+                "company_id": partner.company_id.id or self.env.company.id,
+            })
+        return result

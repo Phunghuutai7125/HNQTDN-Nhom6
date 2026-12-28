@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="customer_form_qlkd_standard_workflow" model="ir.ui.view">
+        <field name="name">customer.form.qlkd.standard.workflow</field>
+        <field name="model">customer</field>
+        <field name="inherit_id" ref="quan_ly_khach_hang.view_customer_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='customer_name']" position="after">
+                <field name="owner_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="partner_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Cơ hội CRM"
+                      groups="base.group_system,sales_team.group_sale_salesman,sales_team.group_sale_manager">
+                    <field name="qlkd_standard_lead_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="stage_id"/>
+                            <field name="user_id"/>
+                            <field name="expected_revenue"/>
+                            <field name="probability"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Báo giá và đơn hàng"
+                      groups="base.group_system,sales_team.group_sale_salesman,sales_team.group_sale_manager">
+                    <field name="qlkd_standard_order_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="date_order"/>
+                            <field name="user_id"/>
+                            <field name="amount_total"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

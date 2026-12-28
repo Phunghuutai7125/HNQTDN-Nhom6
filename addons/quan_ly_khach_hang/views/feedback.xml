@@ -5,24 +5,46 @@
             <field name="name">feedback</field>
             <field name="model">feedback</field>
             <field name="arch" type="xml">
-                <form>
+                <form class="o_dnu_erp_view">
+                    <header>
+                        <button name="action_mark_resolved" type="object" string="Đánh dấu đã xử lý"
+                            class="oe_highlight" invisible="state == 'resolved'"/>
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="new,in_progress,investigating,resolved"/>
+                    </header>
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Phản hồi</div>
+                        <div class="oe_title mb-3">
+                            <h1>Phản hồi khách hàng</h1>
+                        </div>
                         <group col="4" string="Thông tin chung">
                             <field name="feedback_id"/>
                             <field name="feedback_name"/>
                             <field name="customer_id"/>
                             <field name="employee_id"/>
+                            <field name="category"/>
+                            <field name="priority"/>
                             <field name="feedback"/>
                             <field name="feedback_date"/>
-                            <field name="rating"/>
+                            <field name="rating" widget="dnu_rating"/>
+                            <field name="response_date"/>
+                            <field name="response_note"/>
+                            <field name="resolution_date" readonly="1"/>
+                            <field name="processing_hours" readonly="1"/>
                         </group>
                         <group string="Phân tích AI">
-                            <button name="action_analyze_with_ai" type="object"
-                                    string="Phân tích bằng Gemini" class="oe_highlight"
-                                    confirm="Nội dung phản hồi (tối đa 8.000 ký tự) và số sao sẽ được gửi tới Gemini. Chỉ tiếp tục nếu bạn được phép chia sẻ dữ liệu này. Tiếp tục?"/>
+                            <group colspan="2">
+                                <div class="mb-2">
+                                    <button name="action_analyze_with_ai" type="object"
+                                            string="Phân tích bằng Gemini" class="btn btn-primary"
+                                            icon="fa-magic"
+                                            confirm="Nội dung phản hồi (tối đa 8.000 ký tự) và số sao sẽ được gửi tới Gemini. Chỉ tiếp tục nếu bạn được phép chia sẻ dữ liệu này. Tiếp tục?"/>
+                                </div>
+                            </group>
                             <field name="ai_sentiment" readonly="1"/>
-                            <field name="ai_priority" readonly="1"/>
+                            <field name="ai_priority" widget="badge" readonly="1"
+                                decoration-info="ai_priority in ['low', 'normal']"
+                                decoration-warning="ai_priority == 'high'"
+                                decoration-danger="ai_priority == 'urgent'"/>
                             <field name="ai_summary" readonly="1"/>
                             <field name="ai_suggested_response" readonly="1"/>
                         </group>
@@ -35,16 +57,32 @@
             <field name="name">feedback</field>
             <field name="model">feedback</field>
             <field name="arch" type="xml">
-                <list>
+                <list class="o_dnu_erp_view">
                     <field name="feedback_id"/>
                     <field name="feedback_name"/>
                     <field name="customer_id"/>
                     <field name="employee_id"/>
-                    <field name="feedback"/>
+                    <field name="category"/>
+                    <field name="priority" widget="badge"
+                        decoration-info="priority in ['low', 'normal']"
+                        decoration-warning="priority == 'high'"
+                        decoration-danger="priority == 'urgent'"/>
                     <field name="feedback_date"/>
-                    <field name="rating"/>
-                    <field name="ai_sentiment" optional="hide"/>
-                    <field name="ai_priority" optional="hide"/>
+                    <field name="rating" widget="dnu_rating" optional="show"/>
+                    <field name="state" widget="badge"
+                        decoration-info="state == 'new'"
+                        decoration-warning="state in ['in_progress', 'investigating']"
+                        decoration-success="state == 'resolved'"/>
+                    <field name="processing_hours" optional="hide"/>
+                    <field name="ai_sentiment" widget="badge" optional="hide"
+                        decoration-success="ai_sentiment == 'positive'"
+                        decoration-info="ai_sentiment == 'neutral'"
+                        decoration-danger="ai_sentiment == 'negative'"
+                        decoration-muted="ai_sentiment == 'unclear'"/>
+                    <field name="ai_priority" widget="badge" optional="hide"
+                        decoration-info="ai_priority in ['low', 'normal']"
+                        decoration-warning="ai_priority == 'high'"
+                        decoration-danger="ai_priority == 'urgent'"/>
                 </list>
             </field>
         </record>
@@ -60,6 +98,25 @@
                     <field name="feedback"/>
                     <field name="feedback_date"/>
                     <field name="rating"/>
+                    <field name="state"/>
+                    <field name="category"/>
+                    <field name="priority"/>
+                    <filter name="unresolved" string="Chưa giải quyết"
+                        domain="[('state', '!=', 'resolved')]"/>
+                    <filter name="urgent" string="Ưu tiên khẩn cấp"
+                        domain="[('priority', '=', 'urgent')]"/>
+                    <group>
+                        <filter string="Trạng thái" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                        <filter string="Phân loại" name="group_category"
+                            context="{'group_by': 'category'}"/>
+                    </group>
+                    <searchpanel>
+                        <field name="state" select="multi" enable_counters="1"/>
+                        <field name="priority" select="multi" enable_counters="1"/>
+                        <field name="category" select="multi" enable_counters="1"/>
+                        <field name="rating" select="multi" enable_counters="1"/>
+                    </searchpanel>
                 </search>
             </field>
         </record>

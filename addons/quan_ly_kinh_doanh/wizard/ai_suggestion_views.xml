@@ -4,7 +4,7 @@
         <field name="name">qlkd.ai.suggestion.form</field>
         <field name="model">qlkd.ai.suggestion</field>
         <field name="arch" type="xml">
-            <form string="AI gợi ý chăm sóc cơ hội">
+            <form class="o_dnu_erp_view" string="AI gợi ý chăm sóc cơ hội">
                 <group>
                     <field name="lead_id"/>
                     <field name="prompt_preview" placeholder="Nội dung đã được làm sạch sơ bộ; kiểm tra trước khi gửi."/>

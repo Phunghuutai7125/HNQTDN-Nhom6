@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_form_qlkd_sale_order" model="ir.ui.view">
+        <field name="name">contract.form.qlkd.sale.order</field>
+        <field name="model">contract</field>
+        <field name="inherit_id" ref="quan_ly_khach_hang.view_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='customer_id']" position="after">
+                <field name="sale_order_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="contract_tree_qlkd_sale_order" model="ir.ui.view">
+        <field name="name">contract.tree.qlkd.sale.order</field>
+        <field name="model">contract</field>
+        <field name="inherit_id" ref="quan_ly_khach_hang.view_contract_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='customer_id']" position="after">
+                <field name="sale_order_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

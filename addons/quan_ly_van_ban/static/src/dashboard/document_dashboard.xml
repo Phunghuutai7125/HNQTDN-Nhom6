@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="quan_ly_van_ban.DocumentDashboard">
+        <main class="o_qlvb_dashboard">
+            <header class="o_qlvb_dashboard_header">
+                <div>
+                    <span class="o_qlvb_eyebrow">QLVB · ĐIỀU HÀNH VĂN BẢN</span>
+                    <h1>Tổng quan văn bản</h1>
+                    <p>Theo dõi tiến độ xử lý, thời hạn và văn bản cần ưu tiên.</p>
+                </div>
+                <div class="o_qlvb_dashboard_actions">
+                    <button type="button" class="btn btn-outline-secondary"
+                            t-on-click="() => this.createRecord('document_outgoing', 'Tạo văn bản đi')">
+                        <i class="oi" data-icon="description" aria-hidden="true"/> Tạo văn bản đi
+                    </button>
+                    <button type="button" class="btn btn-primary"
+                            t-on-click="() => this.createRecord('document_incoming', 'Tạo văn bản đến')">
+                        <i class="oi" data-icon="add" aria-hidden="true"/> Tạo văn bản đến
+                    </button>
+                </div>
+            </header>
+
+            <t t-if="this.state.loading">
+                <div class="o_qlvb_dashboard_message" role="status">Đang tải số liệu văn bản…</div>
+            </t>
+            <t t-elif="this.state.error">
+                <div class="o_qlvb_dashboard_error" role="alert">
+                    <span t-out="this.state.error"/>
+                    <button type="button" class="btn btn-link" t-on-click="() => this.load()">Thử lại</button>
+                </div>
+            </t>
+            <t t-elif="this.state.data">
+                <section class="o_qlvb_kpis" aria-label="Chỉ số văn bản">
+                    <button type="button" class="o_qlvb_kpi is-blue"
+                            t-on-click="() => this.openList('document_incoming', 'Văn bản đến')">
+                        <span class="o_qlvb_kpi_icon"><i class="oi" data-icon="move_to_inbox" aria-hidden="true"/></span>
+                        <span class="o_qlvb_kpi_label">Tổng văn bản đến</span>
+                        <strong t-out="this.state.data.incoming"/>
+                        <small>Hồ sơ đã tiếp nhận</small>
+                    </button>
+                    <button type="button" class="o_qlvb_kpi is-indigo"
+                            t-on-click="() => this.openList('document_incoming', 'Văn bản chờ xử lý', [['state', 'in', ['pending', 'processing']]])">
+                        <span class="o_qlvb_kpi_icon"><i class="oi" data-icon="pending_actions" aria-hidden="true"/></span>
+                        <span class="o_qlvb_kpi_label">Đang cần xử lý</span>
+                        <strong t-out="this.state.data.pendingIncoming"/>
+                        <small>Văn bản đến chưa hoàn tất</small>
+                    </button>
+                    <button type="button" class="o_qlvb_kpi is-rose"
+                            t-on-click="() => this.openList('document_incoming', 'Văn bản quá hạn', [['state', 'in', ['pending', 'processing']], ['processing_deadline', '&lt;', this.today()]])">
+                        <span class="o_qlvb_kpi_icon"><i class="oi" data-icon="event_busy" aria-hidden="true"/></span>
+                        <span class="o_qlvb_kpi_label">Đã quá hạn</span>
+                        <strong t-out="this.state.data.overdue"/>
+                        <small>Cần kiểm tra ngay</small>
+                    </button>
+                    <button type="button" class="o_qlvb_kpi is-amber"
+                            t-on-click="() => this.openList('document_outgoing', 'Văn bản đi chờ xử lý', [['state', 'in', ['pending', 'processing']]])">
+                        <span class="o_qlvb_kpi_icon"><i class="oi" data-icon="send" aria-hidden="true"/></span>
+                        <span class="o_qlvb_kpi_label">Văn bản đi chờ xử lý</span>
+                        <strong t-out="this.state.data.pendingOutgoing"/>
+                        <small>Trong tổng số <t t-out="this.state.data.outgoing"/></small>
+                    </button>
+                    <button type="button" class="o_qlvb_kpi is-violet"
+                            t-on-click="() => this.openList('document_incoming', 'Văn bản đang giao cho tôi', [['state', 'in', ['pending', 'processing']], ['processor_id.user_id', '=', this.user.userId]])">
+                        <span class="o_qlvb_kpi_icon"><i class="oi" data-icon="person_check" aria-hidden="true"/></span>
+                        <span class="o_qlvb_kpi_label">Đang giao cho tôi</span>
+                        <strong t-out="this.state.data.myIncoming"/>
+                        <small>Văn bản chưa hoàn tất</small>
+                    </button>
+                </section>
+
+                <section class="o_qlvb_dashboard_grid">
+                    <article class="o_qlvb_panel o_qlvb_due_panel">
+                        <header class="o_qlvb_panel_heading">
+                            <div>
+                                <span class="o_qlvb_eyebrow">HẠN XỬ LÝ</span>
+                                <h2>Việc cần theo dõi</h2>
+                            </div>
+                            <button type="button" class="o_qlvb_text_button"
+                                    t-on-click="() => this.openList('document_incoming', 'Văn bản đến cần xử lý', [['state', 'in', ['pending', 'processing']]])">
+                                Xem danh sách <i class="oi" data-icon="arrow_forward" aria-hidden="true"/>
+                            </button>
+                        </header>
+                        <t t-if="this.state.data.dueRecords.length">
+                            <div class="o_qlvb_due_list">
+                                <t t-foreach="this.state.data.dueRecords" t-as="record" t-key="record.id">
+                                    <button type="button" class="o_qlvb_due_row"
+                                            t-att-class="this.isOverdue(record.processing_deadline) ? 'is-overdue' : ''"
+                                            t-on-click="() => this.openRecord(record.id, record.name)">
+                                        <span class="o_qlvb_due_marker"/>
+                                        <span class="o_qlvb_due_copy">
+                                            <strong t-out="record.name"/>
+                                            <small t-out="record.summary || 'Chưa có trích yếu'"/>
+                                        </span>
+                                        <span class="o_qlvb_due_owner" t-out="this.responsibleName(record.processor_id)"/>
+                                        <span class="o_qlvb_due_date">
+                                            <i class="oi" data-icon="event" aria-hidden="true"/>
+                                            <t t-out="this.formatDate(record.processing_deadline)"/>
+                                        </span>
+                                    </button>
+                                </t>
+                            </div>
+                        </t>
+                        <div t-else="" class="o_qlvb_dashboard_empty">
+                            <i class="oi" data-icon="task_alt" aria-hidden="true"/>
+                            Chưa có văn bản đến gần hạn trong 7 ngày tới.
+                        </div>
+                    </article>
+
+                    <aside class="o_qlvb_panel o_qlvb_priority_panel">
+                        <span class="o_qlvb_eyebrow">ƯU TIÊN</span>
+                        <h2>Văn bản khẩn</h2>
+                        <strong class="o_qlvb_priority_count" t-out="this.state.data.urgent"/>
+                        <p>Văn bản khẩn đang chờ hoàn tất.</p>
+                        <button type="button" class="btn btn-primary"
+                                t-on-click="() => this.openList('document_incoming', 'Văn bản khẩn chưa xử lý', [['state', 'in', ['pending', 'processing']], ['priority_level', 'in', ['urgent', 'very_urgent', 'express']]])">
+                            Mở danh sách khẩn <i class="oi" data-icon="arrow_forward" aria-hidden="true"/>
+                        </button>
+                    </aside>
+                </section>
+            </t>
+        </main>
+    </t>
+</templates>
