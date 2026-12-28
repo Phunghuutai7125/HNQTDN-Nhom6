@@ -54,10 +54,12 @@ Các module của đề tài NHOM6-PHT đã được port sang Odoo 20. Khi cài
 | --- | --- |
 | [Nhân sự](addons/nhan_su) | Quản lý hồ sơ nhân viên, đơn vị, chức vụ, lịch sử công tác và chứng chỉ. |
 | [Quản lý khách hàng](addons/quan_ly_khach_hang) | Quản lý khách hàng, cơ hội, hợp đồng, giao dịch và chăm sóc khách hàng. |
+| [Quản lý kinh doanh](addons/quan_ly_kinh_doanh) | Quản lý pipeline cơ hội, báo giá và đơn hàng theo quy trình CRM/Sales. |
 | [Quản lý văn bản](addons/quan_ly_van_ban) | Theo dõi văn bản đến, văn bản đi, danh mục và lịch sử xử lý. |
 | [Liên thông khách hàng - văn bản](addons/quan_ly_khach_hang_quan_ly_van_ban) | Tự động lập văn bản từ hợp đồng và phản hồi khách hàng. |
 | [DNU AI Base](addons/dnu_ai_base) | Kết nối Gemini dùng chung, kiểm tra đầu vào và xử lý lỗi API. |
 | [Trợ lý AI nhân sự](addons/nhan_su_ai) | Hỏi đáp dữ liệu nhân sự bằng tiếng Việt và OCR ảnh. |
+| [DNU Professional Backend UI](addons/dnu_ui_polish) | Hoàn thiện giao diện quản trị Odoo cho các ứng dụng DNU. |
 | [Auto Backup](addons/auto_backup) | Cấu hình lịch sao lưu cơ sở dữ liệu vào máy cục bộ hoặc qua SFTP. |
 | [MuK Backend Theme](addons/muk_web_theme) | Giao diện quản trị và thanh điều hướng cho Odoo Community. |
 
@@ -69,7 +71,7 @@ Chạy các lệnh sau trong thư mục repo để nạp lại định nghĩa gi
 git pull --ff-only
 ./stop.sh
 ./venv/bin/python odoo-bin.py -c odoo-wsl.conf \
-  -u dnu_ai_base,nhan_su,nhan_su_ai,quan_ly_khach_hang,quan_ly_van_ban \
+  -u dnu_ai_base,nhan_su,nhan_su_ai,quan_ly_khach_hang,quan_ly_kinh_doanh,quan_ly_van_ban,dnu_ui_polish \
   --no-http --stop-after-init
 ./start.sh
 ```
@@ -118,7 +120,7 @@ docker compose up -d --wait
 cp -n odoo.conf.template odoo.conf
 
 python odoo-bin.py -c odoo.conf -d ttdn_odoo20 \
-  -i nhan_su,dnu_ai_base,nhan_su_ai,quan_ly_khach_hang,quan_ly_van_ban,auto_backup,muk_web_theme \
+  -i nhan_su,dnu_ai_base,nhan_su_ai,quan_ly_khach_hang,quan_ly_kinh_doanh,quan_ly_van_ban,dnu_ui_polish,auto_backup,muk_web_theme \
   --without-demo --stop-after-init
 python odoo-bin.py -c odoo.conf -d ttdn_odoo20
 ```
